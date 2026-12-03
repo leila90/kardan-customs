@@ -8,6 +8,9 @@ import Solutions from "@/components/sections/solutions/solutions";
 import Hero from "@/components/sections/hero/hero";
 import RealCases from "@/components/sections/real-cases/real-cases";
 import ExperienceSection from "@/components/sections/experience/experience-section";
+import CooperationPathSection from "@/components/sections/cooperation/cooperation-path-section";
+import CooperationPathInteractive from "@/components/sections/cooperation/cooperation-path-interactive";
+import WhyKardanSection from "@/components/sections/why/why-kardan-section";
 
 export default function Home() {
     return (
@@ -18,6 +21,8 @@ export default function Home() {
             <Solutions />
             <ExperienceSection />
             <ExperienceDomains />
+            <CooperationPathSection />
+            <WhyKardanSection />
             <RealCases />
             <RouteCta />
             <ContactUs />

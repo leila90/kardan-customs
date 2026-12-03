@@ -3,7 +3,7 @@ import { useLocale } from 'next-intl';
 
 type SectionTitleProps = {
     brand: string,
-    title: string,
+    title?: string,
     subTitle?: string,
     description?: string,
     marginTop?: string
@@ -20,7 +20,7 @@ export default function Title(props: SectionTitleProps
                 style={{opacity: 1, transform: 'none'}}
             >
                 {/* Top small label */}
-                <div className="flex items-center gap-2 overflow-visible">
+                {title ? (<div className="flex items-center gap-2 overflow-visible">
 
                     <h3
                         className="
@@ -40,7 +40,7 @@ export default function Title(props: SectionTitleProps
                             <Image src={"/images/logo/logo-f-w.png"} alt={brand} width={70} height={12} />
                         </p>
                     </div>
-                </div>
+                </div>) : null}
                 {subTitle ? (
                     <div className="font-light text-base flex items-center gap-2 overflow-visible mt-5">
                     {/* Divider SVG */}

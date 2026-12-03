@@ -1,0 +1,131 @@
+.section {
+  --why-accent: var(--color-accent, #d8a52d);
+  /*background:*/
+  /*  radial-gradient(ellipse at 82% 44%, rgba(190, 166, 112, 0.055), transparent 34%),*/
+  /*  linear-gradient(115deg, rgba(255,255,255,0.012), transparent 42%),*/
+  /*  var(--color-background, #171a18);*/
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(216,165,45,.055), transparent 23rem),
+    radial-gradient(circle at 66% 88%, rgba(196,205,157,.035), transparent 28rem);
+  animation: ambient-drift 14s ease-in-out infinite alternate;
+}
+
+.gridTexture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .13;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, transparent 92%);
+}
+
+.brandMark {
+  display: inline-flex;
+  width: 25px;
+  height: 25px;
+  align-items: center;
+  justify-content: center;
+  color: #171a18;
+  background: var(--why-accent);
+  clip-path: polygon(0 50%, 38% 0, 100% 0, 62% 50%, 100% 100%, 38% 100%);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.titleAccent {
+  color: #c9d0a4;
+  text-shadow: 0 0 32px rgba(201,208,164,.08);
+}
+
+.card {
+  isolation: isolate;
+  background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 12px 40px rgba(0,0,0,.08);
+  animation: card-enter .75s cubic-bezier(.2,.75,.25,1) both;
+  animation-delay: calc(var(--card-index, 0) * 110ms);
+  transition: border-color .35s ease, background .35s ease, transform .4s cubic-bezier(.2,.75,.25,1), box-shadow .4s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--why-accent) 68%, transparent);
+  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 22px 55px rgba(0,0,0,.2), 0 0 34px rgba(216,165,45,.045);
+}
+
+.cardGlow {
+  position: absolute;
+  inset: auto auto -65% -20%;
+  width: 85%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(216,165,45,.09), transparent 68%);
+  opacity: .45;
+  transition: opacity .4s ease, transform .6s ease;
+  z-index: -1;
+}
+
+.card:hover .cardGlow {
+  opacity: .95;
+  transform: translate(14%, -12%);
+}
+
+.dash {
+  position: absolute;
+  top: 34px;
+  right: 28px;
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--why-accent);
+  box-shadow: 0 0 15px rgba(216,165,45,.25);
+  transition: width .35s ease, box-shadow .35s ease;
+}
+
+.card:hover .dash {
+  width: 58px;
+  box-shadow: 0 0 20px rgba(216,165,45,.45);
+}
+
+.cardIndex {
+  position: absolute;
+  bottom: 13px;
+  left: 18px;
+  color: rgba(255,255,255,.055);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  transition: color .35s ease, transform .35s ease;
+}
+
+.card:hover .cardIndex {
+  color: rgba(216,165,45,.12);
+  transform: translateY(-4px);
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes ambient-drift {
+  from { transform: translate3d(-1%, 0, 0) scale(1); }
+  to { transform: translate3d(1%, -1.5%, 0) scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient, .card { animation: none; }
+  .card, .cardGlow, .dash, .cardIndex { transition: none; }
+  .card:hover { transform: none; }
+}

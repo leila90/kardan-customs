@@ -288,6 +288,70 @@
     ],
     "button": "View All Domains"
   },
+  "CooperationPathSection": {
+    "eyebrow": "COOPERATION PATH",
+    "titleBefore": "From the first conversation,",
+    "titleAccent": "to execution and beyond",
+    "description": "Every engagement begins with understanding your needs and moves forward through clear planning and continuous support.",
+    "cta": "Explore your project path",
+    "arrow": "→",
+    "steps": [
+      {
+        "number": "01",
+        "title": "Initial discussion",
+        "description": "We discuss your needs, goals, and project context to build a shared understanding.",
+        "outcomeLabel": "STEP OUTCOME",
+        "outcome": "A shared view of needs and priorities"
+      },
+      {
+        "number": "02",
+        "title": "Explore possible paths",
+        "description": "We assess potential solutions against technical, operational, and budget considerations.",
+        "outcomeLabel": "STEP OUTCOME",
+        "outcome": "A clear evaluation of viable options"
+      },
+      {
+        "number": "03",
+        "title": "Define the engagement",
+        "description": "We align on scope, responsibilities, milestones, and the working framework.",
+        "outcomeLabel": "STEP OUTCOME",
+        "outcome": "A defined roadmap and execution plan"
+      },
+      {
+        "number": "04",
+        "title": "Support the execution",
+        "description": "We stay involved throughout delivery, maintaining coordination and follow-through.",
+        "outcomeLabel": "STEP OUTCOME",
+        "outcome": "Steady progress toward the intended result"
+      }
+    ]
+  },
+  "WhyKardanSection": {
+    "eyebrow": "WHY KARDAN",
+    "kicker": "Experience, trust & expertise",
+    "titleBefore": "A strong foundation for",
+    "titleAccent": "confident decisions.",
+    "description": "Project experience, formal execution support, and continuous learning are the foundations of working with Kardan.",
+    "link": "About Kardan",
+    "items": [
+      {
+        "title": "More than 2,000 commercial projects",
+        "description": "The founders' professional experience in navigating diverse trade challenges."
+      },
+      {
+        "title": "More than three decades of combined experience",
+        "description": "The founders' background in commerce and customs affairs."
+      },
+      {
+        "title": "Formal execution support",
+        "description": "Customs procedures are carried out through an officially licensed customs brokerage."
+      },
+      {
+        "title": "Every project is a lesson",
+        "description": "Lessons from each project, while preserving confidentiality, inform the review of future projects."
+      }
+    ]
+  },
   "KnowledgePreview": {
     "eyebrow": "Knowledge Base",
     "title": "What you should know before deciding.",

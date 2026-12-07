@@ -306,10 +306,10 @@ export function Mag() {
             {/* ── Header ── */}
             <div className="mx-auto max-w-5xl px-8 pt-12 pb-8">
                 <div className="mb-8 flex items-center justify-between border-b border-neutral-200 pb-3">
-          <span className="font-sans text-xs font-bold tracking-[0.3em] text-black uppercase">
+          <span className="font-sans text-xs font-bold tracking-widest text-black uppercase">
             Architecture Today
           </span>
-                    <div className="flex items-center gap-3 font-sans text-[11px] text-neutral-400">
+                    <div className="flex items-center gap-3 font-sans text-caption text-neutral-400">
                         <span className="tracking-widest uppercase">Vol. IV</span>
                         <span>·</span>
                         <span>Summer 2026</span>
@@ -317,11 +317,11 @@ export function Mag() {
                 </div>
 
                 <div className="border-b border-neutral-200 pb-8">
-                    <p className="mb-2 font-sans text-[10px] font-bold tracking-[0.3em] text-neutral-400 uppercase">
+                    <p className="mb-2 font-sans text-micro font-bold tracking-widest text-neutral-400 uppercase">
                         Essay · Heritage
                     </p>
                     <h1
-                        className="font-serif leading-[0.92] font-bold text-black"
+                        className="font-serif leading-none font-bold text-black"
                         style={{ fontSize: "clamp(2.2rem, 5.5vw, 4rem)" }}
                     >
                         Stone &amp; Strategy

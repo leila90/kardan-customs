@@ -21,7 +21,7 @@ export default function HeroStats() {
                 grid-cols-3
                 gap-8
                 border-t
-                border-[var(--color-border)]
+                border-outline
                 pt-8
             "
         >
@@ -34,7 +34,7 @@ export default function HeroStats() {
                         className="
                             text-3xl
                             font-bold
-                            text-[var(--color-primary)]
+                            text-ink
                         "
                     >
                         {item.value}
@@ -44,7 +44,7 @@ export default function HeroStats() {
                         className="
                             mt-2
                             text-sm
-                            text-[var(--color-text-secondary)]
+                            text-secondary-text
                         "
                     >
                         {item.label}

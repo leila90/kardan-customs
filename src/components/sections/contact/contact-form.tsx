@@ -1,57 +1,77 @@
+﻿"use client";
+
+import {useId, type FormEvent} from "react";
 import Button from "@/components/ui/button";
 
 type ContactFormLabels = {
+    heading: string;
     name: string;
-    namePlaceholder: string;
-    email: string;
-    emailPlaceholder: string;
+    replyTo: string;
+    subject?: string;
     message: string;
-    messagePlaceholder: string;
-    agreement: string;
-    terms: string;
-    privacy: string;
     submit: string;
+    emailDraftNotice: string;
+    namePlaceholder?: string;
+    replyToPlaceholder?: string;
+    messagePlaceholder?: string;
+    agreement?: string;
 };
 
-const fieldClass =
-    "w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] px-4 py-3 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] transition focus:border-[var(--color-accent)] focus:outline-none";
+export default function ContactForm({labels, email, classic = false}: {labels: ContactFormLabels; email: string; classic?: boolean}) {
+    const id = useId();
+    const fields = [
+        {name: "name", label: labels.name, autoComplete: "name", placeholder: labels.namePlaceholder},
+        {name: "replyTo", label: labels.replyTo, type: classic ? "email" : "text", placeholder: labels.replyToPlaceholder},
+        ...(labels.subject ? [{name: "subject", label: labels.subject}] : []),
+    ];
 
-/**
- * Presentational form only: no submit handler is wired up yet because there is
- * no backend/email endpoint configured for this project. Connect this to an
- * API route (or a service like Resend/Formspree) before launch.
- */
-export default function ContactForm({ labels }: { labels: ContactFormLabels }) {
+    function openEmailDraft(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const values = new FormData(event.currentTarget);
+        const subject = String(values.get("subject") ?? labels.heading).trim();
+        const body = [
+            `${labels.name}: ${values.get("name")}`,
+            `${labels.replyTo}: ${values.get("replyTo")}`,
+            "",
+            String(values.get("message")).trim(),
+        ].join("\r\n");
+
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
     return (
-        <form className="space-y-6">
+        <form
+            className={classic ? "space-y-6" : "contact-form motion-part space-y-4 p-5 sm:p-8"}
+            action={`mailto:${email}`}
+            method="post"
+            encType="text/plain"
+            onSubmit={openEmailDraft}
+            aria-describedby={`${id}-notice`}
+        >
+            {!classic && <h3 className="section-label mb-6 text-2xl font-bold text-foreground">{labels.heading}</h3>}
+            {fields.map((field) => (
+                <div key={field.name}>
+                    <label className="mb-2 block text-sm text-foreground" htmlFor={`${id}-${field.name}`}>{field.label}</label>
+                    <input
+                        className="ui-field"
+                        id={`${id}-${field.name}`}
+                        name={field.name}
+                        type={field.type}
+                        autoComplete={field.autoComplete}
+                        placeholder={field.placeholder}
+                        dir="auto"
+                        required
+                    />
+                </div>
+            ))}
             <div>
-                <label className="mb-2 block text-sm text-[var(--color-text-primary)]">{labels.name}</label>
-                <input type="text" name="name" required placeholder={labels.namePlaceholder} className={fieldClass} />
+                <label className="mb-2 block text-sm text-foreground" htmlFor={`${id}-message`}>{labels.message}</label>
+                <textarea className="ui-field resize-y" id={`${id}-message`} name="message" rows={4} placeholder={labels.messagePlaceholder} dir="auto" required />
             </div>
-
-            <div>
-                <label className="mb-2 block text-sm text-[var(--color-text-primary)]">{labels.email}</label>
-                <input type="email" name="email" required placeholder={labels.emailPlaceholder} className={fieldClass} />
-            </div>
-
-            <div>
-                <label className="mb-2 block text-sm text-[var(--color-text-primary)]">{labels.message}</label>
-                <textarea name="message" required rows={4} placeholder={labels.messagePlaceholder} className={`${fieldClass} resize-none`} />
-            </div>
-
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-xs text-xs text-[var(--color-text-muted)] sm:text-sm">
-                    {labels.agreement}
-                </p>
-                {/*<button*/}
-                {/*    type="submit"*/}
-                {/*    className="cursor-pointer rounded-full bg-[var(--color-primary)] px-8 py-3 text-sm text-[var(--color-background)] transition duration-300 hover:opacity-90 md:px-16"*/}
-                {/*>*/}
-                {/*    {labels.submit}*/}
-                {/*</button>*/}
-                <Button variant={"ghost"} className={"mx-1.5 h-10 shrink-0 cursor-pointer rounded-full border-[var(--color-accent)] bg-linear-to-b from-[var(--color-accent)]/50 to-[var(--color-accent)]/20 hover:from-[var(--color-accent)]/20 hover:to-[var(--color-accent)]/50 px-4 text-sm text-white transition active:scale-95"}>
-                    {labels.submit}
-                </Button>
+            <p id={`${id}-notice`} className="text-sm text-muted">{labels.emailDraftNotice}</p>
+            <div className={classic ? "action-row items-center gap-4" : "action-row"}>
+                {labels.agreement && <p className="me-auto max-w-xs text-sm text-muted">{labels.agreement}</p>}
+                <Button type="submit" className={classic ? "classic-contact-submit ms-auto" : undefined}>{labels.submit}</Button>
             </div>
         </form>
     );

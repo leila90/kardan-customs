@@ -25,7 +25,7 @@ export default async function Features() {
                             title={item.title}
                             desc={item.desc}
                             icon={featureIcons[i] ?? featureIcons[0]}
-                            className="rounded-[var(--radius-md)] border border-[var(--color-border)]/30"
+                            className="rounded-card border border-outline/30"
                         />
                     ))}
                 </div>

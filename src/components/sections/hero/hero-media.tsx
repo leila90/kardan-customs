@@ -6,12 +6,12 @@ export default function HeroMedia() {
         <div className="relative">
         <div
             className="relative
-            aspect-[4/3]
+            aspect-portrait-card
             overflow-hidden
-            rounded-[var(--radius-lg)]
+            rounded-card
             border
-            {/*border-[var(--color-border)]*/}
-            {/*bg-[var(--color-background-secondary)]*/}
+            {/*border-outline*/}
+            {/*bg-raised*/}
             "
         >
             <Image

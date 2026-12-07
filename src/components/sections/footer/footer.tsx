@@ -25,12 +25,12 @@ export default async function Footer({ locale }: { locale: Locale }) {
     return (
         <section id="footer" dir={locale === "fa" ? "rtl" : "ltr"}>
             <FooterHeader />
-            <footer className="bg-black px-4 pt-50 pb-12 sm:px-6 lg:px-8">
+            <footer className="bg-black px-4 pt-28 sm:pt-50 pb-12 sm:px-6 lg:px-8">
                 <div className="mx-auto w-full max-w-7xl">
-                    <div className="flex flex-wrap justify-between gap-y-12 lg:gap-x-8">
-                        <div className="flex w-full flex-col items-center text-center md:w-[45%] md:items-start md:text-start lg:w-[35%]">
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-12 xl:grid-cols-6 xl:gap-x-8">
+                        <div className="col-span-2 flex min-w-0 flex-col items-center text-center md:items-start md:text-start">
                             <Image src="/images/logo/logo-f-w.png" alt={siteConfig.name} width={200} height={34} />
-                            <div className="my-4 h-px w-full rtl:bg-linear-to-l bg-linear-to-r from-(--color-accent) to-transparent" />
+                            <div className="my-4 h-px w-full rtl:bg-linear-to-l bg-linear-to-r from-accent to-transparent" />
                             <p className="max-w-sm text-sm text-white/60">
                                 {t("about")}
                             </p>
@@ -45,13 +45,13 @@ export default async function Footer({ locale }: { locale: Locale }) {
                         />
                     </div>
 
-                    <div className="mt-16 mb-4 h-px w-full bg-linear-to-r from-transparent via-(--color-accent) to-transparent" />
+                    <div className="mt-16 mb-4 h-px w-full bg-linear-to-r from-transparent via-accent to-transparent" />
 
                     <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
                         <p className="text-xs text-white/60">
                             {t("copyright", { year: new Date().getFullYear() })}
                         </p>
-                        <div className="flex items-center gap-6">
+                        <div className="flex items-center gap-6 self-end md:self-auto">
                             <a href="#" className="text-xs text-white/60 transition-colors hover:text-white">
                                 {t("terms")}
                             </a>

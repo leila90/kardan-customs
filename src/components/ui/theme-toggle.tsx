@@ -28,7 +28,7 @@ export default function ThemeToggle() {
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             aria-label={mounted ? theme : undefined}
             suppressHydrationWarning
-            className="hidden md:flex items-center justify-center w-8 h-8 rounded-xl border transition-all duration-200 text-[#7a5520] hover:text-[#3d2800] border-[#9a6e28]/25 bg-[#9a6e28]/6 hover:bg-[#9a6e28]/12 hover:border-[#9a6e28]/40"
+            className="gold-control hidden md:flex items-center justify-center w-8 h-8 rounded-card border transition-all duration-200"
         >
             {mounted && theme === "dark" ? (
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

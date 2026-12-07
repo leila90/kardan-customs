@@ -17,6 +17,10 @@ export const siteConfig = {
         linkedin: "https://linkedin.com/company/kardancustoms",
         telegram: "https://t.me/kardancustoms",
     },
+    contact: {
+        phone: process.env.KARDAN_CONTACT_PHONE?.match(/^\+[1-9]\d{6,14}$/)?.[0],
+        whatsapp: process.env.KARDAN_WHATSAPP_NUMBER?.match(/^[1-9]\d{6,14}$/)?.[0],
+    },
     organization: {
         legalName: "Kardan Customs Brokerage",
         logoPath: "/logo.png",

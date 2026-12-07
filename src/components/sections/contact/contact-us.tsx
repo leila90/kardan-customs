@@ -1,49 +1,80 @@
-import { getTranslations } from "next-intl/server";
-import Image from "next/image";
-import Title from "@/components/ui/title";
-import ContactForm from "@/components/sections/contact/contact-form";
-import SocialLinks from "@/components/sections/contact/social-links";
+import MotionSection from "@/components/ui/motion-section";
+import {Camera, Mail, MessageCircle, Phone, Send, type LucideIcon} from "lucide-react";
+import {getTranslations} from "next-intl/server";
+import SectionHeading from "@/components/ui/section-heading";
+import ContactForm from "./contact-form";
+import {siteConfig} from "@/lib/site-config";
+
+type ContactLink = {
+    href: string;
+    title: string;
+    description?: string;
+    icon: LucideIcon;
+};
+
+function ContactLinks({links}: {links: ContactLink[]}) {
+    return (
+        <ul className="divide-y divide-outline/40">
+            {links.map(({href, title, description, icon: Icon}) => (
+                <li key={href}>
+                    <a href={href} className="group flex items-center gap-4 py-4 text-foreground transition-colors hover:text-gold">
+                        <Icon className="size-7 shrink-0" aria-hidden="true" />
+                        <div>
+                            <span className="block text-lg font-semibold">{title}</span>
+                            {description && <span className="mt-1 block text-sm text-secondary-text">{description}</span>}
+                        </div>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    );
+}
 
 export default async function ContactUs() {
     const t = await getTranslations("Contact");
+    const email = siteConfig.organization.email;
+    const {phone, whatsapp} = siteConfig.contact;
+    const channels: ContactLink[] = [
+        ...(phone ? [{href: `tel:${phone}`, title: t("phone"), description: t("phoneDescription"), icon: Phone}] : []),
+        ...(whatsapp ? [{href: `https://wa.me/${whatsapp}`, title: t("whatsapp"), description: t("whatsappDescription"), icon: MessageCircle}] : []),
+        {href: `mailto:${email}`, title: t("email"), description: t("emailDescription"), icon: Mail},
+    ];
+    const social: ContactLink[] = [
+        {href: siteConfig.social.instagram, title: t("instagram"), icon: Camera},
+        {href: siteConfig.social.telegram, title: t("telegram"), icon: Send},
+    ];
 
     return (
-        <section id="contactUs" className="mx-5 my-5 md:mx-30 md:my-10">
-            <Title brand={t("brand")} title={t("title")} subTitle={t("subTitle")} />
+        <MotionSection id="work-with-kardan" aria-labelledby="contact-title" className="contact-section py-10 sm:py-14">
+            <div className="section-inset relative">
+                <SectionHeading id="contact-title" title={t("sectionTitle")} brand={t("shortBrand")} />
+                <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+                    <div className="motion-part min-w-0">
+                        <h3 className="section-lead text-xl font-bold text-foreground sm:text-2xl">{t("channelHeading")}</h3>
+                        <p className="mt-3 text-secondary-text">{t("channelDescription")}</p>
+                        <div className="mt-5">
+                            <ContactLinks links={channels} />
+                        </div>
 
-            <div className="relative flex flex-col justify-center md:flex-row">
-                <div className="relative basis-1/2 p-4 sm:p-10">
+                        <h3 className="section-label mt-8 text-xl font-bold text-foreground">{t("socialHeading")}</h3>
+                        <div className="mt-2">
+                            <ContactLinks links={social} />
+                        </div>
+                    </div>
                     <ContactForm
+                        email={email}
                         labels={{
+                            heading: t("formHeading"),
                             name: t("name"),
-                            namePlaceholder: t("namePlaceholder"),
-                            email: t("email"),
-                            emailPlaceholder: t("emailPlaceholder"),
+                            replyTo: t("replyTo"),
+                            subject: t("subject"),
                             message: t("message"),
-                            messagePlaceholder: t("messagePlaceholder"),
-                            agreement: t("agreement"),
-                            terms: t("terms"),
-                            privacy: t("privacy"),
                             submit: t("submit"),
+                            emailDraftNotice: t("emailDraftNotice"),
                         }}
                     />
                 </div>
-
-                <div className="relative flex basis-1/2 flex-col">
-                    <div className="flex basis-2/5 items-center justify-center px-10">
-                        <Image src="/images/logo/logo-f-w.png" alt="" width={200} height={200} />
-                    </div>
-                    <div className="flex basis-1/4 flex-col items-center justify-center px-10">
-                        <div className="h-px w-full bg-linear-to-r from-transparent via-[var(--color-accent)] to-transparent" />
-                        <p className="mt-6 max-w-md text-center text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                            {t("aboutText")}
-                        </p>
-                    </div>
-                    <div className="flex basis-1/4 flex-col items-center justify-center px-10">
-                        <SocialLinks />
-                    </div>
-                </div>
             </div>
-        </section>
+        </MotionSection>
     );
 }

@@ -37,16 +37,16 @@ export default function LuxuryLightNetwork() {
             <svg className={styles.network} viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" focusable="false">
                 <defs>
                     <linearGradient id="kardan-gold-line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1600" y2="900">
-                        <stop offset="0" stopColor="#9b681e" stopOpacity="0" />
-                        <stop offset="0.26" stopColor="#c9953f" stopOpacity="0.2" />
-                        <stop offset="0.5" stopColor="#ffe2a0" stopOpacity="0.96" />
-                        <stop offset="0.72" stopColor="#d5a44b" stopOpacity="0.34" />
-                        <stop offset="1" stopColor="#9b681e" stopOpacity="0" />
+                        <stop offset="0" stopColor="var(--color-gold-shade)" stopOpacity="0" />
+                        <stop offset="0.26" stopColor="var(--color-accent)" stopOpacity="0.2" />
+                        <stop offset="0.5" stopColor="var(--color-gold-light)" stopOpacity="0.96" />
+                        <stop offset="0.72" stopColor="var(--color-accent)" stopOpacity="0.34" />
+                        <stop offset="1" stopColor="var(--color-gold-shade)" stopOpacity="0" />
                     </linearGradient>
                     <radialGradient id="kardan-gold-dot">
-                        <stop offset="0" stopColor="#fff6d8" />
-                        <stop offset="0.35" stopColor="#f5ca72" />
-                        <stop offset="1" stopColor="#b77720" stopOpacity="0" />
+                        <stop offset="0" stopColor="var(--color-gold-light)" />
+                        <stop offset="0.35" stopColor="var(--color-gold-highlight)" />
+                        <stop offset="1" stopColor="var(--color-accent)" stopOpacity="0" />
                     </radialGradient>
                     <filter id="kardan-soft-glow" x="-100%" y="-100%" width="300%" height="300%">
                         <feGaussianBlur stdDeviation="3.2" />
@@ -71,7 +71,7 @@ export default function LuxuryLightNetwork() {
                     {nodes.map(([x, y, radius, delay, duration], index) => (
                         <g key={`${x}-${y}`} className={styles.particle} style={{ animationDelay: delay, animationDuration: duration }}>
                             <circle cx={`${x}%`} cy={`${y}%`} r={radius * 6} fill="url(#kardan-gold-dot)" filter="url(#kardan-soft-glow)" opacity="0.35" />
-                            <circle cx={`${x}%`} cy={`${y}%`} r={radius} fill="#f7d487" opacity={index % 3 === 0 ? 0.9 : 0.62} />
+                            <circle cx={`${x}%`} cy={`${y}%`} r={radius} fill="var(--color-gold-highlight)" opacity={index % 3 === 0 ? 0.9 : 0.62} />
                         </g>
                     ))}
                 </g>

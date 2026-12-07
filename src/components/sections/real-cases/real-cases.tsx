@@ -1,61 +1,50 @@
+import MotionSection from "@/components/ui/motion-section";
 import {ArrowRight} from "lucide-react";
-import { getTranslations} from "next-intl/server";
-import {RealCasesCard} from "@/components/ui/cards/real_cases_card";
-import Button from "@/components/ui/button";
-import Title from "@/components/ui/title";
+import {getTranslations} from "next-intl/server";
+import SectionHeading from "@/components/ui/section-heading";
+
+const referencePhotos = ["customs", "car", "trucks"] as const;
+type ReferencePhoto = (typeof referencePhotos)[number];
+
+type CaseText = {
+    title: string;
+    desc: string;
+};
+
+function CaseCard({item, photo}: {item: CaseText; photo: ReferencePhoto}) {
+    return (
+        <article className="case-study motion-part flex h-full flex-col overflow-hidden">
+            <div className="case-study-media relative overflow-hidden">
+                <div aria-hidden="true" className="case-reference-photo" data-photo={photo} />
+            </div>
+            <div className="space-y-3 p-5 sm:p-6">
+                <h3 className="section-label text-lg font-bold text-foreground sm:text-xl">{item.title}</h3>
+                <p className="leading-relaxed text-secondary-text">{item.desc}</p>
+            </div>
+        </article>
+    );
+}
 
 export default async function RealCases() {
     const t = await getTranslations("RealCases");
-    const items = t.raw("items") as { title: string; desc: string, image: string }[];
+    const featured = t.raw("referenceCases") as Record<ReferencePhoto, CaseText>;
 
     return (
-        <section id="knowledge" className="mx-5 my-5 bg-transparent md:mx-30 md:my-10">
+        <MotionSection id="case-studies" aria-labelledby="cases-title" className="section-inset section-stack-spacious py-10 sm:py-14">
+            <SectionHeading id="cases-title" title={t("title")} brand={t("shortBrand")}>
+                <p className="section-lead text-xl font-bold text-foreground sm:text-2xl">{t("introTitle")}</p>
+                <p className="text-secondary-text">{t("introDescription")}</p>
+            </SectionHeading>
 
-            <Title brand={t("brand")} title={t("title")}/>
-
-            <div className="relative my-25">
-                <div className="pointer-events-none absolute -inset-6 rounded-[2rem]"/>
-                <div className="relative">
-                    <div className="pointer-events-none absolute -inset-6 rounded-[2rem]"/>
-
-                    <div className="relative grid grid-cols-1 gap-5 lg:grid-cols-4">
-
-                        {/* Knowledge Cards - 3/4 */}
-                        <div
-                            className="relative grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-3 lg:grid-cols-4">
-                            {items.map((post, index) => (
-                                <div
-                                    key={index}
-                                    // className={
-                                    //     index === 1 || index === 3
-                                    //         ? "lg:translate-y-8"
-                                    //         : undefined
-                                    // }
-                                >
-                                    <RealCasesCard
-                                        title={post.title}
-                                        description={post.desc}
-                                        image={post.image}
-                                        imageAlt="Customs vehicle"
-                                        href="/services"
-                                    />
-                                </div>
-                            ))}
-                        </div>
-
-                        {/* Empty / Future Content - 1/4 */}
-                        <div className="flex w-full lg:col-span-1 items-center justify-center">
-                            <Button variant={"ghost"}
-                                    className={"border-[var(--color-accent)] bg-transparent text-[var(--color-accent)] hover:bg-[var(--color-accent)]/5 px-15"}>
-                                {t("button")}
-                                <ArrowRight size={17}
-                                            className="transition-transform duration-300 group-hover:translate-x-1 ltr:ml-5 rtl:mr-5 rtl:ml-0 rtl:rotate-180 rtl:group-hover:-translate-x-1"/>
-                            </Button>
-                        </div>
-
-                    </div>
-                </div>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                {referencePhotos.map((photo) => <CaseCard key={photo} item={featured[photo]} photo={photo} />)}
             </div>
-        </section>
+            <div className="action-row mt-6">
+                <a href="#knowledge" className="inline-flex items-center gap-3 font-semibold text-foreground hover:text-gold">
+                    {t("button")}
+                    <ArrowRight aria-hidden="true" className="size-5 text-accent rtl:rotate-180" />
+                </a>
+            </div>
+        </MotionSection>
     );
 }

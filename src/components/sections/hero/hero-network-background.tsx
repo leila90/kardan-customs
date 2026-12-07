@@ -19,15 +19,12 @@ const EXCHANGE_PATHS = [
 ];
 
 function LightPath({ d, exchange = false }: { d: string; exchange?: boolean }) {
-    const halo = exchange ? "#ffc15d" : "#ffbb50";
-    const core = exchange ? "#fff1cb" : "#fff1c8";
-
     return (
         <>
             <path
                 d={d}
                 fill="none"
-                stroke={halo}
+                stroke="var(--color-gold-highlight)"
                 strokeWidth="12"
                 strokeLinecap="round"
                 opacity="0.9"
@@ -36,7 +33,7 @@ function LightPath({ d, exchange = false }: { d: string; exchange?: boolean }) {
             <path
                 d={d}
                 fill="none"
-                stroke={core}
+                stroke="var(--color-gold-light)"
                 strokeWidth={exchange ? "2" : "2.2"}
                 strokeLinecap="round"
                 filter="url(#network-tight-glow)"
@@ -142,7 +139,7 @@ export default function HeroNetworkBackground({
     }, []);
 
     return (
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-transparent md:m-20 mx-10" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-transparent mx-2 sm:mx-10 md:m-20" aria-hidden="true">
             <svg
                 ref={svgRef}
                 viewBox="0 0 1672 941"
@@ -205,10 +202,10 @@ export default function HeroNetworkBackground({
 
                 <g id="network-logo-light" opacity="0">
                     <g filter="url(#network-soft-glow)">
-                        <rect x="948" y="409" width="425" height="86" fill="#ffd994" mask="url(#network-brand-mask)" />
+                        <rect x="948" y="409" width="425" height="86" fill="var(--color-gold-highlight)" mask="url(#network-brand-mask)" />
                     </g>
                     <g filter="url(#network-tight-glow)">
-                        <rect x="948" y="409" width="425" height="86" fill="#fff7dd" mask="url(#network-brand-mask)" />
+                        <rect x="948" y="409" width="425" height="86" fill="var(--bright-snow)" mask="url(#network-brand-mask)" />
                     </g>
                 </g>
 
@@ -218,9 +215,9 @@ export default function HeroNetworkBackground({
                 </g>
 
                 <g id="network-customer-confirmation" transform="translate(1552 505)" opacity="0">
-                    <circle r="25" fill="#17150e" />
-                    <circle r="27" fill="none" stroke="#f5cc79" strokeWidth="1.3" opacity="0.8" filter="url(#network-tight-glow)" />
-                    <circle id="network-confirmation-ring" r="28" fill="none" stroke="#f8d997" strokeWidth="1.5" opacity="0" />
+                    <circle r="25" fill="var(--color-solid-ink)" />
+                    <circle r="27" fill="none" stroke="var(--color-gold-highlight)" strokeWidth="1.3" opacity="0.8" filter="url(#network-tight-glow)" />
+                    <circle id="network-confirmation-ring" r="28" fill="none" stroke="var(--color-gold-light)" strokeWidth="1.5" opacity="0" />
                     <path
                         id="network-customer-check"
                         d="M-17-1 L-5 11 L18-15"
@@ -228,7 +225,7 @@ export default function HeroNetworkBackground({
                         strokeDasharray="1"
                         strokeDashoffset="1"
                         fill="none"
-                        stroke="#fff0bc"
+                        stroke="var(--color-gold-light)"
                         strokeWidth="4.5"
                         strokeLinecap="round"
                         strokeLinejoin="round"

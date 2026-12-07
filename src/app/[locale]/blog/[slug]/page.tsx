@@ -67,20 +67,20 @@ export default async function BlogPostPage({ params }: { params: Promise<PagePar
             <article className="mx-auto max-w-3xl">
                 <Link
                     href="/blog"
-                    className="mb-6 inline-flex text-sm font-medium text-[var(--color-accent)] hover:opacity-80"
+                    className="mb-6 inline-flex text-sm font-medium text-accent hover:opacity-80"
                 >
                     {t("backToList")}
                 </Link>
 
-                <h1 className="heading-1 text-[var(--color-text-primary)]">
+                <h1 className="heading-1 text-foreground">
                     {post.title[siteLocale]}
                 </h1>
 
-                <p className="mt-3 text-sm text-[var(--color-text-muted)]">
+                <p className="mt-3 text-sm text-muted">
                     {t("minuteRead", { minutes: post.minuteRead })}
                 </p>
 
-                <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-lg)]">
+                <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-card">
                     <Image
                         src={post.coverImage}
                         alt={post.title[siteLocale]}
@@ -91,7 +91,7 @@ export default async function BlogPostPage({ params }: { params: Promise<PagePar
                     />
                 </div>
 
-                <div className="prose-content mt-8 flex flex-col gap-5 text-[var(--color-text-secondary)]">
+                <div className="prose-content mt-8 flex flex-col gap-5 text-secondary-text">
                     {post.content[siteLocale].map((paragraph, index) => (
                         <p key={index}>{paragraph}</p>
                     ))}

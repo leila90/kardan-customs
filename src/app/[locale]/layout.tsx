@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "../globals.css";
 import {Locale, NextIntlClientProvider} from 'next-intl';
-import {inter, yekan} from "@/lib/font";
 import Navbar from "@/components/layout/navbar/navbar";
 import {getTranslations} from "next-intl/server";
 import Footer from "@/components/sections/footer/footer";
@@ -64,10 +63,6 @@ export default async function LocaleLayout({
 }) {
 
   const {locale} = await params;
-  const fontClass =
-      locale === "fa"
-          ? yekan.className
-          : inter.className;
 
     const t = await getTranslations("Navbar");
     const tCta = await getTranslations("Cta");
@@ -89,14 +84,15 @@ export default async function LocaleLayout({
       <NextIntlClientProvider>
       <OrganizationJsonLd />
       <div
-          className={`${fontClass}`}
+          className="site-theme"
+          lang={locale}
           dir={locale === "fa" ? "rtl" : "ltr"}
       >
           <Navbar
               labels={labels}
               cta={cta}
           />
-          <div className="bg-[var(--color-background)]">
+          <div className="bg-surface">
               {children}
           </div>
           <Footer locale={locale} />

@@ -17,7 +17,7 @@ type BlogListProps = {
 export default function BlogList({ posts, locale, readMoreLabel, minuteReadLabel, emptyLabel }: BlogListProps) {
     if (posts.length === 0) {
         return (
-            <p className="py-16 text-center text-[var(--color-text-muted)]">{emptyLabel}</p>
+            <p className="py-16 text-center text-muted">{emptyLabel}</p>
         );
     }
 

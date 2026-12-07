@@ -22,16 +22,16 @@ export default function GoldenInfoOrb({
                     absolute
                     -top-12
                     whitespace-nowrap
-                    rounded-full
+                    rounded-pill
                     border
-                    border-[var(--color-secondary)]/30
+                    border-cream/30
                     bg-black/60
                     px-4
                     py-1.5
                     text-xs
                     font-medium
                     tracking-wide
-                    text-[var(--color-secondary)]
+                    text-cream
                     backdrop-blur-md
                     transition-all
                     duration-500
@@ -46,8 +46,8 @@ export default function GoldenInfoOrb({
                 className="
                     absolute
                     inset-0
-                    rounded-full
-                    bg-[var(--color-secondary)]
+                    rounded-pill
+                    bg-cream
                     opacity-20
                     blur-2xl
                     animate-pulse
@@ -73,26 +73,26 @@ export default function GoldenInfoOrb({
                     w-14
                     items-center
                     justify-center
-                    rounded-full
+                    rounded-pill
                     border
-                    border-[var(--color-secondary)]/70
+                    border-cream/70
                     bg-black/80
-                    text-[var(--color-secondary)]
-                    shadow-[0_0_30px_rgba(198,146,43,0.18)]
+                    text-cream
+                    shadow-accent
                     transition-all
                     duration-300
                     hover:scale-105
-                    hover:border-[var(--color-secondary)]
-                    hover:shadow-[0_0_40px_rgba(198,146,43,0.35)]
+                    hover:border-cream
+                    hover:shadow-accent
                 "
             >
                 <span
                     className="
                         absolute
                         inset-1
-                        rounded-full
+                        rounded-pill
                         border
-                        border-[var(--color-secondary)]/20
+                        border-cream/20
                     "
                 />
 
@@ -109,7 +109,7 @@ export default function GoldenInfoOrb({
                         absolute
                         inset-0
                         overflow-hidden
-                        rounded-full
+                        rounded-pill
                     "
                 >
                     <span
@@ -126,7 +126,7 @@ export default function GoldenInfoOrb({
                             to-transparent
                             transition-all
                             duration-700
-                            group-hover:left-[120%]
+                            group-hover:left-full
                         "
                     />
                 </span>
@@ -139,11 +139,11 @@ export default function GoldenInfoOrb({
                     top-full
                     z-50
                     mt-5
-                    w-[280px]
+                    w-70
                     origin-top
                     transition-all
                     duration-300
-                    sm:w-[340px]
+                    sm:w-85
                     ${
                     isOpen
                         ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
@@ -157,12 +157,12 @@ export default function GoldenInfoOrb({
                     className="
                         relative
                         overflow-hidden
-                        rounded-2xl
+                        rounded-card
                         border
-                        border-[var(--color-secondary)]/30
-                        bg-[#111]/90
+                        border-cream/30
+                        bg-black/90
                         p-5
-                        shadow-[0_20px_70px_rgba(0,0,0,0.55)]
+                        shadow-xl
                         backdrop-blur-xl
                     "
                 >
@@ -175,8 +175,8 @@ export default function GoldenInfoOrb({
                             h-px
                             w-24
                             -translate-x-1/2
-                            bg-[var(--color-secondary)]
-                            shadow-[0_0_15px_rgba(198,146,43,0.7)]
+                            bg-cream
+                            shadow-accent
                         "
                     />
 
@@ -189,8 +189,8 @@ export default function GoldenInfoOrb({
                             -top-10
                             h-24
                             w-24
-                            rounded-full
-                            bg-[var(--color-secondary)]/10
+                            rounded-pill
+                            bg-cream/10
                             blur-2xl
                         "
                     />
@@ -205,10 +205,10 @@ export default function GoldenInfoOrb({
                                     shrink-0
                                     items-center
                                     justify-center
-                                    rounded-lg
+                                    rounded-card
                                     border
-                                    border-[var(--color-secondary)]/30
-                                    text-[var(--color-secondary)]
+                                    border-cream/30
+                                    text-cream
                                 "
                             >
                                 <Info size={15} strokeWidth={1.5} />

@@ -6,12 +6,11 @@ type FooterLinkItem = {
 type FooterLinkColumnProps = {
     heading: string;
     links: FooterLinkItem[];
-    widthClass?: string;
 };
 
-export default function FooterLinkColumn({ heading, links, widthClass = "lg:w-[15%]" }: FooterLinkColumnProps) {
+export default function FooterLinkColumn({ heading, links }: FooterLinkColumnProps) {
     return (
-        <div className={"flex w-full flex-col items-center text-center md:w-[45%] md:items-start md:text-start " + widthClass}>
+        <div className="flex min-w-0 flex-col items-center text-center md:items-start md:text-start">
             <h3 className="text-sm font-medium text-white">{heading}</h3>
             <div className="mt-6 flex flex-col gap-2">
                 {links.map((link) => (

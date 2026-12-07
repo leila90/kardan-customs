@@ -13,11 +13,11 @@ export default function HeroContent({t}: Props) {
                     <span
                         className="
                             inline-flex
-                            rounded-full
+                            rounded-pill
                             border
-                            border-[var(--color-border)]
-                            bg-[var(--color-primary)]
-                            text-[var(--color-border)]
+                            border-outline
+                            bg-ink
+                            text-outline
                             px-4
                             py-2
                             text-sm
@@ -32,7 +32,7 @@ export default function HeroContent({t}: Props) {
                             mx-auto
                             max-w-4xl
                             mt-6
-                            text-[var(--bright-snow)]
+                            text-cream
                         "
             >
 
@@ -45,7 +45,7 @@ export default function HeroContent({t}: Props) {
                         mx-auto
                         mt-6
                         max-w-2xl
-                        text-[var(--color-border)]
+                        text-outline
                         "
             >
                 {t('description')}
@@ -56,7 +56,7 @@ export default function HeroContent({t}: Props) {
                             mt-10
                             flex
                             flex-wrap
-                            justify-center
+                            justify-end
                             gap-4
                         "
             >

@@ -10,14 +10,14 @@ export default function HeroFloatingCard({
     return (
         <div
             className="
-                rounded-xl
+                rounded-card
                 border
-                border-[var(--color-border)]
+                border-outline
                 bg-white/90
                 backdrop-blur
                 p-4
                 shadow-xl
-                max-w-[240px]
+                max-w-60
             "
         >
             <div className="flex items-center gap-2">
@@ -27,8 +27,8 @@ export default function HeroFloatingCard({
                         size-6
                         items-center
                         justify-center
-                        rounded-full
-                        bg-[var(--color-support)]
+                        rounded-pill
+                        bg-support
                         text-white
                         text-xs
                     "
@@ -45,7 +45,7 @@ export default function HeroFloatingCard({
                 className="
                     mt-2
                     text-sm
-                    text-[var(--color-text-secondary)]
+                    text-secondary-text
                 "
             >
                 {description}

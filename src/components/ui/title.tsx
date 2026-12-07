@@ -26,18 +26,18 @@ export default function Title(props: SectionTitleProps
                         className="
                             text-xl
                             font-bold
-                            text-[var(--color-accent)]
+                            text-accent
                         "
                     >
                         {title}
                     </h3>
-                    <div className="relative flex flex-col items-end w-full lg:w-[340px] h-full">
+                    <div className="relative flex min-w-16 flex-1 flex-col items-end lg:max-w-85">
                         <div
-                            className={`w-full h-px ${locale === "fa" ? "bg-linear-to-l" : "bg-linear-to-r"} from-[var(--color-text-primary)] via-[var(--color-text-primary)]/50 to-[var(--color-text-primary)]/0`}>
+                            className={`w-full h-px ${locale === "fa" ? "bg-linear-to-l" : "bg-linear-to-r"} from-foreground via-foreground/50 to-foreground/0`}>
                         </div>
 
-                        <p className="m-0 lg:text-[9px] text-[7px] font-bold absolute bottom-1">
-                            <Image src={"/images/logo/logo-f-w.png"} alt={brand} width={70} height={12} />
+                        <p className="m-0 lg:text-micro text-micro font-bold absolute bottom-1">
+                            <Image src={"/images/logo/logo-f-w.png"} alt={brand} width={70} height={12} className="w-14 sm:w-18" />
                         </p>
                     </div>
                 </div>) : null}
@@ -54,12 +54,12 @@ export default function Title(props: SectionTitleProps
                             </circle>
                         </svg>
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold text-[var(--color-text-primary)]">
+                    <h3 className="mt-4 text-lg font-semibold text-foreground">
                     {subTitle}
                 </h3>
                 </div>) : null}
                 {description ? (<div className="font-light text-base flex items-center gap-2 overflow-visible mt-5">
-                    <h3 className="heading-4 text-[var(--color-text-primary)]">
+                    <h3 className="heading-4 text-foreground">
                     {description}
                 </h3>
                 </div>) : null }

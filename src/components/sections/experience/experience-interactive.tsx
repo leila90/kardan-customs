@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useLocale } from "next-intl";
-import { useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { useId, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
 export type ExperienceItem = {
@@ -27,105 +27,120 @@ export default function ExperienceInteractive({ items }: Props) {
     const locale = useLocale();
     const direction = locale === "fa" ? "rtl" : "ltr";
     const [activeIndex, setActiveIndex] = useState(0);
+    const panelId = useId();
+    const desktopPanelId = `${panelId}-desktop`;
     const activeItem = items[activeIndex] ?? items[0];
 
     if (!activeItem) return null;
 
-    return (
-        <div className="grid min-w-0 grid-cols-1 gap-5 p-3 sm:p-5 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,.96fr)] lg:gap-6 lg:p-4 xl:p-5" dir={direction}>
-            {/* Industry selector – right side on desktop */}
-            <nav className="order-1 min-w-0 lg:order-1" aria-label="انتخاب حوزه‌های تجربه">
+    const panelClass = "ui-card shadow-lg min-w-0 overflow-hidden";
+    const details = (
+        <>
+            <div className="relative h-52 rounded-control m-5 overflow-hidden bg-black/20 sm:h-64 lg:experience-media">
+                <Image
+                    key={activeItem.id}
+                    src={activeItem.image}
+                    alt={activeItem.imageAlt}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 48vw"
+                    unoptimized
+                    priority={activeIndex === 0}
+                    className="experience-image object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/5" />
+                <span className="absolute end-4 top-4 rounded-pill border border-white/20 bg-black/30 px-3 py-1 text-caption tracking-widest text-white/85 backdrop-blur-md">
+                    {activeItem.number} / {new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 }).format(items.length)}
+                </span>
+            </div>
 
-                <div className="flex flex-col">
+            <div key={`${activeItem.id}-content`} className="experience-copy flex flex-col p-5 sm:p-6 lg:p-5 xl:p-6">
+                <p className="mb-1 text-sm font-medium text-accent">
+                    {activeItem.eyebrow}
+                </p>
+                <h3 className="text-xl font-bold leading-relaxed text-foreground sm:text-2xl">
+                    {activeItem.heading}
+                </h3>
+                <p className="mt-2 text-sm leading-8 text-muted sm:text-base">
+                    {activeItem.description}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                    {activeItem.tags.map((tag) => (
+                        <span
+                            key={tag}
+                            className="rounded-pill border border-accent/45 px-3 py-1.5 text-xs text-foreground/90 transition-colors duration-300 hover:border-accent hover:bg-accent/10"
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                </div>
+                <div className="action-row">
+                    <Link
+                        href="/contact"
+                        className="group flex w-fit items-center gap-3 pt-6 text-sm text-foreground transition-colors hover:text-accent"
+                    >
+                        <span>{activeItem.action}</span>
+                        <ArrowRight
+                            size={19}
+                            className="text-accent rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
+                        />
+                    </Link>
+                </div>
+            </div>
+        </>
+    );
+
+    return (
+        <div className="grid min-w-0 grid-cols-1 gap-5 p-3 sm:p-5 lg:grid-cols-2 lg:gap-6 lg:p-4 xl:p-5" dir={direction}>
+            <nav className="min-w-0" aria-label={locale === "fa" ? "انتخاب حوزه‌های تجربه" : "Choose an industry"}>
+
+                <div className="flex flex-col gap-2">
                     {items.map((item, index) => {
-                        const selected = index === activeIndex;
+                        const selected = item.id === activeItem.id;
+                        const mobilePanelId = `${panelId}-${item.id}`;
 
                         return (
-                            <button
-                                key={item.id}
-                                type="button"
-                                onClick={() => setActiveIndex(index)}
-                                aria-pressed={selected}
-                                className={[
-                                    "group m-1 cursor-pointer relative grid min-h-14 w-full grid-cols-[2.1rem_minmax(0,1fr)_1.8rem] items-center gap-2 rounded-md border px-3 py-3 text-right transition-all duration-300 ease-out sm:min-h-[4.15rem] sm:px-4",
-                                    selected
-                                        ? "border-(--color-accent)/60 bg-(--color-accent)/10 shadow-[inset_0_1px_0_rgba(255,255,255,.05),0_8px_28px_rgba(0,0,0,.12)]"
-                                        : "border-(--color-text-muted)/10 bg-transparent hover:border-white/15 hover:bg-white/[0.035]",
-                                ].join(" ")}
-                            >
-                                <span className={`text-sm font-semibold transition-colors ${selected ? "text-(--color-accent)" : "text-(--color-text-muted)"}`}>
-                                    {item.number}
-                                </span>
-                                <span className={`min-w-0 text-sm font-semibold leading-7 transition-colors sm:text-base ${selected ? "text-(--color-text-primary)" : "text-(--color-text-primary)/90"}`}>
-                                    {item.title}
-                                </span>
-                                <ArrowLeft
-                                    size={19}
-                                    strokeWidth={1.7}
-                                    className={`justify-self-end transition-all duration-300 ${selected ? "-translate-x-1 text-(--color-accent)" : "text-(--color-text-muted) group-hover:-translate-x-1 group-hover:text-(--color-accent)"}`}
-                                />
-                            </button>
+                            <div key={item.id} className="min-w-0">
+                                <button
+                                    type="button"
+                                    onClick={(event) => {
+                                        const button = event.currentTarget;
+                                        setActiveIndex(index);
+                                        requestAnimationFrame(() => {
+                                            const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+                                            const inlinePanel = button.nextElementSibling;
+                                        if (inlinePanel?.getClientRects().length && button.getBoundingClientRect().top < headerBottom) {
+                                                button.scrollIntoView({ block: "start" });
+                                            }
+                                        });
+                                    }}
+                                    aria-pressed={selected}
+                                    aria-controls={`${mobilePanelId} ${desktopPanelId}`}
+                                    className="ui-selection group relative grid scroll-mt-24 min-h-14 w-full experience-selector items-center gap-2 px-3 py-3 text-start sm:min-h-16 sm:px-4"
+                                >
+                                    <span className={`text-sm font-semibold transition-colors ${selected ? "text-accent" : "text-muted"}`}>
+                                        {item.number}
+                                    </span>
+                                    <span className={`min-w-0 text-sm font-semibold leading-7 transition-colors sm:text-base ${selected ? "text-foreground" : "text-foreground/90"}`}>
+                                        {item.title}
+                                    </span>
+                                    <ArrowRight
+                                        size={19}
+                                        strokeWidth={1.7}
+                                        className={`justify-self-end rtl:rotate-180 transition-all duration-300 ${selected ? "rotate-90 text-accent rtl:rotate-90 lg:rotate-0 lg:translate-x-1 lg:rtl:rotate-180 lg:rtl:-translate-x-1" : "text-muted group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:text-accent"}`}
+                                    />
+                                </button>
+                                <div id={mobilePanelId} className="lg:hidden" aria-live="polite">
+                                    {selected && <article className={`mt-2 ${panelClass}`}>{details}</article>}
+                                </div>
+                            </div>
                         );
                     })}
                 </div>
             </nav>
 
-            {/* Detail panel – left side on desktop */}
-            <article
-                className="order-2 min-w-0 overflow-hidden rounded-md border border-(--color-accent)/35 bg-black/10 shadow-[0_18px_55px_rgba(0,0,0,.2)] lg:order-2"
-                aria-live="polite"
-            >
-                <div className="relative h-52 rounded-md m-5 overflow-hidden bg-black/20 sm:h-64 lg:h-[clamp(13rem,25vw,20rem)]">
-                    <Image
-                        key={activeItem.id}
-                        src={activeItem.image}
-                        alt={activeItem.imageAlt}
-                        fill
-                        sizes="(max-width: 1023px) 100vw, 48vw"
-                        unoptimized
-                        priority={activeIndex === 0}
-                        className="experience-image object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/5" />
-                    <span className="absolute left-4 top-4 rounded-full border border-white/20 bg-black/30 px-3 py-1 text-[11px] tracking-widest text-white/85 backdrop-blur-md">
-                        {activeItem.number} / ۰۸
-                    </span>
-                </div>
-
-                <div key={`${activeItem.id}-content`} className="experience-copy flex flex-col p-5 sm:p-6 lg:p-5 xl:p-6">
-                    <p className="mb-1 text-sm font-medium text-(--color-accent)">
-                        {activeItem.eyebrow}
-                    </p>
-                    <h3 className="text-xl font-bold leading-[1.7] text-(--color-text-primary) sm:text-2xl">
-                        {activeItem.heading}
-                    </h3>
-                    <p className="mt-2 text-sm leading-8 text-(--color-text-muted) sm:text-[.95rem]">
-                        {activeItem.description}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap gap-2">
-                        {activeItem.tags.map((tag) => (
-                            <span
-                                key={tag}
-                                className="rounded-full border border-(--color-accent)/45 px-3 py-1.5 text-xs text-(--color-text-primary)/90 transition-colors duration-300 hover:border-(--color-accent) hover:bg-(--color-accent)/10"
-                            >
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
-                    <div className="flex w-full">
-                        <Link
-                            href="/contact"
-                            className="mt-auto ms-auto flex w-fit items-center gap-3 pt-6 text-sm text-(--color-text-primary) transition-colors hover:text-(--color-accent)"
-                        >
-                            <span>{activeItem.action}</span>
-                            <ArrowLeft
-                                size={19}
-                                className="text-(--color-accent) transition-transform duration-300 group-hover:-translate-x-1"
-                            />
-                        </Link>
-                    </div>
-                </div>
+            <article id={desktopPanelId} className={`hidden lg:block ${panelClass}`} aria-live="polite">
+                {details}
             </article>
 
             <style jsx>{`

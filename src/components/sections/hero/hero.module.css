@@ -1,0 +1,29 @@
+@media (min-width: 64rem) and (max-height: 45rem) {
+    .artwork {
+        position: relative;
+        inset: auto;
+        flex: 1;
+        min-height: var(--hero-artwork-min-height);
+    }
+
+    .artwork > div {
+        margin-block: 0;
+    }
+
+    .intro {
+        flex: none;
+        margin-top: var(--hero-intro-offset-compact);
+    }
+
+    .intro p {
+        padding-block: calc(var(--spacing) * 3);
+    }
+
+    .card h2 {
+        padding-top: 0;
+    }
+
+    .card p {
+        padding-block: calc(var(--spacing) * 3) 0;
+    }
+}

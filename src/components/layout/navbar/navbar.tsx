@@ -22,15 +22,15 @@ export default function Navbar({
                     className="flex
             items-center
             justify-between
-            h-20">
+            h-16 gap-3 lg:h-20">
                     <NavbarLogo />
-                    <div className="hidden lg:block">
+                    <div className="hidden xl:block">
                         <NavbarLinks labels={labels} />
                     </div>
-                    <div className="hidden lg:block">
+                    <div className="hidden xl:block">
                         <NavbarActions cta={cta} />
                     </div>
-                    <div className="lg:hidden">
+                    <div className="xl:hidden">
                         <MobileMenu
                             labels={labels}
                             cta={cta}

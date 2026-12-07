@@ -18,9 +18,9 @@ type BlogCardProps = {
 export default function BlogCard({ post, locale, readMoreLabel, minuteReadLabel }: BlogCardProps) {
     return (
         <article
-            className="group flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-background)] transition-shadow duration-300 hover:shadow-lg"
+            className="ui-card group flex flex-col overflow-hidden transition-shadow hover:shadow-lg"
         >
-            <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] w-full overflow-hidden">
+            <Link href={`/blog/${post.slug}`} className="relative block aspect-preview w-full overflow-hidden">
                 <Image
                     src={post.coverImage}
                     alt={post.title[locale]}
@@ -31,23 +31,23 @@ export default function BlogCard({ post, locale, readMoreLabel, minuteReadLabel 
             </Link>
 
             <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
-                <span className="text-xs font-medium text-[var(--color-text-muted)]">
+                <span className="text-xs font-medium text-muted">
                     {minuteReadLabel}
                 </span>
 
-                <h3 className="heading-3 line-clamp-2 text-[var(--color-text-primary)]">
-                    <Link href={`/blog/${post.slug}`} className="hover:text-[var(--color-accent)]">
+                <h3 className="heading-3 line-clamp-2 text-foreground">
+                    <Link href={`/blog/${post.slug}`} className="hover:text-accent">
                         {post.title[locale]}
                     </Link>
                 </h3>
 
-                <p className="line-clamp-3 text-sm text-[var(--color-text-secondary)]">
+                <p className="line-clamp-3 text-sm text-secondary-text">
                     {post.description[locale]}
                 </p>
 
                 <Link
                     href={`/blog/${post.slug}`}
-                    className="mt-auto inline-flex w-fit items-center gap-1 text-sm font-semibold text-[var(--color-accent)] hover:opacity-80"
+                    className="mt-auto inline-flex w-fit self-end items-center gap-1 text-sm font-semibold text-accent hover:opacity-80"
                 >
                     {readMoreLabel}
                 </Link>

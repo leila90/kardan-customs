@@ -17,10 +17,10 @@ const LANGUAGES: Language[] = [
         label: "فارسی",
         dir: "rtl",
         flag: (
-            <svg className="size-4 rounded-full" viewBox="0 0 512 512">
-                <path fill="#239f40" d="M0 0h512v170.7H0z" />
-                <path fill="#fff" d="M0 170.7h512v170.6H0z" />
-                <path fill="#da0000" d="M0 341.3h512V512H0z" />
+            <svg className="size-4 rounded-pill" viewBox="0 0 512 512">
+                <path fill="var(--color-flag-iran-green)" d="M0 0h512v170.7H0z" />
+                <path fill="var(--color-solid-light)" d="M0 170.7h512v170.6H0z" />
+                <path fill="var(--color-flag-iran-red)" d="M0 341.3h512V512H0z" />
             </svg>
         ),
     },
@@ -29,19 +29,19 @@ const LANGUAGES: Language[] = [
         label: "English",
         dir: "ltr",
         flag: (
-            <svg className="shrink-0 size-3.5 rounded-full" xmlns="http://www.w3.org/2000/svg" id="flag-icon-css-us"
+            <svg className="shrink-0 size-3.5 rounded-pill" xmlns="http://www.w3.org/2000/svg" id="flag-icon-css-us"
                  viewBox="0 0 512 512">
                 <g fillRule="evenodd">
                     <g strokeWidth="1pt">
-                        <path fill="#bd3d44"
+                        <path fill="var(--color-flag-us-red)"
                               d="M0 0h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0z"
                               transform="scale(3.9385)"/>
-                        <path fill="#fff"
+                        <path fill="var(--color-solid-light)"
                               d="M0 10h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0zm0 20h247v10H0z"
                               transform="scale(3.9385)"/>
                     </g>
-                    <path fill="#192f5d" d="M0 0h98.8v70H0z" transform="scale(3.9385)"/>
-                    <path fill="#fff"
+                    <path fill="var(--color-flag-us-blue)" d="M0 0h98.8v70H0z" transform="scale(3.9385)"/>
+                    <path fill="var(--color-solid-light)"
                           d="M8.2 3l1 2.8H12L9.7 7.5l.9 2.7-2.4-1.7L6 10.2l.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8H45l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.4 1.7 1 2.7L74 8.5l-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9L92 7.5l1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm-74.1 7l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7H65zm16.4 0l1 2.8H86l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm-74 7l.8 2.8h3l-2.4 1.7.9 2.7-2.4-1.7L6 24.2l.9-2.7-2.4-1.7h3zm16.4 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8H45l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9L92 21.5l1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm-74.1 7l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7H65zm16.4 0l1 2.8H86l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm-74 7l.8 2.8h3l-2.4 1.7.9 2.7-2.4-1.7L6 38.2l.9-2.7-2.4-1.7h3zm16.4 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8H45l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9L92 35.5l1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm-74.1 7l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7H65zm16.4 0l1 2.8H86l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm-74 7l.8 2.8h3l-2.4 1.7.9 2.7-2.4-1.7L6 52.2l.9-2.7-2.4-1.7h3zm16.4 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8H45l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9L92 49.5l1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm-74.1 7l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7H65zm16.4 0l1 2.8H86l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm-74 7l.8 2.8h3l-2.4 1.7.9 2.7-2.4-1.7L6 66.2l.9-2.7-2.4-1.7h3zm16.4 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8H45l-2.4 1.7 1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9zm16.4 0l1 2.8h2.8l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h3zm16.5 0l.9 2.8h2.9l-2.3 1.7.9 2.7-2.4-1.7-2.3 1.7.9-2.7-2.4-1.7h2.9zm16.5 0l.9 2.8h2.9L92 63.5l1 2.7-2.4-1.7-2.4 1.7 1-2.7-2.4-1.7h2.9z"
                           transform="scale(3.9385)"/>
                 </g>
@@ -95,11 +95,8 @@ export default function LanguageSwitcher() {
                 aria-expanded={open}
                 onClick={() => setOpen((p) => !p)}
                 className={clsx(
-                    "inline-flex items-center gap-2 rounded-[var(--radius-md)] px-3 py-3 text-sm w-30",
-                    "bg-white text-zinc-800 hover:bg-zinc-50",
-                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-500",
-                    "dark:bg-neutral-900 dark:text-black dark:hover:bg-neutral-800",
-                    "text-[#7a5520] hover:text-[#3d2800] border-[#9a6e28]/25 bg-[#9a6e28]/6 hover:bg-[#9a6e28]/12 hover:border-[#9a6e28]/40",
+                    "language-trigger inline-flex w-30 items-center gap-2 rounded-control px-3 py-3 text-sm",
+                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
                 )}
             >
                 {active && (
@@ -111,7 +108,7 @@ export default function LanguageSwitcher() {
 
                 <svg
                     className={clsx(
-                        "size-4 transition-transform ml-2",
+                        "size-4 transition-transform ms-2",
                         open && "rotate-180"
                     )}
                     viewBox="0 0 24 24"
@@ -127,8 +124,7 @@ export default function LanguageSwitcher() {
             <div
                 role="menu"
                 className={clsx(
-                    "absolute right-0 mt-2 w-30 rounded-lg bg-white p-1 shadow-lg text-black",
-                    "dark:bg-neutral-800",
+                    "absolute end-0 z-10 mt-2 w-30 rounded-card bg-dropdown p-1 text-dropdown-label shadow-lg",
                     open
                         ? "opacity-100 scale-100"
                         : "pointer-events-none opacity-0 scale-95"
@@ -140,10 +136,10 @@ export default function LanguageSwitcher() {
                         role="menuitem"
                         onClick={() => selectLang(lang)}
                         className={clsx(
-                            "flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm",
-                            "hover:bg-zinc-100 dark:hover:bg-neutral-700",
+                            "flex w-full items-center gap-2 rounded-control px-3 py-2 text-sm",
+                            "hover:bg-dropdown-active",
                             active?.code === lang.code &&
-                            "bg-zinc-100 dark:bg-neutral-700 font-medium"
+                            "bg-dropdown-active font-medium"
                         )}
                     >
                         {lang.flag}

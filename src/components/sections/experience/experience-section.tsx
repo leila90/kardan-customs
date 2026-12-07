@@ -10,7 +10,7 @@ export default async function ExperienceSection() {
     return (
         <section
             id="experience"
-            className="mx-5 my-8 bg-transparent md:mx-30 md:my-12"
+            className="section-inset section-stack-spacious bg-transparent"
         >
             <Title
                 brand={t("brand")}

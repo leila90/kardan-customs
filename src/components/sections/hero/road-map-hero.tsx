@@ -10,8 +10,8 @@ import {
     BriefcaseBusiness,
 } from "lucide-react";
 
-const GOLD = "#ffde00";
-const HOT_GOLD = "#ffffff";
+const GOLD = "var(--color-gold-highlight)";
+const HOT_GOLD = "var(--color-solid-light)";
 
 const steps = [
     { title: "تعامل", icon: Handshake, x: "14%", y: "17%", large: false },
@@ -68,9 +68,9 @@ export default function IsometricRoadmap() {
         <section
             dir="rtl"
             className="
-        relative w-full overflow-hidden rounded-3xl text-white
-        h-[420px] sm:h-[520px] md:h-[620px]
-        lg:h-[720px] lg:w-1/2
+        relative w-full overflow-hidden rounded-card text-white
+        h-105 sm:h-130 md:h-155
+        lg:h-180 lg:w-1/2
         [--roadmap-scale:.52]
         sm:[--roadmap-scale:.66]
         md:[--roadmap-scale:.82]
@@ -80,7 +80,7 @@ export default function IsometricRoadmap() {
             style={{ perspective: "3500px" }}
         >
             <div
-                className="absolute left-1/2 top-1/2 h-[760px] w-[1120px]"
+                className="absolute left-1/2 top-1/2 h-190 w-280"
                 style={{
                     transformStyle: "preserve-3d",
                     transform:
@@ -88,10 +88,10 @@ export default function IsometricRoadmap() {
                 }}
             >
                 <div
-                    className="absolute inset-0 rounded-[42px] opacity-50"
+                    className="absolute inset-0 rounded-card opacity-50"
                     style={{
                         backgroundImage:
-                            "linear-gradient(rgba(255,215,0,.20) 1px, transparent 1px), linear-gradient(90deg, rgba(255,215,0,.20) 1px, transparent 1px)",
+                            "linear-gradient(color-mix(in srgb, var(--color-gold-highlight) 20%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-gold-highlight) 20%, transparent) 1px, transparent 1px)",
                         backgroundSize: "48px 48px",
                     }}
                 />
@@ -111,10 +111,10 @@ export default function IsometricRoadmap() {
                         </filter>
 
                         <linearGradient id="movingGoldMap" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="rgba(255,215,0,0)" />
-                            <stop offset="44%" stopColor="rgba(255,215,0,1)" />
-                            <stop offset="55%" stopColor="rgba(255,243,163,1)" />
-                            <stop offset="100%" stopColor="rgba(255,215,0,0)" />
+                            <stop offset="0%" stopColor="color-mix(in srgb, var(--color-gold-highlight) 0%, transparent)" />
+                            <stop offset="44%" stopColor="color-mix(in srgb, var(--color-gold-highlight) 100%, transparent)" />
+                            <stop offset="55%" stopColor="color-mix(in srgb, var(--color-gold-light) 100%, transparent)" />
+                            <stop offset="100%" stopColor="color-mix(in srgb, var(--color-gold-highlight) 0%, transparent)" />
                         </linearGradient>
                     </defs>
 
@@ -123,7 +123,7 @@ export default function IsometricRoadmap() {
                             key={i}
                             d={d}
                             fill="none"
-                            stroke="rgba(255,255,255,.58)"
+                            stroke="color-mix(in srgb, var(--color-solid-light) 58%, transparent)"
                             strokeWidth="1"
                             strokeLinecap="round"
                             strokeDasharray="6 8"
@@ -133,7 +133,7 @@ export default function IsometricRoadmap() {
                     <path
                         d={mainPath}
                         fill="none"
-                        stroke="rgba(255,215,255,.58)"
+                        stroke="color-mix(in srgb, var(--color-gold-light) 58%, transparent)"
                         strokeWidth="2"
                         strokeLinecap="round"
                         filter="url(#mapGlow)"
@@ -202,21 +202,21 @@ export default function IsometricRoadmap() {
                         >
                             <motion.div
                                 className={[
-                                    "mx-auto flex items-center justify-center rounded-full border bg-black/10 backdrop-blur-md",
+                                    "mx-auto flex items-center justify-center rounded-pill border bg-black/10 backdrop-blur-md",
                                     item.large
-                                        ? "h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 border-[3px]"
+                                        ? "h-20 w-20 sm:h-24 sm:w-24 md:h-28 md:w-28 border-3"
                                         : "h-14 w-14 sm:h-16 sm:w-16 md:h-20 md:w-20 border",
                                 ].join(" ")}
                                 style={{
                                     borderColor: GOLD,
                                     boxShadow:
-                                        "0 0 22px rgba(255,215,0,.8), 0 0 70px rgba(255,215,0,.75), inset 0 0 20px rgba(255,215,0,.25)",
+                                        "0 0 22px color-mix(in srgb, var(--color-gold-highlight) 80%, transparent), 0 0 70px color-mix(in srgb, var(--color-gold-highlight) 75%, transparent), inset 0 0 20px color-mix(in srgb, var(--color-gold-highlight) 25%, transparent)",
                                 }}
                                 animate={{
                                     boxShadow: [
-                                        "0 0 18px rgba(255,215,0,.55), 0 0 45px rgba(255,215,0,.55), inset 0 0 14px rgba(255,215,0,.18)",
-                                        "0 0 35px rgba(255,215,0,1), 0 0 95px rgba(255,215,0,.95), inset 0 0 28px rgba(255,215,0,.35)",
-                                        "0 0 18px rgba(255,215,0,.55), 0 0 45px rgba(255,215,0,.55), inset 0 0 14px rgba(255,215,0,.18)",
+                                        "0 0 18px color-mix(in srgb, var(--color-gold-highlight) 55%, transparent), 0 0 45px color-mix(in srgb, var(--color-gold-highlight) 55%, transparent), inset 0 0 14px color-mix(in srgb, var(--color-gold-highlight) 18%, transparent)",
+                                        "0 0 35px color-mix(in srgb, var(--color-gold-highlight) 100%, transparent), 0 0 95px color-mix(in srgb, var(--color-gold-highlight) 95%, transparent), inset 0 0 28px color-mix(in srgb, var(--color-gold-highlight) 35%, transparent)",
+                                        "0 0 18px color-mix(in srgb, var(--color-gold-highlight) 55%, transparent), 0 0 45px color-mix(in srgb, var(--color-gold-highlight) 55%, transparent), inset 0 0 14px color-mix(in srgb, var(--color-gold-highlight) 18%, transparent)",
                                     ],
                                 }}
                                 transition={{
@@ -234,22 +234,22 @@ export default function IsometricRoadmap() {
                                     strokeWidth={1.85}
                                     color={GOLD}
                                     style={{
-                                        filter: "drop-shadow(0 0 12px rgba(255,215,0,1))",
+                                        filter: "drop-shadow(0 0 12px color-mix(in srgb, var(--color-gold-highlight) 100%, transparent))",
                                     }}
                                 />
                             </motion.div>
 
                             <div
                                 className={[
-                                    "mt-2 sm:mt-3 rounded-xl border border-yellow-400/45 bg-black/75 font-semibold backdrop-blur-md",
+                                    "mt-2 sm:mt-3 rounded-card border border-yellow-400/45 bg-black/75 font-semibold backdrop-blur-md",
                                     item.large
                                         ? "px-4 py-1.5 text-base sm:px-5 sm:py-2 sm:text-xl md:text-2xl"
                                         : "px-3 py-1.5 text-sm sm:px-4 sm:text-base md:px-5 md:py-2 md:text-xl",
                                 ].join(" ")}
                                 style={{
                                     color: GOLD,
-                                    textShadow: "0 0 18px rgba(255,215,0,1)",
-                                    boxShadow: "0 12px 26px rgba(0,0,0,.6)",
+                                    textShadow: "var(--shadow-accent)",
+                                    boxShadow: "var(--shadow-lg)",
                                 }}
                             >
                                 {item.title}
@@ -262,15 +262,15 @@ export default function IsometricRoadmap() {
                     <div
                         key={i}
                         className="
-              absolute rounded-lg border border-white/20 bg-black/65
-              px-2.5 py-1 text-[10px] text-white/90 backdrop-blur-md
+              absolute rounded-card border border-white/20 bg-black/65
+              px-2.5 py-1 text-micro text-white/90 backdrop-blur-md
               sm:px-3 sm:py-1.5 sm:text-xs
               md:px-4 md:text-sm
             "
                         style={{
                             left: x,
                             top: y,
-                            boxShadow: "0 8px 18px rgba(0,0,0,.55)",
+                            boxShadow: "var(--shadow-sm)",
                         }}
                     >
                         {text}

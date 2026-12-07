@@ -171,10 +171,10 @@ export default function DecisionRiver({ logoSrc }: Props) {
     return (
         <div
             ref={root}
-            className="absolute inset-0 z-0 overflow-hidden bg-[var(--hero-bg)]"
+            className="absolute inset-0 z-0 overflow-hidden bg-black"
             aria-hidden="true"
         >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_27%_50%,rgba(200,146,45,0.14),transparent_38%),linear-gradient(90deg,rgba(7,9,11,0.05),rgba(7,9,11,0.35)_58%,rgba(7,9,11,0.82))]" />
+            <div className="absolute inset-0 river-illumination" />
 
             <svg
                 className="absolute inset-0 h-full w-full"
@@ -191,9 +191,9 @@ export default function DecisionRiver({ logoSrc }: Props) {
                     </filter>
 
                     <linearGradient id="riverAmber" x1="0" x2="1" y1="0" y2="0">
-                        <stop offset="0%" stopColor="#F7F3EA" stopOpacity="0.2" />
-                        <stop offset="48%" stopColor="#C8922D" stopOpacity="0.85" />
-                        <stop offset="100%" stopColor="#E8BC62" stopOpacity="0.95" />
+                        <stop offset="0%" stopColor="var(--bright-snow)" stopOpacity="0.2" />
+                        <stop offset="48%" stopColor="var(--color-accent)" stopOpacity="0.85" />
+                        <stop offset="100%" stopColor="var(--color-gold-highlight)" stopOpacity="0.95" />
                     </linearGradient>
                 </defs>
 
@@ -210,7 +210,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                             className="ambient-thread"
                             d={pathBetween(x1, y, x2, y + ((i % 3) - 1) * 6, bend)}
                             fill="none"
-                            stroke="#C8922D"
+                            stroke="var(--color-accent)"
                             strokeOpacity="0.15"
                             strokeWidth="0.16"
                             strokeDasharray="1 5"
@@ -226,7 +226,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                         className="ghost-path"
                         d={pathToCenter(n.id, n.x, n.y)}
                         fill="none"
-                        stroke="#C8922D"
+                        stroke="var(--color-accent)"
                         strokeWidth="0.28"
                         strokeDasharray="0.3 2.4"
                         strokeLinecap="round"
@@ -280,7 +280,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                                 x={bx}
                                 y={by}
                                 textAnchor="middle"
-                                fill="#E8BC62"
+                                fill="var(--color-gold-highlight)"
                                 fontSize="1.5"
                                 opacity="0"
                                 transform="translate(0 1)"
@@ -294,12 +294,12 @@ export default function DecisionRiver({ logoSrc }: Props) {
                 {/* ghost node markers (very faint, no glow) */}
                 {ghostNodes.map((n) => (
                     <g key={n.id} className="river-node">
-                        <circle cx={n.x} cy={n.y} r="1.8" fill="#C8922D" opacity="0.05" />
+                        <circle cx={n.x} cy={n.y} r="1.8" fill="var(--color-accent)" opacity="0.05" />
                         <text
                             x={n.x}
                             y={n.y - 2.4}
                             textAnchor="middle"
-                            fill="#F7F3EA"
+                            fill="var(--bright-snow)"
                             fontSize="1.75"
                             fontWeight="500"
                             opacity="0.25"
@@ -316,7 +316,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                             cx={n.x}
                             cy={n.y}
                             r="2.2"
-                            fill="#C8922D"
+                            fill="var(--color-accent)"
                             opacity="0.08"
                             filter="url(#softGlow)"
                         />
@@ -324,7 +324,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                             x={n.x}
                             y={n.y - 2.8}
                             textAnchor="middle"
-                            fill="#F7F3EA"
+                            fill="var(--bright-snow)"
                             fontSize="2"
                             fontWeight="600"
                         >
@@ -340,7 +340,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                             cx={n.x}
                             cy={n.y}
                             r="3.4"
-                            fill="#C8922D"
+                            fill="var(--color-accent)"
                             opacity="0.12"
                             filter="url(#softGlow)"
                         />
@@ -348,7 +348,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                             x={n.x}
                             y={n.y - 3.4}
                             textAnchor="middle"
-                            fill="#F7F3EA"
+                            fill="var(--bright-snow)"
                             fontSize="2.5"
                             fontWeight="700"
                         >
@@ -365,7 +365,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                         cy={kardanCenter.y}
                         rx="9"
                         ry="14"
-                        fill="#C8922D"
+                        fill="var(--color-accent)"
                         opacity="0.24"
                         filter="url(#softGlow)"
                     />
@@ -391,7 +391,7 @@ export default function DecisionRiver({ logoSrc }: Props) {
                         x={kardanCenter.x}
                         y={kardanCenter.y + 11.5}
                         textAnchor="middle"
-                        fill="#F7F3EA"
+                        fill="var(--bright-snow)"
                         fontSize="2.6"
                         fontWeight="700"
                     >
@@ -410,14 +410,14 @@ export default function DecisionRiver({ logoSrc }: Props) {
                             cx={x}
                             cy={y}
                             r={i % 4 === 0 ? 0.22 : 0.14}
-                            fill={i % 3 === 0 ? "#F7F3EA" : "#C8922D"}
+                            fill={i % 3 === 0 ? "var(--bright-snow)" : "var(--color-accent)"}
                             opacity="0.1"
                         />
                     );
                 })}
             </svg>
 
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_27%_50%,transparent_0%,rgba(7,9,11,0.1)_46%,rgba(7,9,11,0.7)_100%)]" />
+            <div className="absolute inset-0 river-vignette" />
         </div>
     );
 }

@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "titleTemplate": "%s | Kardan Customs",
-    "defaultTitle": "Kardan Customs | Professional Customs Clearance Solutions",
+    "defaultTitle": "Kardan Customs | Professional Customs Clearance and Customs Services",
     "description": "Kardan Customs provides professional customs clearance, order registration and customs consulting services for international trade with speed, accuracy and transparency.",
     "ogAlt": "Kardan Customs"
   },
@@ -23,7 +23,7 @@
   },
   "Blog": {
     "metaTitle": "Knowledge Base",
-    "metaDescription": "Articles and expert guides from Kardan Customs on customs clearance, order registration and trade regulations.",
+    "metaDescription": "Articles and expert guides from Kardan Customs on customs clearance, order registration and customs regulations.",
     "heading": "Knowledge Base",
     "subheading": "Latest articles and expert guides on customs and international trade",
     "readMore": "Read more",
@@ -33,22 +33,22 @@
   },
   "Hero": {
     "badge": "Kardan Customs",
-    "title": "Before execution, the path becomes clear.",
-    "description": "Where regulation, risk, cost, time and documentation meet, Kardan makes the path calm, understandable, and decisive.",
+    "title": "Every important decision needs a clear path.",
+    "description": "Before work begins, Kardan reviews how decisions affect one another and what they mean for the project's timeline, costs and risks.",
     "primaryButton": "Start Your Case Review",
     "secondaryButton": "How Kardan Works",
     "items": [
       {
-        "title": "Knowledge base and project experience",
-        "desc": "A precise understanding of your goods, route, constraints and actual goals."
+        "title": "Before purchase",
+        "desc": "Supplier, contract and import feasibility"
       },
       {
-        "title": "15+ years of specialized experience",
-        "desc": "Reviewing points that can lead to delays, imbalance or hidden costs."
+        "title": "Before shipping",
+        "desc": "Documentation, permits and shipping coordination"
       },
       {
-        "title": "Official customs broker of the Islamic Republic of Iran",
-        "desc": "Comparing practical options before choosing the right route."
+        "title": "At customs",
+        "desc": "Tariff classification, valuation and clearance procedure"
       }
     ]
   },
@@ -112,10 +112,10 @@
     ]
   },
   "ExperienceSection": {
-    "brand": "Industries",
-    "title": "Understanding every industry,",
-    "subTitle": "is part of understanding every project.",
-    "description": "Choose the industry related to your project.",
+    "brand": "Kardan Customs",
+    "title": "Areas of Expertise",
+    "subTitle": "Understanding the industry is part of understanding the project.",
+    "description": "Choose the industry relevant to your project.",
     "items": [
       {
         "id": "pharma",
@@ -131,13 +131,13 @@
           "Supply documents",
           "Permits"
         ],
-        "action": "Explore projects in this industry"
+        "action": "Review your project in this industry"
       },
       {
         "id": "mobile",
         "number": "02",
-        "title": "Mobile & Communication Equipment",
-        "eyebrow": "Mobile and communication equipment",
+        "title": "Mobile Phones & Communications Equipment",
+        "eyebrow": "Mobile phones and communications equipment",
         "heading": "From order registration to reliable arrival",
         "description": "We coordinate import requirements, identifiers, technical documents and clearance steps for communication equipment.",
         "image": "/images/experience/02.jpg",
@@ -147,7 +147,7 @@
           "Technical documents",
           "Related permits"
         ],
-        "action": "Explore projects in this industry"
+        "action": "Review your project in this industry"
       },
       {
         "id": "automotive",
@@ -163,7 +163,7 @@
           "Technical requirements",
           "Import process"
         ],
-        "action": "Explore projects in this industry"
+        "action": "Review your project in this industry"
       },
       {
         "id": "digital",
@@ -173,13 +173,13 @@
         "heading": "Precision in technology equipment details",
         "description": "We carefully follow product classification, technical specifications and the documents and permits required for digital equipment.",
         "image": "/images/experience/04.jpg",
-        "imageAlt": "Electronic circuit board",
+        "imageAlt": "Electronic circuit board and technology components",
         "tags": [
           "Product classification",
           "Technical specifications",
           "Import documents"
         ],
-        "action": "Explore projects in this industry"
+        "action": "Review your project in this industry"
       },
       {
         "id": "machinery",
@@ -195,7 +195,7 @@
           "Valuation",
           "Permits"
         ],
-        "action": "Explore projects in this industry"
+        "action": "Review your project in this industry"
       },
       {
         "id": "materials",
@@ -211,7 +211,7 @@
           "Safety documents",
           "Legal requirements"
         ],
-        "action": "Explore projects in this industry"
+        "action": "Review your project in this industry"
       },
       {
         "id": "petrochemical",
@@ -227,7 +227,7 @@
           "Quality documents",
           "Specialist freight"
         ],
-        "action": "Explore projects in this industry"
+        "action": "Review your project in this industry"
       },
       {
         "id": "medical",
@@ -243,13 +243,13 @@
           "Registration & permits",
           "Standards"
         ],
-        "action": "Explore projects in this industry"
+        "action": "Review your project in this industry"
       }
     ]
   },
   "ExperienceDomains": {
     "brand": "Kardan Customs",
-    "title": "Our Experience Domains",
+    "title": "Industries We Serve",
     "subTitle": "Industries we have experience in",
     "description": "From understanding the goods to documents, transport routes and execution requirements, every part is reviewed as part of the whole chain.",
     "items": [
@@ -286,13 +286,16 @@
         "desc": "Follow execution through the final handover with an integrated view of the journey."
       }
     ],
-    "button": "View All Domains"
+    "button": "View All Industries"
   },
   "CooperationPathSection": {
-    "eyebrow": "COOPERATION PATH",
+    "shortBrand": "Kardan",
+    "overview": "At every stage, the scope of work and expected outcome are clear.",
+    "brand": "Kardan Customs",
+    "title": "How We Work Together",
     "titleBefore": "From the first conversation,",
-    "titleAccent": "to execution and beyond",
-    "description": "Every engagement begins with understanding your needs and moves forward through clear planning and continuous support.",
+    "titleAccent": "through support during execution",
+    "description": "We begin by understanding your needs in detail, then work toward the result through clear planning and ongoing support.",
     "cta": "Explore your project path",
     "arrow": "→",
     "steps": [
@@ -306,7 +309,7 @@
       {
         "number": "02",
         "title": "Explore possible paths",
-        "description": "We assess potential solutions against technical, operational, and budget considerations.",
+        "description": "We assess possible solutions and implementation options for technical feasibility, timing and cost.",
         "outcomeLabel": "STEP OUTCOME",
         "outcome": "A clear evaluation of viable options"
       },
@@ -327,10 +330,11 @@
     ]
   },
   "WhyKardanSection": {
-    "eyebrow": "WHY KARDAN",
+    "brand": "Kardan Customs",
+    "title": "Why Kardan",
     "kicker": "Experience, trust & expertise",
-    "titleBefore": "A strong foundation for",
-    "titleAccent": "confident decisions.",
+    "titleBefore": "Support for",
+    "titleAccent": "decision-making and execution.",
     "description": "Project experience, formal execution support, and continuous learning are the foundations of working with Kardan.",
     "link": "About Kardan",
     "items": [
@@ -343,7 +347,7 @@
         "description": "The founders' background in commerce and customs affairs."
       },
       {
-        "title": "Formal execution support",
+        "title": "Licensed Customs Brokerage",
         "description": "Customs procedures are carried out through an officially licensed customs brokerage."
       },
       {
@@ -362,6 +366,24 @@
     "button": "View All Cases"
   },
   "RealCases": {
+    "referenceCases": {
+      "customs": {
+        "title": "Release of 40 bulk bags through Imam Khomeini Airport Customs",
+        "desc": "From release approval to loading the shipment"
+      },
+      "car": {
+        "title": "Vehicle purchase from Germany",
+        "desc": "Coordinating purchase documents, transport and vehicle registration"
+      },
+      "trucks": {
+        "title": "Order registration for imported tractor units",
+        "desc": "Tracking the quota and permit status"
+      }
+    },
+    "shortBrand": "Kardan",
+    "introTitle": "From Kardan's project experience",
+    "introDescription": "Explore examples of Kardan's import and customs clearance work and the outcome of each case.",
+    "showLess": "Show featured cases",
     "brand": "Kardan Customs",
     "title": "Real Cases",
     "button": "View All Cases",
@@ -394,6 +416,22 @@
     "button": "Review Project Route"
   },
   "Contact": {
+    "shortBrand": "Kardan",
+    "sectionTitle": "Work with Kardan",
+    "channelHeading": "What part of your project can we discuss?",
+    "channelDescription": "Choose how you would like to get in touch about your project.",
+    "phone": "Phone",
+    "phoneDescription": "Speak with the Kardan office",
+    "whatsapp": "WhatsApp",
+    "whatsappDescription": "Send us a message about your project",
+    "emailDescription": "Discuss working together by email",
+    "socialHeading": "Kardan on social media",
+    "instagram": "Instagram",
+    "telegram": "Telegram",
+    "formHeading": "Message Kardan",
+    "replyTo": "Email or phone number",
+    "subject": "Subject",
+    "emailDraftNotice": "The button opens a draft in your email app.",
     "brand": "Kardan Customs",
     "title": "Contact Us",
     "subTitle": "Our team is ready to answer your questions about customs clearance and customs affairs.",

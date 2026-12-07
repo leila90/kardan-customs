@@ -26,15 +26,15 @@ export default function NavLink({
                 "relative py-2 transition-all duration-300  font-medium",
 
                 isActive
-                    ? "text-[var(--color-accent)] font-medium"
-                    : "text-[var(--color-secondary)] hover:text-[var(--color-accent)]"
+                    ? "text-accent font-medium"
+                    : "text-cream hover:text-accent"
             )}
         >
             {children}
 
             <span
                 className={clsx(
-                    "absolute left-0 bottom-0 h-[2px] rounded-full bg-[var(--color-accent)] transition-all duration-300",
+                    "absolute start-0 bottom-0 h-0.5 rounded-pill bg-accent transition-all duration-300",
 
                     isActive
                         ? "w-full"

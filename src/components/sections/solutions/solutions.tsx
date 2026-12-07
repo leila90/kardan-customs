@@ -22,21 +22,21 @@ export default async function Solutions() {
     const items = t.raw("items") as { title: string; desc: string }[];
 
     return (
-        <section id="solutions" className="mx-5 my-5 bg-transparent md:mx-30 md:my-10">
+        <section id="solutions" className="section-inset section-stack bg-transparent">
             <Title brand={t("brand")} title={t("title")} subTitle={t("subTitle")} description={t("description")}/>
             <div
-                className=" mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-6 lg:gap-0 ">
+                className=" mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 xl:grid-cols-6 xl:gap-0 ">
                 {items.map((item, i) => (
                     <div key={item.title} className=" relative flex items-stretch justify-center lg:px-6 ">
                         <SolutionsCard title={item.title} desc={item.desc} icon={featureIcons[i] ?? featureIcons[0]}/>
                         {/* Vertical separator */}
                         {i !=0 && i < items.length && (
-                            <div aria-hidden="true" className=" pointer-events-none absolute right-0 top-1/2 hidden h-full w-px -translate-y-1/3 bg-gradient-to-b from-transparent via-white/30 to-transparent lg:block "/>)}
+                            <div aria-hidden="true" className=" pointer-events-none absolute start-0 top-1/2 hidden h-full w-px -translate-y-1/3 bg-gradient-to-b from-transparent via-white/30 to-transparent xl:block "/>)}
                     </div>
                 ))}
             </div>
-            <div className={"relative flex items-stretch justify-center my-20"}>
-                <Button variant={"ghost"} className={"border-[var(--color-accent)] bg-transparent text-[var(--color-accent)] hover:bg-[var(--color-accent)]/5 px-15"}>
+            <div className={"action-row my-20"}>
+                <Button variant={"ghost"} className={"button-wide"}>
                     {t("button")}
                     <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 ltr:ml-5 rtl:mr-5 rtl:ml-0 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                 </Button>

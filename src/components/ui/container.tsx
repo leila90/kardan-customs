@@ -11,7 +11,7 @@ export default function Container({
                                   }: ContainerProps) {
     return (
         <div
-            className={`mx-auto w-full px-4 lg:px-8 ${className}`}
+            className={`mx-auto w-full px-(--container-padding) lg:px-(--container-padding-lg) ${className}`}
             style={{
                 maxWidth: "var(--container-max-width)",
             }}

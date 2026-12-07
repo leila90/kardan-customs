@@ -19,21 +19,21 @@ export default async function KnowledgePreview() {
                 <div className="mb-10 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
                     <div className="max-w-2xl">
                         <div
-                            className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--color-accent)]/25 bg-[var(--color-accent)]/5 px-3 py-1.5 text-xs font-medium text-[var(--color-accent)]">
+                            className="mb-4 inline-flex items-center gap-2 rounded-pill border border-accent/25 bg-accent/5 px-3 py-1.5 text-xs font-medium text-accent">
                             <BookOpen size={14}/>
                             <span>{t("eyebrow")}</span>
                         </div>
-                        <h2 className="text-3xl font-semibold tracking-tight text-[var(--color-text-primary)] sm:text-4xl lg:text-5xl">
+                        <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                             {t("title")}
                         </h2>
-                        <p className="mt-4 max-w-xl text-sm leading-7 text-[var(--color-text-secondary)] sm:text-base">
+                        <p className="mt-4 max-w-xl text-sm leading-7 text-secondary-text sm:text-base">
                             {t("description")}
                         </p>
                     </div>
 
                     <Link
                         href="/blog"
-                        className="group inline-flex w-fit items-center gap-2 border-b border-[var(--color-accent)]/40 pb-2 text-sm font-semibold text-[var(--color-accent)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-text-primary)]"
+                        className="group inline-flex w-fit self-end items-center gap-2 border-b border-accent/40 pb-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:text-foreground"
                     >
                         {t("viewAll")}
                         <ArrowUpLeft
@@ -43,9 +43,9 @@ export default async function KnowledgePreview() {
                 </div>
 
                 <div className="relative">
-                    <div className="pointer-events-none absolute -inset-6 rounded-[2rem]"/>
+                    <div className="pointer-events-none absolute -inset-6 rounded-card"/>
                     <div className="relative">
-                        <div className="pointer-events-none absolute -inset-6 rounded-[2rem]"/>
+                        <div className="pointer-events-none absolute -inset-6 rounded-card"/>
 
                         <div className="relative grid grid-cols-1 gap-5 lg:grid-cols-4">
 
@@ -73,8 +73,8 @@ export default async function KnowledgePreview() {
                             </div>
 
                             {/* Empty / Future Content - 1/4 */}
-                            <div className="flex w-full lg:col-span-1 items-center justify-center">
-                                <Button variant={"ghost"} className={"border-[var(--color-accent)] bg-transparent text-[var(--color-accent)] hover:bg-[var(--color-accent)]/5 px-15"}>
+                            <div className="action-row w-full items-center lg:col-span-1">
+                                <Button variant={"ghost"} className={"button-wide"}>
                                 {t("button")}
                                 <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 ltr:ml-5 rtl:mr-5 rtl:ml-0 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
                             </Button>

@@ -20,25 +20,11 @@ export default function Button({
     return (
         <button
             className={clsx(
-                "inline-flex items-center justify-center",
-                "rounded-[var(--radius-md)]",
-                "px-6 py-3",
-                "text-sm font-medium",
-                "transition-all duration-300",
-                "cursor-pointer",
-
+                "ui-button",
                 {
-                    /* Primary */
-                    "bg-[var(--color-accent)] text-white hover:opacity-90":
-                        variant === "primary",
-
-                    /* Secondary */
-                    "bg-[var(--color-primary)] text-[var(--color-background)] hover:opacity-90":
-                        variant === "secondary",
-
-                    /* Ghost */
-                    "border-1":
-                        variant === "ghost",
+                    "button-primary": variant === "primary",
+                    "button-secondary": variant === "secondary",
+                    "button-outline": variant === "ghost",
                 },
 
                 className

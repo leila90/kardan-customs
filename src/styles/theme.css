@@ -34,7 +34,7 @@
     --color-yellow-400: var(--color-gold-highlight);
     --color-zinc-100: var(--secondary-bg);
     --shadow-sm: 0 2px 6px color-mix(in srgb, var(--color-solid-ink) 18%, transparent);
-    --shadow-accent: 0 0 24px color-mix(in srgb, var(--color-accent) 24%, transparent);
+    --shadow-accent: 0 0 20px color-mix(in srgb, var(--color-accent) 19%, transparent);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
     --spacing: 0.25rem;
@@ -100,8 +100,9 @@
         0 0 60px color-mix(in srgb, var(--navigation-gold) 6%, transparent);
     --motion-section-enter: 650ms;
     --motion-section-stagger: 90ms;
-    --graphite: #2b2b2b;
-    --amber: #ae801b;
+    --motion-cooperation-hop: 2s;
+    --graphite: #000000;
+    --amber: #ffb700;
     --deep-olive: #56624a;
     --bright-snow: #f8f7f4;
 
@@ -126,6 +127,7 @@
     --color-text-muted: var(--gray);
 
     --color-support: var(--deep-olive);
+    --color-gold-patina: color-mix(in srgb, var(--color-accent) 52%, var(--graphite));
     --color-gold-shade: color-mix(in srgb, var(--color-accent) 70%, var(--color-solid-ink));
     --color-gold-highlight: color-mix(in srgb, var(--color-accent) 45%, var(--bright-snow));
     --color-gold-light: color-mix(in srgb, var(--color-accent) 18%, var(--bright-snow));
@@ -137,9 +139,9 @@
     --color-dropdown-highlight: var(--color-zinc-100);
 
     /* Reusable surfaces and states */
-    --surface-card: color-mix(in srgb, var(--color-solid-light) 3%, transparent);
+    --surface-card: color-mix(in srgb, var(--color-gold-light) 4%, transparent);
     --surface-accent: color-mix(in srgb, var(--color-accent) 8%, transparent);
-    --border-subtle: color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+    --border-subtle: color-mix(in srgb, var(--color-gold-patina) 22%, transparent);
     --border-accent: color-mix(in srgb, var(--color-accent) 65%, transparent);
     --shadow-card: var(--shadow-lg);
     --radius-hero-card: calc(1.5rem * var(--corner-scale));
@@ -147,9 +149,9 @@
     --surface-hero-glass-hover: color-mix(in srgb, var(--graphite) 12%, transparent);
     --shadow-hero-card: 0 20px 80px -20px color-mix(in srgb, var(--color-solid-ink) 45%, transparent);
     --shadow-hero-card-hover: 0 30px 100px -20px color-mix(in srgb, var(--color-solid-ink) 55%, transparent);
-    --gradient-hero-glass: radial-gradient(ellipse at top right, var(--surface-card), transparent 65%), linear-gradient(to right, transparent, color-mix(in srgb, var(--color-solid-light) 30%, transparent), transparent) top center / 85% 1px no-repeat;
+    --gradient-hero-glass: radial-gradient(ellipse at top right, var(--surface-card), transparent 65%), linear-gradient(to right, transparent, color-mix(in srgb, var(--color-gold-highlight) 36%, transparent), transparent) top center / 85% 1px no-repeat;
     --gradient-hero-sweep: linear-gradient(110deg, transparent 44%, color-mix(in srgb, var(--color-gold-highlight) 15%, transparent) 50%, transparent 56%);
-    --gradient-newsletter-button: linear-gradient(to bottom, color-mix(in srgb, var(--color-accent) 50%, transparent), color-mix(in srgb, var(--color-accent) 20%, transparent));
+    --gradient-newsletter-button: linear-gradient(155deg, color-mix(in srgb, var(--color-accent) 34%, var(--kardan-black)), color-mix(in srgb, var(--color-accent) 12%, var(--kardan-black)));
     --gradient-glass: radial-gradient(ellipse at top right, var(--surface-accent), transparent 65%);
     --motion-control: 200ms;
     --motion-reveal: 900ms;
@@ -182,12 +184,12 @@
     --type-body-sm-leading: 1.7;
 
     /* Hero spacing */
-    --hero-intro-offset-mobile: 8rem;
+    --hero-intro-offset-mobile: clamp(5.5rem, 15svh, 8rem);
     --hero-intro-offset-tablet: 9rem;
     --hero-intro-offset-desktop: 10rem;
     --hero-intro-offset-compact: clamp(7rem, 19svh, 9rem);
     --hero-artwork-min-height: 10rem;
-    --hero-footer-space-mobile: 4rem;
+    --hero-footer-space-mobile: clamp(1.5rem, 6svh, 4rem);
     --hero-footer-space-desktop: 3rem;
 
     /* Shared section gutters */
@@ -297,7 +299,7 @@
 @utility ui-navigation {
     border-radius: var(--radius-navigation);
     border-color: color-mix(in srgb, var(--navigation-gold) 20%, transparent);
-    background-color: color-mix(in srgb, var(--navigation-surface) 80%, transparent);
+    background-color: color-mix(in srgb, var(--carbon-black) 80%, transparent);
     box-shadow: var(--shadow-navigation);
 }
 
@@ -314,7 +316,11 @@
 }
 
 @utility hero-boundary {
-    bottom: calc(-1 * var(--hero-footer-space));
+    bottom: calc(-1 * (var(--hero-footer-space) + var(--hero-footer-overlap)));
+}
+
+@utility hero-footer-fade {
+    mask-image: linear-gradient(to bottom, black calc(100% - var(--hero-footer-overlap) - var(--hero-footer-space)), transparent);
 }
 
 @utility media-soft-edges {
@@ -561,7 +567,9 @@
 }
 
 .cooperation-timeline {
-    --marker-size: calc(var(--spacing) * 12);
+    --marker-size: calc(var(--spacing) * 16);
+    --connector-breadth: calc(var(--spacing) * 4);
+    --connector-color: color-mix(in srgb, var(--color-accent) 44%, transparent);
     display: grid;
 }
 
@@ -572,26 +580,64 @@
     gap: calc(var(--spacing) * 4);
 }
 
-.cooperation-step:not(:last-child)::before {
-    content: "";
-    position: absolute;
-    inset-block: calc(var(--marker-size) / 2) calc(var(--marker-size) / -2);
-    inset-inline-start: calc(var(--marker-size) / 2);
-    inline-size: 1px;
-    background: var(--border-subtle);
-}
-
 .cooperation-marker {
     position: relative;
+    z-index: 1;
     display: grid;
     inline-size: var(--marker-size);
     aspect-ratio: 1;
     place-items: center;
     align-self: start;
-    border-radius: var(--radius-pill);
-    background: var(--color-accent);
-    color: var(--color-solid-ink);
-    font-weight: var(--font-weight-bold);
+    border-color: var(--cooperation-outline, var(--border-subtle));
+    color: var(--bright-snow);
+}
+
+.cooperation-stage-icon {
+    inline-size: calc(var(--spacing) * 11.25);
+    block-size: auto;
+}
+
+.cooperation-icon-detail {
+    stroke: var(--color-accent);
+}
+
+@media (hover: hover) {
+    .cooperation-step:hover {
+        --cooperation-highlight: var(--color-gold-light);
+        --cooperation-outline: var(--border-accent);
+    }
+}
+
+.cooperation-connector {
+    --connector-direction: to bottom;
+    --connector-start: 0 -100%;
+    --connector-rail-size: 1px 100%;
+    --connector-trace-size: 2px 100%;
+    position: absolute;
+    inset-inline-start: calc((var(--marker-size) - var(--connector-breadth)) / 2);
+    inset-block-start: var(--marker-size);
+    inline-size: var(--connector-breadth);
+    block-size: calc(100% - var(--marker-size));
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(var(--connector-color), var(--connector-color)) center / var(--connector-rail-size) no-repeat;
+}
+
+.cooperation-trace {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: linear-gradient(
+        var(--connector-direction),
+        transparent 48%,
+        var(--color-accent) 84%,
+        var(--color-gold-light) 100%
+    ) center / var(--connector-trace-size) no-repeat;
+    filter: drop-shadow(0 0 var(--spacing) var(--color-accent));
+}
+
+.cooperation-outcome-label {
+    color: var(--cooperation-highlight, var(--color-gold-highlight));
 }
 
 .cooperation-step-copy {
@@ -605,8 +651,23 @@
 
 @media (width >= theme(--breakpoint-lg)) {
     .cooperation-timeline {
-        --marker-size: calc(var(--spacing) * 14);
         grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .cooperation-connector {
+        --connector-direction: to right;
+        --connector-start: -100% 0;
+        --connector-rail-size: 100% 1px;
+        --connector-trace-size: 100% 2px;
+        inset-inline-start: calc(50% + var(--marker-size) / 2);
+        inset-block-start: calc((var(--marker-size) - var(--connector-breadth)) / 2);
+        inline-size: calc(100% - var(--marker-size));
+        block-size: var(--connector-breadth);
+    }
+
+    .cooperation-connector:dir(rtl) {
+        --connector-direction: to left;
+        --connector-start: 100% 0;
     }
 
     .cooperation-step {
@@ -616,19 +677,8 @@
         text-align: center;
     }
 
-    .cooperation-step:not(:last-child)::before {
-        inset-block: calc(var(--marker-size) / 2) auto;
-        inset-inline-start: 50%;
-        inline-size: 100%;
-        block-size: 1px;
-    }
-
     .cooperation-step-copy {
         padding: 0 calc(var(--spacing) * 4);
-    }
-
-    .cooperation-step-copy h3 {
-        min-block-size: 2lh;
     }
 }
 
@@ -678,6 +728,7 @@
 
 @utility hero-section {
     --hero-footer-space: var(--hero-footer-space-mobile);
+    --hero-footer-overlap: clamp(1.25rem, 3vw, 3rem);
     padding-bottom: var(--hero-footer-space);
 
     @media (width >= theme(--breakpoint-sm)) {
@@ -706,7 +757,7 @@
 }
 
 .navigation-shine {
-    background-image: linear-gradient(to right, transparent, color-mix(in srgb, var(--navigation-gold) 40%, transparent), transparent);
+    background-image: linear-gradient(to right, transparent, color-mix(in srgb, var(--navigation-gold) 55%, transparent), transparent);
 }
 
 .navigation-action {
@@ -758,27 +809,49 @@
     .motion-section .motion-part:nth-child(3) { --motion-order: 2; }
     .motion-section .motion-part:nth-child(4) { --motion-order: 3; }
 
-    .motion-section[data-entered="true"] .cooperation-marker {
-        animation: marker-glow var(--motion-reveal) var(--ease-smooth) both;
-        animation-delay: calc(var(--motion-order, 0) * var(--motion-section-stagger));
+    .cooperation-section .cooperation-timeline {
+        --cooperation-play-state: paused;
     }
 
-    .motion-section[data-entered="true"] .cooperation-step:not(:last-child)::before {
-        --line-scale: 1 0;
-        transform-origin: top;
-        animation: draw-timeline var(--motion-section-enter) var(--ease-smooth) both;
-        animation-delay: calc(var(--motion-order, 0) * var(--motion-section-stagger));
+    .cooperation-section[data-in-view] .cooperation-timeline {
+        --cooperation-play-state: running;
     }
 
-    @media (width >= theme(--breakpoint-lg)) {
-        .motion-section[data-entered="true"] .cooperation-step:not(:last-child)::before {
-            --line-scale: 0 1;
-            transform-origin: left center;
-        }
+    .cooperation-section[data-entered="true"] .cooperation-connector[data-travel="moving"] .cooperation-trace {
+        animation: cooperation-connector-flow var(--motion-cooperation-hop) linear both;
+        animation-play-state: var(--cooperation-play-state);
+    }
 
-        .motion-section[data-entered="true"] .cooperation-step:dir(rtl):not(:last-child)::before {
-            transform-origin: right center;
-        }
+    .cooperation-section .cooperation-step:first-child .cooperation-connector[data-travel="moving"] .cooperation-trace {
+        animation-delay: var(--motion-section-enter);
+    }
+
+    .cooperation-section .cooperation-connector[data-travel="arrived"] .cooperation-trace {
+        animation: cooperation-connector-fade var(--motion-control) var(--ease-smooth) both;
+        animation-play-state: var(--cooperation-play-state);
+    }
+
+    .cooperation-section .cooperation-step[data-reached="true"] :is(.cooperation-marker, .cooperation-icon-detail, .cooperation-outcome-label) {
+        animation-duration: var(--motion-cooperation-hop);
+        animation-timing-function: var(--ease-smooth);
+        animation-play-state: var(--cooperation-play-state);
+    }
+
+    .cooperation-section .cooperation-step[data-reached="true"] .cooperation-marker {
+        animation-name: cooperation-icon-light;
+    }
+
+    .cooperation-section .cooperation-step[data-reached="true"] .cooperation-icon-detail {
+        stroke-dasharray: 1;
+        animation-name: cooperation-icon-draw;
+    }
+
+    .cooperation-section .cooperation-step[data-reached="true"] .cooperation-outcome-label {
+        animation-name: cooperation-outcome-light;
+    }
+
+    .cooperation-marker {
+        transition: border-color var(--motion-control), box-shadow var(--motion-control);
     }
 
     .motion-section .case-reference-photo,
@@ -823,8 +896,38 @@
         to { filter: brightness(1); }
     }
 
-    @keyframes draw-timeline {
-        from { scale: var(--line-scale); }
-        to { scale: 1 1; }
+    @keyframes cooperation-icon-light {
+        0%, 75%, 100% {
+            scale: 1;
+            border-color: var(--cooperation-outline, var(--border-subtle));
+            color: var(--bright-snow);
+            box-shadow: 0 0 0 transparent;
+        }
+        8%, 28% {
+            scale: 1.12;
+            border-color: var(--color-gold-highlight);
+            color: var(--color-solid-light);
+            box-shadow: var(--shadow-accent);
+        }
+    }
+
+    @keyframes cooperation-icon-draw {
+        from { stroke-dashoffset: 1; }
+        36%, 100% { stroke-dashoffset: 0; }
+    }
+
+    @keyframes cooperation-outcome-light {
+        0%, 85%, 100% { color: var(--cooperation-highlight, var(--color-gold-highlight)); }
+        16%, 60% { color: var(--color-gold-light); }
+    }
+
+    @keyframes cooperation-connector-flow {
+        from { translate: var(--connector-start); opacity: 1; }
+        to { translate: 0 0; opacity: 1; }
+    }
+
+    @keyframes cooperation-connector-fade {
+        from { opacity: 1; }
+        to { opacity: 0; }
     }
 }

@@ -9,7 +9,7 @@ export default function NewsletterForm({ heading, placeholder, submitLabel }: Ne
     return (
         <div className="col-span-2 flex min-w-0 flex-col items-center text-center md:items-start md:text-start">
             <h3 className="text-sm font-medium text-white">{heading}</h3>
-            <form className="newsletter-field mt-4 flex h-13 w-full max-w-80 items-center gap-2 py-1.5">
+            <form className="newsletter-field mt-4 flex h-13 w-full max-w-80 items-center gap-2 py-1.5 xl:max-w-none">
                 <input
                     type="email"
                     name="email"

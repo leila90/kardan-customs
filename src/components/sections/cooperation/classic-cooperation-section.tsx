@@ -1,4 +1,5 @@
-﻿import {ArrowRight} from "lucide-react";
+﻿import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
+import {ArrowRight} from "lucide-react";
 import {getTranslations} from "next-intl/server";
 import Title from "@/components/ui/title";
 import ClassicCooperationSteps, {type ClassicCooperationStep} from "./classic-cooperation-steps";
@@ -19,8 +20,8 @@ export default async function ClassicCooperationSection() {
                 </div>
                 <ClassicCooperationSteps steps={steps} />
                 <div className="action-row mt-10">
-                    <a href="#contactUs" className="ui-button button-outline">
-                        {t("cta")} <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
+                    <a href="#contactUs" className={sectionActionClass}>
+                        <SectionAction>{t("cta")}</SectionAction>
                     </a>
                 </div>
             </div>

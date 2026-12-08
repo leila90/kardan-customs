@@ -1,9 +1,9 @@
+import SectionAction from "@/components/ui/section-action";
 import {getTranslations} from "next-intl/server";
 import Image from "next/image";
 import Title from "@/components/ui/title";
 import SolutionsCard from "@/components/ui/cards/solution-card";
 import Button from "@/components/ui/button";
-import {ArrowRight} from "lucide-react";
 
 /**
  * Icon assets paired with each localized feature by index. Icons are visual
@@ -36,9 +36,8 @@ export default async function Solutions() {
                 ))}
             </div>
             <div className={"action-row my-20"}>
-                <Button variant={"ghost"} className={"button-wide"}>
-                    {t("button")}
-                    <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 ltr:ml-5 rtl:mr-5 rtl:ml-0 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                <Button variant="ghost" className="group button-wide">
+                    <SectionAction>{t("button")}</SectionAction>
                 </Button>
             </div>
         </section>

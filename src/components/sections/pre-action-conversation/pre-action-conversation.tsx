@@ -6,7 +6,7 @@ export default async function PreActionConversation() {
     const items = t.raw("items") as { title: string; desc: string }[];
 
     return (
-        <section id="pre-action" className="section-inset section-stack bg-transparent">
+        <section id="pre-action" className="section-inset section-stack relative z-1 bg-transparent">
             <Title brand={t("title")} title={t("title")} subTitle={t("subTitle")} description={t("description")}/>
 
                 <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">

@@ -19,13 +19,13 @@ export default function Home() {
             <PreActionConversation />
             <Solutions />
             <ExperienceSection />
-            <ExperienceDomains />
-            <ClassicCooperationSection />
+                <CooperationPathSection />
+            {/*<ExperienceDomains />*/}
+            {/*<ClassicCooperationSection />*/}
             <WhyKardanSection />
-            <ClassicRealCases />
-            <RouteCta />
-            <ClassicContactSection />
-            <CooperationPathSection />
+            {/*<ClassicRealCases />*/}
+            {/*<RouteCta />*/}
+            {/*<ClassicContactSection />*/}
             <RealCases />
             <ContactUs />
         </>

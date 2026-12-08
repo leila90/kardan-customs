@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import {useId, type FormEvent} from "react";
+import SectionAction from "@/components/ui/section-action";
 import Button from "@/components/ui/button";
 
 type ContactFormLabels = {
@@ -71,7 +72,9 @@ export default function ContactForm({labels, email, classic = false}: {labels: C
             <p id={`${id}-notice`} className="text-sm text-muted">{labels.emailDraftNotice}</p>
             <div className={classic ? "action-row items-center gap-4" : "action-row"}>
                 {labels.agreement && <p className="me-auto max-w-xs text-sm text-muted">{labels.agreement}</p>}
-                <Button type="submit" className={classic ? "classic-contact-submit ms-auto" : undefined}>{labels.submit}</Button>
+                <Button type="submit" variant="ghost" className={classic ? "group button-wide ms-auto" : "group button-wide"}>
+                    <SectionAction>{labels.submit}</SectionAction>
+                </Button>
             </div>
         </form>
     );

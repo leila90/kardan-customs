@@ -1,4 +1,5 @@
-import {ArrowRight, ArrowUpLeft, BookOpen} from "lucide-react";
+import SectionAction from "@/components/ui/section-action";
+import {ArrowUpLeft, BookOpen} from "lucide-react";
 import {getLocale, getTranslations} from "next-intl/server";
 import {Link} from "@/i18n/navigation";
 import BlogCard from "@/components/sections/blog/blog-card";
@@ -74,10 +75,9 @@ export default async function KnowledgePreview() {
 
                             {/* Empty / Future Content - 1/4 */}
                             <div className="action-row w-full items-center lg:col-span-1">
-                                <Button variant={"ghost"} className={"button-wide"}>
-                                {t("button")}
-                                <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 ltr:ml-5 rtl:mr-5 rtl:ml-0 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
-                            </Button>
+                                <Button variant="ghost" className="group button-wide">
+                                    <SectionAction>{t("button")}</SectionAction>
+                                </Button>
                             </div>
 
                         </div>

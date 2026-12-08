@@ -2,7 +2,11 @@
 
 import {useEffect, useRef, type ComponentPropsWithoutRef} from "react";
 
-export default function MotionSection({className, children, ...props}: ComponentPropsWithoutRef<"section">) {
+type MotionSectionProps = ComponentPropsWithoutRef<"section"> & {
+    trackVisibility?: boolean;
+};
+
+export default function MotionSection({className, children, trackVisibility = false, ...props}: MotionSectionProps) {
     const ref = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -10,14 +14,15 @@ export default function MotionSection({className, children, ...props}: Component
         if (!section || !("IntersectionObserver" in window)) return;
 
         const observer = new IntersectionObserver(([entry]) => {
+            if (trackVisibility) section.toggleAttribute("data-in-view", entry.isIntersecting);
             if (!entry.isIntersecting) return;
             section.dataset.entered = "true";
-            observer.disconnect();
+            if (!trackVisibility) observer.disconnect();
         }, {rootMargin: "0px 0px -15% 0px"});
 
         observer.observe(section);
         return () => observer.disconnect();
-    }, []);
+    }, [trackVisibility]);
 
     return (
         <section {...props} className={`motion-section ${className ?? ""}`} ref={ref}>

@@ -1,5 +1,6 @@
 "use client";
 
+import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useId, useState } from "react";
@@ -77,13 +78,9 @@ export default function ExperienceInteractive({ items }: Props) {
                 <div className="action-row">
                     <Link
                         href="/contact"
-                        className="group flex w-fit items-center gap-3 pt-6 text-sm text-foreground transition-colors hover:text-accent"
+                        className={sectionActionClass}
                     >
-                        <span>{activeItem.action}</span>
-                        <ArrowRight
-                            size={19}
-                            className="text-accent rtl:rotate-180 transition-transform duration-300 group-hover:translate-x-1 rtl:group-hover:-translate-x-1"
-                        />
+                        <SectionAction>{activeItem.action}</SectionAction>
                     </Link>
                 </div>
             </div>

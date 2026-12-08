@@ -1,5 +1,5 @@
+import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
 import MotionSection from "@/components/ui/motion-section";
-import {ArrowRight} from "lucide-react";
 import {getTranslations} from "next-intl/server";
 import SectionHeading from "@/components/ui/section-heading";
 
@@ -40,9 +40,8 @@ export default async function RealCases() {
                 {referencePhotos.map((photo) => <CaseCard key={photo} item={featured[photo]} photo={photo} />)}
             </div>
             <div className="action-row mt-6">
-                <a href="#knowledge" className="inline-flex items-center gap-3 font-semibold text-foreground hover:text-gold">
-                    {t("button")}
-                    <ArrowRight aria-hidden="true" className="size-5 text-accent rtl:rotate-180" />
+                <a href="#knowledge" className={sectionActionClass}>
+                    <SectionAction>{t("button")}</SectionAction>
                 </a>
             </div>
         </MotionSection>

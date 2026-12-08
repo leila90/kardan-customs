@@ -1,4 +1,5 @@
-﻿import {ArrowRight} from "lucide-react";
+﻿import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
+import {ArrowRight} from "lucide-react";
 import {getTranslations} from "next-intl/server";
 import {Link} from "@/i18n/navigation";
 import {RealCasesCard} from "@/components/ui/cards/real_cases_card";
@@ -20,8 +21,8 @@ export default async function ClassicRealCases() {
                     ))}
                 </div>
                 <div className="action-row">
-                    <Link href="/blog" className="ui-button button-outline button-wide">
-                        {t("button")} <ArrowRight aria-hidden="true" className="size-5 rtl:rotate-180" />
+                    <Link href="/blog" className={sectionActionClass}>
+                        <SectionAction>{t("button")}</SectionAction>
                     </Link>
                 </div>
             </div>

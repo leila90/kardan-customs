@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
@@ -31,13 +31,8 @@ export default async function RouteCta() {
                 </p>
 
                 <div className="mt-8">
-                    <Link href="/#contactUs" className="ui-button button-outline button-wide">
-                        {t("button")}
-
-                        <ArrowRight
-                            size={17}
-                            className="transition-transform duration-300 group-hover:translate-x-1 ltr:ml-5 rtl:mr-5 rtl:ml-0 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-                        />
+                    <Link href="/#contactUs" className={sectionActionClass}>
+                        <SectionAction>{t("button")}</SectionAction>
                     </Link>
                 </div>
             </div>

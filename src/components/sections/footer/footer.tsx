@@ -25,8 +25,8 @@ export default async function Footer({ locale }: { locale: Locale }) {
     return (
         <section id="footer" dir={locale === "fa" ? "rtl" : "ltr"}>
             <FooterHeader />
-            <footer className="bg-black px-4 pt-28 sm:pt-50 pb-12 sm:px-6 lg:px-8">
-                <div className="mx-auto w-full max-w-7xl">
+            <footer className="bg-black pt-28 sm:pt-50 pb-12">
+                <div className="section-inset">
                     <div className="grid grid-cols-2 gap-x-4 gap-y-12 xl:grid-cols-6 xl:gap-x-8">
                         <div className="col-span-2 flex min-w-0 flex-col items-center text-center md:items-start md:text-start">
                             <Image src="/images/logo/logo-f-w.png" alt={siteConfig.name} width={200} height={34} />
@@ -47,11 +47,11 @@ export default async function Footer({ locale }: { locale: Locale }) {
 
                     <div className="mt-16 mb-4 h-px w-full bg-linear-to-r from-transparent via-accent to-transparent" />
 
-                    <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+                    <div className="flex flex-col items-center justify-between gap-4 text-center md:flex-row md:text-start">
                         <p className="text-xs text-white/60">
                             {t("copyright", { year: new Date().getFullYear() })}
                         </p>
-                        <div className="flex items-center gap-6 self-end md:self-auto">
+                        <div className="flex items-center justify-center gap-6">
                             <a href="#" className="text-xs text-white/60 transition-colors hover:text-white">
                                 {t("terms")}
                             </a>

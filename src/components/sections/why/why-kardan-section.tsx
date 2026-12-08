@@ -1,5 +1,5 @@
+import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import styles from "./why-kardan-section.module.css";
 import Title from "@/components/ui/title";
@@ -64,14 +64,9 @@ export default async function WhyKardanSection() {
             <div className="action-row">
               <Link
                 href="/about"
-                className="group mt-10 inline-flex items-center gap-4 text-sm font-semibold text-accent transition-colors hover:text-white"
+                className={sectionActionClass}
               >
-                <span>{t("link")}</span>
-                <ArrowRight
-                  aria-hidden="true"
-                  size={20}
-                  className="transition-transform duration-300 group-hover:translate-x-2 rtl:rotate-180 rtl:group-hover:-translate-x-2"
-                />
+                  <SectionAction>{t("link")}</SectionAction>
               </Link>
             </div>
           </div>

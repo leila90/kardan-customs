@@ -1,3 +1,4 @@
+import SectionAction from "@/components/ui/section-action";
 import {
     ArrowRight,
     Boxes,
@@ -45,9 +46,8 @@ export default async function ExperienceDomains() {
                     })}
                 </div>
             <div className={"action-row my-20"}>
-                <Button variant={"ghost"} className={"button-wide"}>
-                    {t("button")}
-                    <ArrowRight size={17} className="transition-transform duration-300 group-hover:translate-x-1 ltr:ml-5 rtl:mr-5 rtl:ml-0 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
+                <Button variant="ghost" className="group button-wide">
+                    <SectionAction>{t("button")}</SectionAction>
                 </Button>
             </div>
         </section>

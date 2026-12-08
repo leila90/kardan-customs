@@ -45,7 +45,7 @@ export default async function ContactUs() {
     ];
 
     return (
-        <MotionSection id="work-with-kardan" aria-labelledby="contact-title" className="contact-section py-10 sm:py-14">
+        <MotionSection id="work-with-kardan" aria-labelledby="contact-title" className="py-10 sm:py-14">
             <div className="section-inset relative">
                 <SectionHeading id="contact-title" title={t("sectionTitle")} brand={t("shortBrand")} />
                 <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">

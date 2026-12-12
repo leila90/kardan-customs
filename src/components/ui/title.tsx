@@ -16,7 +16,7 @@ export default function Title(props: SectionTitleProps
     return (
 
             <div
-                className={`mb-4 ${marginTop ? "mt-"+marginTop : "mt-20"}`}
+                className={`mb-4 ${marginTop ? "mt-"+marginTop : "mt-10"}`}
                 style={{opacity: 1, transform: 'none'}}
             >
                 {/* Top small label */}

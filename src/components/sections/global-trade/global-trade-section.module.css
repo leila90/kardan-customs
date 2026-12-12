@@ -1,0 +1,206 @@
+.section {
+    position: relative;
+    isolation: isolate;
+    height: clamp(34rem, 59vw, 48rem);
+    min-height: 34rem;
+    overflow: hidden;
+    background: var(--color-background);
+}
+
+.ambient {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 34rem),
+        radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--color-gold-highlight) 4%, transparent), transparent 48rem);
+    pointer-events: none;
+}
+
+.globeStage {
+    position: absolute;
+    z-index: 0;
+    top: 12%;
+    left: 50%;
+    width: clamp(18rem, 44vw, 34rem);
+    aspect-ratio: 1;
+    transform: translateX(-50%);
+}
+
+.globe {
+    position: absolute;
+    inset: 9%;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--color-background);
+    box-shadow:
+        0 0 52px color-mix(in srgb, var(--color-accent) 9%, transparent),
+        0 18px 90px color-mix(in srgb, var(--color-background) 85%, transparent),
+        inset -30px -20px 70px color-mix(in srgb, var(--color-background) 88%, transparent),
+        inset 16px 10px 42px color-mix(in srgb, var(--bright-snow) 12%, transparent);
+}
+
+.mapTrack {
+    position: absolute;
+    inset: 0;
+    width: 400%;
+    opacity: .92;
+    animation: map-rotation 32s linear infinite;
+}
+
+.mapTile {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 50%;
+    height: 100%;
+    object-fit: fill;
+    filter: drop-shadow(0 0 2px color-mix(in srgb, var(--color-accent) 46%, transparent));
+}
+
+.mapTile:nth-child(2) {
+    left: 50%;
+}
+
+.globeGrid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-gold-highlight) 12%, transparent);
+    stroke-width: 1;
+    pointer-events: none;
+}
+
+.globeShade {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background:
+        radial-gradient(ellipse at 34% 24%, color-mix(in srgb, var(--bright-snow) 8%, transparent), transparent 38%),
+        linear-gradient(90deg, color-mix(in srgb, var(--color-background) 72%, transparent), transparent 26%, transparent 74%, color-mix(in srgb, var(--color-background) 68%, transparent)),
+        linear-gradient(0deg, color-mix(in srgb, var(--color-background) 48%, transparent), transparent 52%);
+    box-shadow: inset 0 0 52px color-mix(in srgb, var(--color-background) 68%, transparent);
+    pointer-events: none;
+}
+
+.globeShine {
+    position: absolute;
+    top: 8%;
+    left: 19%;
+    width: 28%;
+    height: 18%;
+    border-radius: 50%;
+    background: rgba(255, 250, 231, .13);
+    filter: blur(20px);
+    transform: rotate(-35deg);
+}
+
+.wave {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 59%;
+}
+
+.wave path {
+    fill: var(--color-background);
+}
+
+.copy {
+    position: absolute;
+    z-index: 2;
+    right: 1.5rem;
+    bottom: clamp(2.8rem, 8vw, 6.5rem);
+    left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0 0 .85rem;
+    color: var(--color-gold-highlight);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+}
+
+.eyebrow span {
+    display: block;
+    width: clamp(1.5rem, 5vw, 3.75rem);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-accent));
+    opacity: .78;
+}
+
+.eyebrow span:last-child {
+    transform: rotate(180deg);
+}
+
+.copy h2 {
+    max-width: 54rem;
+    margin: 0;
+    color: var(--bright-snow);
+    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: balance;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, .38);
+}
+
+.description {
+    max-width: 39rem;
+    margin: .85rem 0 0;
+    color: rgba(248, 247, 244, .68);
+    font-size: clamp(.85rem, 1.4vw, 1rem);
+    line-height: 1.9;
+    text-wrap: balance;
+}
+
+@keyframes map-rotation {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+    .section {
+        height: 35rem;
+        min-height: 35rem;
+    }
+
+    .globeStage {
+        top: 20%;
+        width: min(94vw, 25rem);
+    }
+
+    .wave {
+        height: 56%;
+    }
+
+    .copy {
+        right: 1.25rem;
+        bottom: 3.25rem;
+        left: 1.25rem;
+    }
+
+    .description {
+        max-width: 25rem;
+        margin-top: .65rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mapTrack {
+        animation: none;
+    }
+}

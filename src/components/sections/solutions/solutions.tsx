@@ -1,45 +1,41 @@
-import SectionAction from "@/components/ui/section-action";
 import {getTranslations} from "next-intl/server";
-import Image from "next/image";
 import Title from "@/components/ui/title";
 import SolutionsCard from "@/components/ui/cards/solution-card";
-import Button from "@/components/ui/button";
+import SolutionIcon, {type SolutionIconName} from "./solution-icon";
+import MotionSection from "@/components/ui/motion-section";
 
-/**
- * Icon assets paired with each localized feature by index. Icons are visual
- * assets (not translatable content) so they stay in code while copy lives in
- * messages/{locale}.json under the "WhyUs" namespace.
- */
-const featureIcons = [
-    "/images/icons/featuresIcons/technology-integrated-circuits.svg",
-    "/images/icons/featuresIcons/command-window-line.svg",
-    "/images/icons/featuresIcons/developer.svg",
-    "/images/icons/featuresIcons/responsive.svg",
+/** Icons are presentation; localized titles and descriptions live in messages. */
+const solutionIcons: readonly SolutionIconName[] = [
+    "trade-consulting",
+    "imports",
+    "exports",
+    "customs",
+    "suppliers",
+    "order-transfers",
+    "logistics",
+    "compliance",
 ];
 
 export default async function Solutions() {
     const t = await getTranslations("Solutions");
-    const items = t.raw("items") as { title: string; desc: string }[];
+    const items = (t.raw("items") as { title: string; desc: string }[])
+        .filter((item) => item.title?.trim() && item.desc?.trim() && !/[?؟]{2,}/.test(`${item.title}${item.desc}`))
+        .slice(0, 8);
 
     return (
-        <section id="solutions" className="section-inset section-stack bg-transparent">
+        <MotionSection id="solutions" className="solutions-section section-inset section-stack bg-transparent">
             <Title brand={t("brand")} title={t("title")} subTitle={t("subTitle")} description={t("description")}/>
-            <div
-                className=" mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 xl:grid-cols-6 xl:gap-0 ">
+            <div className="solutions-grid mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-5">
                 {items.map((item, i) => (
-                    <div key={item.title} className=" relative flex items-stretch justify-center lg:px-6 ">
-                        <SolutionsCard title={item.title} desc={item.desc} icon={featureIcons[i] ?? featureIcons[0]}/>
-                        {/* Vertical separator */}
-                        {i !=0 && i < items.length && (
-                            <div aria-hidden="true" className=" pointer-events-none absolute start-0 top-1/2 hidden h-full w-px -translate-y-1/3 bg-gradient-to-b from-transparent via-white/30 to-transparent xl:block "/>)}
+                    <div key={item.title} className="solutions-tile motion-part flex">
+                        <SolutionsCard
+                            title={item.title}
+                            desc={item.desc}
+                            icon={solutionIcons[i] && <SolutionIcon name={solutionIcons[i]} />}
+                        />
                     </div>
                 ))}
             </div>
-            <div className={"action-row my-20"}>
-                <Button variant="ghost" className="group button-wide">
-                    <SectionAction>{t("button")}</SectionAction>
-                </Button>
-            </div>
-        </section>
+        </MotionSection>
     );
 }

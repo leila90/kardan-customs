@@ -42,32 +42,34 @@ export default function ContactForm({labels, email, classic = false}: {labels: C
 
     return (
         <form
-            className={classic ? "space-y-6" : "contact-form motion-part space-y-4 p-5 sm:p-8"}
+            className={classic ? "space-y-6" : "contact-form motion-part flex h-full flex-col space-y-4"}
             action={`mailto:${email}`}
             method="post"
             encType="text/plain"
             onSubmit={openEmailDraft}
             aria-describedby={`${id}-notice`}
         >
-            {!classic && <h3 className="section-label mb-6 text-2xl font-bold text-foreground">{labels.heading}</h3>}
-            {fields.map((field) => (
-                <div key={field.name}>
-                    <label className="mb-2 block text-sm text-foreground" htmlFor={`${id}-${field.name}`}>{field.label}</label>
-                    <input
-                        className="ui-field"
-                        id={`${id}-${field.name}`}
-                        name={field.name}
-                        type={field.type}
-                        autoComplete={field.autoComplete}
-                        placeholder={field.placeholder}
-                        dir="auto"
-                        required
-                    />
-                </div>
-            ))}
+            {!classic && <h3 className="contact-form-heading mb-2 text-2xl font-bold text-foreground">{labels.heading}</h3>}
+            <div className={classic ? "" : "grid gap-x-4 gap-y-3 sm:grid-cols-2"}>
+                {fields.map((field) => (
+                    <div key={field.name} className={!classic && field.name === "subject" ? "sm:col-span-2" : undefined}>
+                        <label className="mb-2 block text-sm text-foreground" htmlFor={`${id}-${field.name}`}>{field.label}</label>
+                        <input
+                            className="ui-field"
+                            id={`${id}-${field.name}`}
+                            name={field.name}
+                            type={field.type}
+                            autoComplete={field.autoComplete}
+                            placeholder={field.placeholder}
+                            dir="auto"
+                            required
+                        />
+                    </div>
+                ))}
+            </div>
             <div>
                 <label className="mb-2 block text-sm text-foreground" htmlFor={`${id}-message`}>{labels.message}</label>
-                <textarea className="ui-field resize-y" id={`${id}-message`} name="message" rows={4} placeholder={labels.messagePlaceholder} dir="auto" required />
+                <textarea className="ui-field resize-y" id={`${id}-message`} name="message" rows={3} placeholder={labels.messagePlaceholder} dir="auto" required />
             </div>
             <p id={`${id}-notice`} className="text-sm text-muted">{labels.emailDraftNotice}</p>
             <div className={classic ? "action-row items-center gap-4" : "action-row"}>

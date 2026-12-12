@@ -59,28 +59,36 @@
     "description": "Our services support you across the full foreign trade chain, from planning to reliable execution.",
     "items": [
       {
-        "title": "Order Registration & Transfers",
-        "desc": "Importing is more than buying goods; we consider suppliers, permits, transport and clearance together."
+        "title": "Foreign Trade Consulting",
+        "desc": "Choose a suitable trade route and assess its implications before taking action."
       },
       {
-        "title": "Supplier Sourcing & Management",
-        "desc": "Every market has different requirements; we shape your export route around the destination."
+        "title": "Imports",
+        "desc": "From checking import feasibility to coordinating the steps involved."
       },
       {
-        "title": "International Transport & Logistics",
-        "desc": "Clearance is one part of the journey, not the whole journey; we handle it with structure and transparency."
+        "title": "Exports",
+        "desc": "Plan exports around the destination market and its requirements."
       },
       {
-        "title": "Customs Clearance & Customs Affairs",
-        "desc": "Sometimes the most important decision comes before the project starts. Let's begin there."
+        "title": "Customs Clearance & Affairs",
+        "desc": "Coordinate customs procedures and prepare the required documents."
       },
       {
-        "title": "Risk Management & Legal Compliance",
-        "desc": "Clearance is one part of the journey, not the whole journey; we handle it with structure and transparency."
+        "title": "Sourcing & Offer Evaluation",
+        "desc": "Compare suppliers and offers against the project's needs and conditions."
       },
       {
-        "title": "Foreign Trade Consulting & Planning",
-        "desc": "Sometimes the most important decision comes before the project starts. Let's begin there."
+        "title": "Order Registration & Permits",
+        "desc": "Get support with order registration and relevant product permits."
+      },
+      {
+        "title": "International Shipping Coordination",
+        "desc": "Coordinate freight and delivery timelines across international routes."
+      },
+      {
+        "title": "Customs Dispute Review",
+        "desc": "Review customs disputes and help pursue practical resolutions."
       }
     ],
     "button": "View All Solutions"
@@ -247,6 +255,11 @@
       }
     ]
   },
+  "GlobalTrade": {
+    "eyebrow": "A WORLDWIDE VIEW, A CLEARER WAY FORWARD",
+    "title": "Your business, connected to the world",
+    "description": "From origin to destination, we bring clarity to every cross-border decision."
+  },
   "ExperienceDomains": {
     "brand": "Kardan Customs",
     "title": "Industries We Serve",
@@ -366,20 +379,6 @@
     "button": "View All Cases"
   },
   "RealCases": {
-    "referenceCases": {
-      "customs": {
-        "title": "Release of 40 bulk bags through Imam Khomeini Airport Customs",
-        "desc": "From release approval to loading the shipment"
-      },
-      "car": {
-        "title": "Vehicle purchase from Germany",
-        "desc": "Coordinating purchase documents, transport and vehicle registration"
-      },
-      "trucks": {
-        "title": "Order registration for imported tractor units",
-        "desc": "Tracking the quota and permit status"
-      }
-    },
     "shortBrand": "Kardan",
     "introTitle": "From Kardan's project experience",
     "introDescription": "Explore examples of Kardan's import and customs clearance work and the outcome of each case.",
@@ -387,26 +386,44 @@
     "brand": "Kardan Customs",
     "title": "Real Cases",
     "button": "View All Cases",
+    "previous": "Previous cases",
+    "next": "Next cases",
+    "paginationLabel": "Choose a case slide",
     "items": [
+      {
+        "title": "Release of 40 bulk bags through Imam Khomeini Airport Customs",
+        "desc": "From release approval to loading the shipment",
+        "image": "/images/realcase/5.jpg"
+      },
+      {
+        "title": "Vehicle purchase from Germany",
+        "desc": "Coordinating purchase documents, transport and vehicle registration",
+        "image": "/images/realcase/1.jpg"
+      },
+      {
+        "title": "Order registration for imported tractor units",
+        "desc": "Tracking the quota and permit status",
+        "image": "/images/realcase/6.webp"
+      },
       {
         "title": "Importing medical equipment with specific standards",
         "desc": "Obtaining the required permits in less than 10 business days",
-        "image": "/images/knowlegde/medical.png"
+        "image": "/images/realcase/2.jpg"
       },
       {
         "title": "Importing industrial lines for a manufacturing project",
         "desc": "Reducing logistics costs and increasing efficiency",
-        "image": "/images/knowlegde/carPart.webp"
+        "image": "/images/realcase/7.webp"
       },
       {
         "title": "Importing pharmaceutical raw materials for a manufacturer",
         "desc": "Reducing clearance time from 21 days to 9 days",
-        "image": "/images/knowlegde/pharma.png"
+        "image": "/images/realcase/4.jpg"
       },
       {
-        "title": "Importing passenger and heavy vehicles",
-        "desc": "Importing and clearing requested luxury and heavy vehicles for clients",
-        "image": "/images/knowlegde/car.webp"
+        "title": "Import of passenger and heavy vehicles",
+        "desc": "Import and customs clearance of luxury and heavy vehicles requested by clients",
+        "image": "/images/realcase/3.jpg"
       }
     ]
   },
@@ -418,15 +435,28 @@
   "Contact": {
     "shortBrand": "Kardan",
     "sectionTitle": "Work with Kardan",
-    "channelHeading": "What part of your project can we discuss?",
+    "channelHeading": "Ways to reach Kardan",
     "channelDescription": "Choose how you would like to get in touch about your project.",
+    "sampleContactNotice": "Phone numbers and the Bale account below are examples; replace them with official details before publishing.",
+    "landline1": "Office phone 1",
+    "landline2": "Office phone 2",
+    "mobile": "Mobile phone",
+    "sampleNumber": "Sample number; replace before publishing",
+    "sampleAccount": "Sample account; replace before publishing",
     "phone": "Phone",
     "phoneDescription": "Speak with the Kardan office",
     "whatsapp": "WhatsApp",
     "whatsappDescription": "Send us a message about your project",
     "emailDescription": "Discuss working together by email",
     "socialHeading": "Kardan on social media",
+    "followSocialHeading": "Follow us online",
     "instagram": "Instagram",
+    "linkedin": "LinkedIn",
+    "bale": "Bale Messenger",
+    "address": "Office location",
+    "officeAddress": "Tehran Province, Tehran, Behnam St, P8HC+94C, Iran",
+    "directions": "Get directions",
+    "mapTitle": "Map to Kardan's Tehran office",
     "telegram": "Telegram",
     "formHeading": "Message Kardan",
     "replyTo": "Email or phone number",
@@ -475,6 +505,9 @@
     "about": "Kardan Customs provides professional customs clearance, order registration and customs consulting services for international trade.",
     "linksHeading": "Important Links",
     "socialHeading": "Social Links",
+    "routeHeading": "Make your next trade move with clarity",
+    "routeDescription": "Review your import or export plans with Kardan and take the next step with a clearer picture.",
+    "routeButton": "Start a conversation",
     "newsletterHeading": "Subscribe to our newsletter",
     "newsletterPlaceholder": "Enter your email...",
     "subscribe": "Subscribe",

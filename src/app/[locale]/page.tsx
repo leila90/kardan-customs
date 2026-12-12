@@ -11,11 +11,13 @@ import RealCases from "@/components/sections/real-cases/real-cases";
 import ExperienceSection from "@/components/sections/experience/experience-section";
 import CooperationPathSection from "@/components/sections/cooperation/cooperation-path-section";
 import WhyKardanSection from "@/components/sections/why/why-kardan-section";
+import GlobalTradeSection from "@/components/sections/global-trade/global-trade-section";
 
 export default function Home() {
     return (
         <>
             <Hero />
+            {/*<GlobalTradeSection />*/}
             <PreActionConversation />
             <Solutions />
             <ExperienceSection />

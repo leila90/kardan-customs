@@ -18,13 +18,17 @@ export const siteConfig = {
         telegram: "https://t.me/kardancustoms",
     },
     contact: {
-        phone: process.env.KARDAN_CONTACT_PHONE?.match(/^\+[1-9]\d{6,14}$/)?.[0],
-        whatsapp: process.env.KARDAN_WHATSAPP_NUMBER?.match(/^[1-9]\d{6,14}$/)?.[0],
+        landline1: process.env.KARDAN_OFFICE_PHONE_1 ?? "+982100000000",
+        landline2: process.env.KARDAN_OFFICE_PHONE_2 ?? "+982100000001",
+        mobile: process.env.KARDAN_MOBILE_PHONE ?? "+989100000000",
+        whatsapp: process.env.KARDAN_WHATSAPP_NUMBER ?? "989100000000",
+        bale: process.env.KARDAN_BALE_URL ?? "https://ble.ir/your_bale_id",
     },
     organization: {
         legalName: "Kardan Customs Brokerage",
         logoPath: "/logo.png",
         email: "info@kardancustoms.com",
+        address: "Tehran Province, Tehran, Behnam St, P8HC+94C, Iran",
     },
 } as const;
 

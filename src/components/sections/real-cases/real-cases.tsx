@@ -1,44 +1,19 @@
 import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
 import MotionSection from "@/components/ui/motion-section";
 import {getTranslations} from "next-intl/server";
-import SectionHeading from "@/components/ui/section-heading";
+import Title from "@/components/ui/title";
+import RealCasesCarousel from "./real-cases-carousel";
 
-const referencePhotos = ["customs", "car", "trucks"] as const;
-type ReferencePhoto = (typeof referencePhotos)[number];
-
-type CaseText = {
-    title: string;
-    desc: string;
-};
-
-function CaseCard({item, photo}: {item: CaseText; photo: ReferencePhoto}) {
-    return (
-        <article className="case-study motion-part flex h-full flex-col overflow-hidden">
-            <div className="case-study-media relative overflow-hidden">
-                <div aria-hidden="true" className="case-reference-photo" data-photo={photo} />
-            </div>
-            <div className="space-y-3 p-5 sm:p-6">
-                <h3 className="section-label text-lg font-bold text-foreground sm:text-xl">{item.title}</h3>
-                <p className="leading-relaxed text-secondary-text">{item.desc}</p>
-            </div>
-        </article>
-    );
-}
+type CaseItem = {title: string; desc: string; image: string};
 
 export default async function RealCases() {
     const t = await getTranslations("RealCases");
-    const featured = t.raw("referenceCases") as Record<ReferencePhoto, CaseText>;
+    const cards = t.raw("items") as CaseItem[];
 
     return (
-        <MotionSection id="case-studies" aria-labelledby="cases-title" className="section-inset section-stack-spacious py-10 sm:py-14">
-            <SectionHeading id="cases-title" title={t("title")} brand={t("shortBrand")}>
-                <p className="section-lead text-xl font-bold text-foreground sm:text-2xl">{t("introTitle")}</p>
-                <p className="text-secondary-text">{t("introDescription")}</p>
-            </SectionHeading>
-
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {referencePhotos.map((photo) => <CaseCard key={photo} item={featured[photo]} photo={photo} />)}
-            </div>
+        <MotionSection id="case-studies" aria-labelledby="cases-title" className="section-inset section-stack py-10 sm:py-14">
+            <Title brand={t("title")} title={t("title")} subTitle={t("introTitle")} description={t("introDescription")}/>
+            <div className="mt-10"><RealCasesCarousel items={cards} paginationLabel={t("paginationLabel")} /></div>
             <div className="action-row mt-6">
                 <a href="#knowledge" className={sectionActionClass}>
                     <SectionAction>{t("button")}</SectionAction>

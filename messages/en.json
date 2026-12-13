@@ -255,11 +255,6 @@
       }
     ]
   },
-  "GlobalTrade": {
-    "eyebrow": "A WORLDWIDE VIEW, A CLEARER WAY FORWARD",
-    "title": "Your business, connected to the world",
-    "description": "From origin to destination, we bring clarity to every cross-border decision."
-  },
   "ExperienceDomains": {
     "brand": "Kardan Customs",
     "title": "Industries We Serve",
@@ -370,6 +365,9 @@
     ]
   },
   "KnowledgePreview": {
+    "featuredHeading": "Featured Articles",
+    "importantHeading": "Important Articles",
+    "newsHeading": "Latest from the Knowledge Base",
     "eyebrow": "Knowledge Base",
     "title": "What you should know before deciding.",
     "description": "Practical guides and analysis to help you navigate trade and customs clearance with clearer information.",
@@ -377,6 +375,16 @@
     "readMore": "Read more",
     "minuteRead": "{minutes} min read",
     "button": "View All Cases"
+  },
+  "TradeHorizon": {
+    "brand": "Kardan",
+    "title": "Trade Horizon",
+    "subTitle": "Kardan’s perspective on international trade decisions",
+    "description": "Regulatory analysis, risk insights, and lessons from trade projects",
+    "featuredCategory": "Regulatory Analysis",
+    "riskCategory": "Trade Risk",
+    "experienceCategory": "From Project Experience",
+    "viewAll": "All Trade Horizon Articles"
   },
   "RealCases": {
     "shortBrand": "Kardan",

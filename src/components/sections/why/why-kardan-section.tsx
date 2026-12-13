@@ -3,11 +3,19 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import styles from "./why-kardan-section.module.css";
 import Title from "@/components/ui/title";
+import { RealCasesCard } from "@/components/ui/cards/real_cases_card";
 
 type TrustItem = {
   title: string;
   description: string;
 };
+
+const trustImages = [
+  "/images/experience/01.jpg",
+  "/images/experience/02.jpg",
+  "/images/experience/03.jpg",
+  "/images/experience/04.jpg",
+];
 
 export default async function WhyKardanSection() {
   const t = await getTranslations("WhyKardanSection");
@@ -16,7 +24,7 @@ export default async function WhyKardanSection() {
   return (
       <section
           id="experience"
-          className={`${styles.section} relative isolate overflow-hidden text-foreground section-inset bg-transparent md:my-12`}
+          className="relative isolate overflow-hidden text-foreground section-inset bg-transparent md:my-12"
       >
         <Title
             brand={t("brand")}
@@ -24,26 +32,18 @@ export default async function WhyKardanSection() {
         />
 
 
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-5 lg:gap-16 xl:gap-20 py-10 sm:py-20">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-5 lg:gap-16 xl:gap-20 pt-10 pb-6 sm:pt-20 sm:pb-8">
           <div className="order-2 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:order-1 lg:col-span-3">
             {items.map((item, index) => (
-              <article
+              <RealCasesCard
                 key={item.title}
-                className={`${styles.card} group relative flex min-h-60 flex-col overflow-hidden ui-card p-6 text-start sm:min-h-66 sm:p-7 lg:p-8`}
-                style={{ ["--card-index" as string]: index }}
-              >
-                <span aria-hidden="true" className={styles.cardGlow} />
-                <span aria-hidden="true" className={styles.dash} />
-                <span className="relative z-10 mt-5 text-xl font-bold leading-relaxed text-white sm:text-2xl">
-                  {item.title}
-                </span>
-                <p className="relative z-10 mt-4 text-sm leading-8 text-white/75 sm:text-base">
-                  {item.description}
-                </p>
-                <span aria-hidden="true" className={styles.cardIndex}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </article>
+                title={item.title}
+                description={item.description}
+                image={trustImages[index % trustImages.length]}
+                imageAlt={item.title}
+                href="#contactUs"
+                textVariant="prominent"
+              />
             ))}
           </div>
 
@@ -61,15 +61,12 @@ export default async function WhyKardanSection() {
             <p className="mt-7 max-w-lg text-base leading-9 text-muted sm:text-lg">
               {t("description")}
             </p>
-            <div className="action-row">
-              <Link
-                href="/about"
-                className={sectionActionClass}
-              >
-                  <SectionAction>{t("link")}</SectionAction>
-              </Link>
-            </div>
           </div>
+        </div>
+        <div className="action-row mt-3">
+          <Link href="/about" className={sectionActionClass}>
+            <SectionAction>{t("link")}</SectionAction>
+          </Link>
         </div>
     </section>
   );

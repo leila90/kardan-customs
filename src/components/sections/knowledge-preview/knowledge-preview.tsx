@@ -1,88 +1,120 @@
-import SectionAction from "@/components/ui/section-action";
-import {ArrowUpLeft, BookOpen} from "lucide-react";
+import Image from "next/image";
+import {Clock3} from "lucide-react";
 import {getLocale, getTranslations} from "next-intl/server";
 import {Link} from "@/i18n/navigation";
-import BlogCard from "@/components/sections/blog/blog-card";
+import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
+import Title from "@/components/ui/title";
 import {getAllPosts} from "@/lib/blog/posts";
 import type {SiteLocale} from "@/lib/site-config";
-import {RealCasesCard} from "@/components/ui/cards/real_cases_card";
-import GlassCard from "@/components/ui/cards/glass-card";
-import Button from "@/components/ui/button";
+
+const realCaseImageByPost: Record<string, string> = {
+    "customs-clearance-process": "/images/realcase/3.jpg",
+    "order-registration-guide": "/images/realcase/2.jpg",
+    "customs-tariff-basics": "/images/realcase/1.jpg",
+    "customs-tariff-basics1": "/images/realcase/5.jpg",
+};
 
 export default async function KnowledgePreview() {
     const locale = (await getLocale()) as SiteLocale;
     const t = await getTranslations("KnowledgePreview");
-    const posts = getAllPosts().slice(0, 4);
+    const posts = getAllPosts();
+    const featuredPosts = posts.slice(0, 4);
+    const importantPosts = posts.slice(0, 3);
+    const latestPosts = posts.slice(0, 4);
+    const dateLocale = locale === "fa" ? "fa-IR" : "en-US";
+    const formatDate = (date: string) => new Intl.DateTimeFormat(dateLocale, {
+        month: "short",
+        day: "numeric",
+    }).format(new Date(date));
 
     return (
-        <section id="knowledge" className="mx-5 my-5 bg-transparent md:mx-30 md:my-10">
-            <div className="">
-                <div className="mb-10 flex flex-col gap-6 sm:mb-12 lg:flex-row lg:items-end lg:justify-between">
-                    <div className="max-w-2xl">
-                        <div
-                            className="mb-4 inline-flex items-center gap-2 rounded-pill border border-accent/25 bg-accent/5 px-3 py-1.5 text-xs font-medium text-accent">
-                            <BookOpen size={14}/>
-                            <span>{t("eyebrow")}</span>
-                        </div>
-                        <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-                            {t("title")}
-                        </h2>
-                        <p className="mt-4 max-w-xl text-sm leading-7 text-secondary-text sm:text-base">
-                            {t("description")}
-                        </p>
+        <section id="knowledge" className="section-inset section-stack">
+            <Title
+                brand={t("eyebrow")}
+                title={t("eyebrow")}
+                subTitle={t("title")}
+                description={t("description")}
+            />
+
+            <div className="mt-10 grid gap-4 lg:items-stretch lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-5">
+                <section className="flex min-w-0 flex-col" aria-labelledby="knowledge-latest-title">
+                    <div className="mb-3 flex items-center gap-4">
+                        <h3 id="knowledge-latest-title" className="text-base font-bold text-foreground sm:text-lg">{t("newsHeading")}</h3>
+                        <span className="h-px flex-1 bg-gradient-to-l from-accent/55 to-transparent" aria-hidden="true" />
                     </div>
-
-                    <Link
-                        href="/blog"
-                        className="group inline-flex w-fit self-end items-center gap-2 border-b border-accent/40 pb-2 text-sm font-semibold text-accent transition-colors hover:border-accent hover:text-foreground"
-                    >
-                        {t("viewAll")}
-                        <ArrowUpLeft
-                            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                            size={16}/>
-                    </Link>
-                </div>
-
-                <div className="relative">
-                    <div className="pointer-events-none absolute -inset-6 rounded-card"/>
-                    <div className="relative">
-                        <div className="pointer-events-none absolute -inset-6 rounded-card"/>
-
-                        <div className="relative grid grid-cols-1 gap-5 lg:grid-cols-4">
-
-                            {/* Knowledge Cards - 3/4 */}
-                            <div
-                                className="relative grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-3 lg:grid-cols-4">
-                                {posts.map((post, index) => (
-                                    <div
-                                        key={post.slug}
-                                        className={
-                                            index === 1 || index === 3
-                                                ? "lg:translate-y-8"
-                                                : undefined
-                                        }
-                                    >
-                                        <RealCasesCard
-                                            title={post.title[locale]}
-                                            description={post.description[locale]}
-                                            image={post.coverImage}
-                                            imageAlt="Customs vehicle"
-                                            href="/services"
-                                        />
-                                    </div>
-                                ))}
-                            </div>
-
-                            {/* Empty / Future Content - 1/4 */}
-                            <div className="action-row w-full items-center lg:col-span-1">
-                                <Button variant="ghost" className="group button-wide">
-                                    <SectionAction>{t("button")}</SectionAction>
-                                </Button>
-                            </div>
-
-                        </div>
+                    <div className="grid gap-3 sm:grid-cols-2 lg:flex-1 lg:grid-cols-1 lg:grid-rows-4">
+                        {latestPosts.map((post) => (
+                            <Link
+                                key={`latest-${post.slug}`}
+                                href={`/blog/${post.slug}`}
+                                className="group relative isolate flex min-h-24 items-end overflow-hidden rounded-control border border-foreground/10 bg-panel p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/45 lg:min-h-0"
+                            >
+                                <Image src={realCaseImageByPost[post.slug] ?? post.coverImage} alt="" fill sizes="(min-width: 1024px) 28vw, 100vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/65 to-black/30" />
+                                <span className="me-auto max-w-[82%] text-sm font-semibold leading-6 text-white transition-colors group-hover:text-accent">
+                                    {post.title[locale]}
+                                </span>
+                            </Link>
+                        ))}
                     </div>
-                </div>
+                </section>
+
+                <section className="flex min-w-0 flex-col" aria-labelledby="knowledge-important-title">
+                    <div className="mb-3 flex items-center gap-4">
+                        <h3 id="knowledge-important-title" className="text-base font-bold text-foreground sm:text-lg">{t("importantHeading")}</h3>
+                        <span className="h-px flex-1 bg-gradient-to-l from-accent/45 to-transparent ms-4" aria-hidden="true" />
+                    </div>
+                    <div className="flex flex-1 flex-col gap-3">
+                        {importantPosts.map((post) => (
+                            <article key={`important-${post.slug}`} className="ui-card group flex min-h-0 flex-1 gap-3 p-3 sm:gap-4 sm:p-4">
+                                <Link href={`/blog/${post.slug}`} className="relative h-20 w-24 shrink-0 overflow-hidden rounded-control sm:h-24 sm:w-32">
+                                    <Image src={realCaseImageByPost[post.slug] ?? post.coverImage} alt="" fill sizes="128px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                                </Link>
+                                <div className="flex min-w-0 flex-col justify-center">
+                                    <p className="mb-1 flex items-center gap-1.5 text-[.68rem] text-accent">
+                                        <Clock3 size={12} aria-hidden="true" />
+                                        <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                                        <span aria-hidden="true">·</span>
+                                        <span>{t("minuteRead", {minutes: post.minuteRead})}</span>
+                                    </p>
+                                    <h4 className="line-clamp-2 text-sm font-semibold leading-6 text-foreground transition-colors group-hover:text-accent sm:text-base">
+                                        <Link href={`/blog/${post.slug}`}>{post.title[locale]}</Link>
+                                    </h4>
+                                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted sm:text-sm">
+                                        {post.description[locale]}
+                                    </p>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="flex min-w-0 flex-col" aria-labelledby="knowledge-featured-title">
+                    <div className="mb-3 flex items-center gap-4">
+                        <h3 id="knowledge-featured-title" className="text-base font-bold text-foreground sm:text-lg">{t("featuredHeading")}</h3>
+                        <span className="h-px flex-1 bg-gradient-to-l from-accent/45 to-transparent ms-4" aria-hidden="true" />
+                    </div>
+                    <div className="grid flex-1 grid-cols-2 gap-3 sm:gap-4 lg:grid-rows-2">
+                        {featuredPosts.map((post) => (
+                            <Link
+                                key={`featured-${post.slug}`}
+                                href={`/blog/${post.slug}`}
+                                className="group relative isolate flex min-h-44 items-end overflow-hidden rounded-card border border-foreground/10 bg-panel p-3 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 sm:min-h-52 sm:p-4 lg:min-h-0"
+                            >
+                                <Image src={realCaseImageByPost[post.slug] ?? post.coverImage} alt="" fill sizes="(min-width: 1024px) 16vw, 50vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-110" />
+                                <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/35 to-transparent" />
+                                <span className="text-sm font-bold leading-6 text-white transition-colors group-hover:text-accent sm:text-base">
+                                    {post.title[locale]}
+                                </span>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            </div>
+            <div className="action-row mt-6">
+                <Link href="/blog" className={sectionActionClass}>
+                    <SectionAction>{t("viewAll")}</SectionAction>
+                </Link>
             </div>
         </section>
     );

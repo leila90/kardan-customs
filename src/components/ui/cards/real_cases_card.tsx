@@ -6,15 +6,18 @@ type RealCasesCardProps = {
     image: string;
     imageAlt: string;
     href?: string;
+    textVariant?: "default" | "prominent";
 };
 
-export function RealCasesCard({title, description, image, imageAlt, href = "#"}: RealCasesCardProps) {
+export function RealCasesCard({title, description, image, imageAlt, href = "#", textVariant = "default"}: RealCasesCardProps) {
+    const prominentText = textVariant === "prominent";
+
     return (
         <a
             href={href}
             className="case-card group relative isolate flex h-50 w-full overflow-hidden p-2 shadow-sm transition-all duration-500 ease-smooth hover:-translate-y-0.5 hover:shadow-lg"
         >
-            <div className="case-image-blend relative h-full w-3/5 shrink-0">
+            <div className={`case-image-blend relative h-full shrink-0 ${prominentText ? "w-1/2" : "w-3/5"}`}>
                 <Image
                     src={image}
                     alt={imageAlt}
@@ -24,11 +27,15 @@ export function RealCasesCard({title, description, image, imageAlt, href = "#"}:
                 />
             </div>
 
-            <div className="relative -ms-12 flex min-w-0 flex-1 flex-col justify-center px-2 py-3 text-center">
-                <h3 className="line-clamp-3 text-label font-semibold leading-relaxed text-foreground">
+            <div className={`relative ${prominentText ? "-ms-8" : "-ms-12"} flex min-w-0 flex-1 flex-col justify-center px-2 py-3 text-center`}>
+                <h3 className={prominentText
+                    ? "line-clamp-3 text-lg font-bold leading-relaxed text-white sm:text-xl"
+                    : "line-clamp-3 text-label font-semibold leading-relaxed text-foreground"}>
                     {title}
                 </h3>
-                <p className="mt-1.5 line-clamp-3 text-micro leading-loose text-muted">
+                <p className={prominentText
+                    ? "mt-3 line-clamp-3 text-xs leading-7 text-white/75 sm:text-sm sm:leading-8"
+                    : "mt-1.5 line-clamp-3 text-micro leading-loose text-muted"}>
                     {description}
                 </p>
             </div>

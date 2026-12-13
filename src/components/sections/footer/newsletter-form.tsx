@@ -7,9 +7,9 @@ type NewsletterFormProps = {
 /** No submit handler yet — needs a newsletter provider (e.g. Mailchimp/Resend) wired up before launch. */
 export default function NewsletterForm({ heading, placeholder, submitLabel }: NewsletterFormProps) {
     return (
-        <div className="mt-8 flex min-w-0 flex-col items-center text-center md:items-start md:text-start">
+        <div className="mt-8 flex w-full min-w-0 max-w-sm flex-col items-center text-center md:items-start md:text-start">
             <h3 className="text-sm font-medium text-white">{heading}</h3>
-            <form className="newsletter-field mt-4 flex h-13 w-full max-w-80 items-center gap-2 py-1.5 xl:max-w-none">
+            <form className="newsletter-field mt-4 flex h-13 w-full items-center gap-2 py-1.5">
                 <input
                     type="email"
                     name="email"

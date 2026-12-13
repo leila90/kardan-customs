@@ -30,12 +30,14 @@ export default async function Footer({ locale }: { locale: Locale }) {
                 <div className="section-inset">
                     <div className="grid grid-cols-2 gap-x-4 gap-y-10 xl:grid-cols-6 xl:gap-x-8">
                         <div className="col-span-2 min-w-0">
-                            <div className="flex min-w-0 flex-col items-center text-center md:items-start md:text-start">
-                                <Image src="/images/logo/logo-f-w.png" alt={siteConfig.name} width={200} height={34} />
-                                <div className="my-4 h-px w-full rtl:bg-linear-to-l bg-linear-to-r from-accent to-transparent" />
-                                <p className="max-w-sm text-sm text-white/60">
-                                    {t("about")}
-                                </p>
+                            <div className="flex w-full min-w-0 flex-col items-center text-center md:items-start md:text-start">
+                                <div className="w-full max-w-sm">
+                                    <Image src="/images/logo/logo-f-w.png" alt={siteConfig.name} width={200} height={34} />
+                                    <div className="my-4 h-px w-full rtl:bg-linear-to-l bg-linear-to-r from-accent to-transparent" />
+                                    <p className="text-sm text-white/60">
+                                        {t("about")}
+                                    </p>
+                                </div>
                             </div>
                             <NewsletterForm
                                 heading={t("newsletterHeading")}
@@ -48,13 +50,15 @@ export default async function Footer({ locale }: { locale: Locale }) {
                         <FooterLinkColumn heading={t("socialHeading")} links={socialLinks} />
 
                         <div className="col-span-2 flex min-w-0 flex-col items-center text-center md:items-start md:text-start">
-                            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Kardan Trade</span>
-                            <h3 className="mt-3 max-w-xs text-lg font-semibold leading-relaxed text-white">{t("routeHeading")}</h3>
-                            <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/60">{t("routeDescription")}</p>
-                            <a href={`/${locale}/#work-with-kardan`} className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-white">
-                                <span>{t("routeButton")}</span>
-                                <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                            </a>
+                            <div className="w-full max-w-sm">
+                                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Kardan Trade</span>
+                                <h3 className="mt-3 text-lg font-semibold leading-relaxed text-white">{t("routeHeading")}</h3>
+                                <p className="mt-2 text-sm leading-relaxed text-white/60">{t("routeDescription")}</p>
+                                <a href={`/${locale}/#work-with-kardan`} className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-white">
+                                    <span>{t("routeButton")}</span>
+                                    <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+                                </a>
+                            </div>
                         </div>
                     </div>
 

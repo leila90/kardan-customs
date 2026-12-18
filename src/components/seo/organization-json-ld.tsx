@@ -10,12 +10,12 @@ export default function OrganizationJsonLd() {
     const data = {
         "@context": "https://schema.org",
         "@type": "Organization",
-        name: siteConfig.organization.legalName,
-        alternateName: siteConfig.name,
+        name: siteConfig.name,
+        alternateName: siteConfig.shortName,
         url: siteConfig.url,
         logo: absoluteUrl(siteConfig.organization.logoPath),
         email: siteConfig.organization.email,
-        sameAs: Object.values(siteConfig.social),
+        sameAs: Object.values(siteConfig.social).filter(Boolean),
     };
 
     return (

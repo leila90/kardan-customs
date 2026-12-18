@@ -1,8 +1,8 @@
 {
   "Metadata": {
     "titleTemplate": "%s | Kardan Customs",
-    "defaultTitle": "Kardan Customs | Professional Customs Clearance and Customs Services",
-    "description": "Kardan Customs provides professional customs clearance, order registration and customs consulting services for international trade with speed, accuracy and transparency.",
+    "defaultTitle": "Kardan Customs | International Trade Advisory & Customs Services",
+    "description": "Explore sourcing, import and export options, commercial commitments and project risks with Kardan, from initial assessment to customs clearance.",
     "ogAlt": "Kardan Customs"
   },
   "HomePage": {
@@ -10,6 +10,7 @@
     "description": "Website initialized successfully"
   },
   "Navbar": {
+    "cases": "Case Studies",
     "home": "Home",
     "solutions": "Solutions",
     "about": "About Kardan",
@@ -365,6 +366,28 @@
     ]
   },
   "KnowledgePreview": {
+    "search": "Search the Knowledge Bank",
+    "clear": "Clear search",
+    "empty": "No matches found. Try a different term.",
+    "guides": "Available guides",
+    "items": [
+      {
+        "title": "Document guides",
+        "desc": "Pro forma invoices, commercial invoices, packing lists and certificates of origin"
+      },
+      {
+        "title": "Operational checklists",
+        "desc": "Key checks before buying, shipping and declaring goods"
+      },
+      {
+        "title": "Trade terminology",
+        "desc": "Terms used in trade, customs and international transport"
+      },
+      {
+        "title": "Resources and regulations",
+        "desc": "Official references, laws and trade rules by topic"
+      }
+    ],
     "featuredHeading": "Featured Articles",
     "importantHeading": "Important Articles",
     "newsHeading": "Latest from the Knowledge Base",
@@ -441,6 +464,13 @@
     "button": "Review Project Route"
   },
   "Contact": {
+    "pending": "Sending…",
+    "success": "Your message was sent.",
+    "invalid": "Complete all fields and enter a valid email address or phone number.",
+    "captcha": "Please complete the security check or try it again.",
+    "unavailable": "Messaging is currently unavailable.",
+    "error": "Your message could not be sent. Please try again.",
+    "limit": "Too many attempts. Please try again in a few minutes.",
     "shortBrand": "Kardan",
     "sectionTitle": "Work with Kardan",
     "channelHeading": "Ways to reach Kardan",

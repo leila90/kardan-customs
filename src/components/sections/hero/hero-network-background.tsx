@@ -139,10 +139,12 @@ export default function HeroNetworkBackground({
     }, []);
 
     return (
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-transparent mx-2 sm:mx-10 md:m-20" aria-hidden="true">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+            {/* Exclude the PNG's transparent vertical margins from the layout.
+                Paths, masks and artwork stay in the original coordinate system. */}
             <svg
                 ref={svgRef}
-                viewBox="0 0 1672 941"
+                viewBox="0 76 1672 756"
                 preserveAspectRatio="xMidYMid meet"
                 className="absolute inset-0 h-full w-full"
                 xmlns="http://www.w3.org/2000/svg"

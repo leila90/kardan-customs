@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl, buildLanguageAlternates, siteConfig } from "@/lib/site-config";
 import { getAllPosts } from "@/lib/blog/posts";
 
-const staticPaths = ["", "about", "services", "projects", "blog", "contact"];
+const staticPaths = ["", "about", "case-studies", "knowledge", "blog"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const staticEntries: MetadataRoute.Sitemap = siteConfig.locales.flatMap((locale) =>

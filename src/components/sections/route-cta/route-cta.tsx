@@ -31,7 +31,7 @@ export default async function RouteCta() {
                 </p>
 
                 <div className="mt-8">
-                    <Link href="/#contactUs" className={sectionActionClass}>
+                    <Link href="/#work-with-kardan" className={sectionActionClass}>
                         <SectionAction>{t("button")}</SectionAction>
                     </Link>
                 </div>

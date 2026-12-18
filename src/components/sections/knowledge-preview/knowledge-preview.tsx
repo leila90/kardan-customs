@@ -1,3 +1,4 @@
+import KnowledgeSearch from "./knowledge-search";
 import Image from "next/image";
 import {Clock3} from "lucide-react";
 import {getLocale, getTranslations} from "next-intl/server";
@@ -11,16 +12,31 @@ const realCaseImageByPost: Record<string, string> = {
     "customs-clearance-process": "/images/realcase/3.jpg",
     "order-registration-guide": "/images/realcase/2.jpg",
     "customs-tariff-basics": "/images/realcase/1.jpg",
-    "customs-tariff-basics1": "/images/realcase/5.jpg",
 };
 
-export default async function KnowledgePreview() {
+export default async function KnowledgePreview({full = false}: {full?: boolean}) {
     const locale = (await getLocale()) as SiteLocale;
     const t = await getTranslations("KnowledgePreview");
     const posts = getAllPosts();
-    const featuredPosts = posts.slice(0, 4);
+    if (full) {
+        const guides = posts.map(post => ({
+            slug: post.slug, title: post.title[locale], desc: post.description[locale],
+            text: post.content[locale].join(" "),
+        }));
+        return <section className="section-inset section-stack">
+            <Title brand={t("eyebrow")} title={t("eyebrow")} />
+            <KnowledgeSearch posts={guides} full />
+        </section>;
+    }
     const importantPosts = posts.slice(0, 3);
-    const latestPosts = posts.slice(0, 4);
+    const tiles = posts.slice(0, 4).map(post => ({
+        href: `/blog/${post.slug}`,
+        title: post.title[locale],
+        image: realCaseImageByPost[post.slug] ?? post.coverImage,
+    }));
+    if (tiles.length === 3) {
+        tiles.splice(1, 0, {href: "/knowledge", title: t("search"), image: "/images/realcase/5.jpg"});
+    }
     const dateLocale = locale === "fa" ? "fa-IR" : "en-US";
     const formatDate = (date: string) => new Intl.DateTimeFormat(dateLocale, {
         month: "short",
@@ -43,16 +59,16 @@ export default async function KnowledgePreview() {
                         <span className="h-px flex-1 bg-gradient-to-l from-accent/55 to-transparent" aria-hidden="true" />
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2 lg:flex-1 lg:grid-cols-1 lg:grid-rows-4">
-                        {latestPosts.map((post) => (
+                        {tiles.map((tile) => (
                             <Link
-                                key={`latest-${post.slug}`}
-                                href={`/blog/${post.slug}`}
+                                key={tile.href}
+                                href={tile.href}
                                 className="group relative isolate flex min-h-24 items-end overflow-hidden rounded-control border border-foreground/10 bg-panel p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/45 lg:min-h-0"
                             >
-                                <Image src={realCaseImageByPost[post.slug] ?? post.coverImage} alt="" fill sizes="(min-width: 1024px) 28vw, 100vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
+                                <Image unoptimized src={tile.image} alt="" fill sizes="(min-width: 1024px) 28vw, 100vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
                                 <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/65 to-black/30" />
                                 <span className="me-auto max-w-[82%] text-sm font-semibold leading-6 text-white transition-colors group-hover:text-accent">
-                                    {post.title[locale]}
+                                    {tile.title}
                                 </span>
                             </Link>
                         ))}
@@ -68,7 +84,7 @@ export default async function KnowledgePreview() {
                         {importantPosts.map((post) => (
                             <article key={`important-${post.slug}`} className="ui-card group flex min-h-0 flex-1 gap-3 p-3 sm:gap-4 sm:p-4">
                                 <Link href={`/blog/${post.slug}`} className="relative h-20 w-24 shrink-0 overflow-hidden rounded-control sm:h-24 sm:w-32">
-                                    <Image src={realCaseImageByPost[post.slug] ?? post.coverImage} alt="" fill sizes="128px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                                    <Image unoptimized src={realCaseImageByPost[post.slug] ?? post.coverImage} alt="" fill sizes="128px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                                 </Link>
                                 <div className="flex min-w-0 flex-col justify-center">
                                     <p className="mb-1 flex items-center gap-1.5 text-[.68rem] text-accent">
@@ -95,16 +111,16 @@ export default async function KnowledgePreview() {
                         <span className="h-px flex-1 bg-gradient-to-l from-accent/45 to-transparent ms-4" aria-hidden="true" />
                     </div>
                     <div className="grid flex-1 grid-cols-2 gap-3 sm:gap-4 lg:grid-rows-2">
-                        {featuredPosts.map((post) => (
+                        {tiles.map((tile) => (
                             <Link
-                                key={`featured-${post.slug}`}
-                                href={`/blog/${post.slug}`}
+                                key={tile.href}
+                                href={tile.href}
                                 className="group relative isolate flex min-h-44 items-end overflow-hidden rounded-card border border-foreground/10 bg-panel p-3 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 sm:min-h-52 sm:p-4 lg:min-h-0"
                             >
-                                <Image src={realCaseImageByPost[post.slug] ?? post.coverImage} alt="" fill sizes="(min-width: 1024px) 16vw, 50vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-110" />
+                                <Image unoptimized src={tile.image} alt="" fill sizes="(min-width: 1024px) 16vw, 50vw" className="-z-20 object-cover transition-transform duration-700 group-hover:scale-110" />
                                 <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/35 to-transparent" />
                                 <span className="text-sm font-bold leading-6 text-white transition-colors group-hover:text-accent sm:text-base">
-                                    {post.title[locale]}
+                                    {tile.title}
                                 </span>
                             </Link>
                         ))}
@@ -112,7 +128,7 @@ export default async function KnowledgePreview() {
                 </section>
             </div>
             <div className="action-row mt-6">
-                <Link href="/blog" className={sectionActionClass}>
+                <Link href="/knowledge" className={sectionActionClass}>
                     <SectionAction>{t("viewAll")}</SectionAction>
                 </Link>
             </div>

@@ -20,7 +20,7 @@ export default async function ClassicCooperationSection() {
                 </div>
                 <ClassicCooperationSteps steps={steps} />
                 <div className="action-row mt-10">
-                    <a href="#contactUs" className={sectionActionClass}>
+                    <a href="#work-with-kardan" className={sectionActionClass}>
                         <SectionAction>{t("cta")}</SectionAction>
                     </a>
                 </div>

@@ -1,6 +1,6 @@
 import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
 import { getTranslations } from "next-intl/server";
-import Link from "next/link";
+import {Link} from "@/i18n/navigation";
 import styles from "./why-kardan-section.module.css";
 import Title from "@/components/ui/title";
 import { RealCasesCard } from "@/components/ui/cards/real_cases_card";
@@ -17,13 +17,13 @@ const trustImages = [
   "/images/experience/04.jpg",
 ];
 
-export default async function WhyKardanSection() {
+export default async function WhyKardanSection({full = false}: {full?: boolean}) {
   const t = await getTranslations("WhyKardanSection");
   const items = t.raw("items") as TrustItem[];
 
   return (
       <section
-          id="experience"
+          id="why-kardan"
           className="relative isolate overflow-hidden text-foreground section-inset bg-transparent md:my-12"
       >
         <Title
@@ -41,7 +41,6 @@ export default async function WhyKardanSection() {
                 description={item.description}
                 image={trustImages[index % trustImages.length]}
                 imageAlt={item.title}
-                href="#contactUs"
                 textVariant="prominent"
               />
             ))}
@@ -63,11 +62,11 @@ export default async function WhyKardanSection() {
             </p>
           </div>
         </div>
-        <div className="action-row mt-3">
+        {!full && <div className="action-row mt-3">
           <Link href="/about" className={sectionActionClass}>
             <SectionAction>{t("link")}</SectionAction>
           </Link>
-        </div>
+        </div>}
     </section>
   );
 }

@@ -14,7 +14,7 @@ const realCaseImageByPost: Record<string, string> = {
     "customs-tariff-basics1": "/images/realcase/5.jpg",
 };
 
-export default async function TradeHorizon() {
+export default async function TradeHorizon({full = false}: {full?: boolean}) {
     const locale = (await getLocale()) as SiteLocale;
     const t = await getTranslations("TradeHorizon");
     const posts = getAllPosts();
@@ -103,11 +103,11 @@ export default async function TradeHorizon() {
                     <span className="pointer-events-none absolute inset-3 rounded-[calc(var(--radius-card)-0.25rem)] border border-white/10 transition-colors group-hover:border-accent/30" aria-hidden="true" />
                 </Link>
             </div>
-            <div className="action-row mt-6">
-                <Link href="/blog" className={sectionActionClass}>
+            {!full && <div className="action-row mt-6">
+                <Link href="/horizon" className={sectionActionClass}>
                     <SectionAction>{t("viewAll")}</SectionAction>
                 </Link>
-            </div>
+            </div>}
         </section>
     );
 }

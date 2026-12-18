@@ -28,7 +28,7 @@ export default function KardanHero() {
 
                     <div className="action-row mt-9 gap-3">
                         <a
-                            href="#contactUs"
+                            href="#work-with-kardan"
                             className="rounded-pill bg-accent px-6 py-3 text-sm font-medium text-black transition hover:bg-gold"
                         >
                             {t("primaryButton")}

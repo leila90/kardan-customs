@@ -1,9 +1,4 @@
-import ClassicCooperationSection from "@/components/sections/cooperation/classic-cooperation-section";
-import ClassicRealCases from "@/components/sections/real-cases/classic-real-cases";
-import RouteCta from "@/components/sections/route-cta/route-cta";
-import ClassicContactSection from "@/components/sections/contact/classic-contact-section";
 import ContactUs from "@/components/sections/contact/contact-us";
-import ExperienceDomains from "@/components/sections/experience-domains/experience-domains";
 import PreActionConversation from "@/components/sections/pre-action-conversation/pre-action-conversation";
 import Solutions from "@/components/sections/solutions/solutions";
 import Hero from "@/components/sections/hero/hero";
@@ -16,22 +11,17 @@ import TradeHorizon from "@/components/sections/trade-horizon/trade-horizon";
 
 export default function Home() {
     return (
-        <>
+        <main>
             <Hero />
             <PreActionConversation />
             <Solutions />
             <ExperienceSection />
-                <CooperationPathSection />
-            {/*<ExperienceDomains />*/}
-            {/*<ClassicCooperationSection />*/}
+            <CooperationPathSection />
             <WhyKardanSection />
-            {/*<ClassicRealCases />*/}
-            {/*<RouteCta />*/}
-            {/*<ClassicContactSection />*/}
             <RealCases />
             <TradeHorizon />
             <KnowledgePreview />
             <ContactUs />
-        </>
+        </main>
     );
 }

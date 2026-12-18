@@ -183,15 +183,6 @@
     --type-body-sm-size: 0.875rem;
     --type-body-sm-leading: 1.7;
 
-    /* Hero spacing */
-    --hero-intro-offset-mobile: clamp(5.5rem, 15svh, 8rem);
-    --hero-intro-offset-tablet: 9rem;
-    --hero-intro-offset-desktop: 10rem;
-    --hero-intro-offset-compact: clamp(7rem, 19svh, 9rem);
-    --hero-artwork-min-height: 10rem;
-    --hero-footer-space-mobile: clamp(1.5rem, 6svh, 4rem);
-    --hero-footer-space-desktop: 3rem;
-
     /* Shared section gutters */
     --section-gutter: 1.25rem;
     --section-gutter-tablet: 2.5rem;
@@ -845,28 +836,6 @@
     background-image: radial-gradient(circle at 27% 50%, transparent, color-mix(in srgb, var(--color-solid-ink) 65%, transparent));
 }
 
-@utility hero-section {
-    --hero-footer-space: var(--hero-footer-space-mobile);
-    --hero-footer-overlap: clamp(1.25rem, 3vw, 3rem);
-    padding-bottom: var(--hero-footer-space);
-
-    @variant sm {
-        --hero-footer-space: var(--hero-footer-space-desktop);
-    }
-}
-
-@utility hero-intro {
-    margin-top: var(--hero-intro-offset-mobile);
-
-    @variant sm {
-        margin-top: var(--hero-intro-offset-tablet);
-    }
-
-    @variant xl {
-        margin-top: var(--hero-intro-offset-desktop);
-    }
-}
-
 .navigation-decoration {
     border-radius: inherit;
 }
@@ -921,15 +890,122 @@
 .real-cases-carousel { min-width: 0; }
 .real-cases-track { display: grid; grid-auto-columns: minmax(100%, 1fr); grid-auto-flow: column; gap: 1rem; overflow-x: auto; padding: 0 0 .75rem; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
 .real-cases-track::-webkit-scrollbar { display: none; }
-.real-case-card { min-width: 0; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-background) 88%, transparent); scroll-snap-align: start; }
-.real-case-image { position: relative; display: flex; aspect-ratio: 540 / 380; align-items: flex-end; overflow: hidden; background-position: center; background-size: cover; isolation: isolate; }
-.real-case-image-sprite { background-size: auto, calc(1752 / 540 * 100%) auto; }
-.real-case-overlay { position: absolute; inset-inline: 0; bottom: 0; width: 100%; padding: 1.25rem; color: white; background: color-mix(in srgb, var(--color-background) 58%, transparent); backdrop-filter: blur(9px); border-top: 1px solid color-mix(in srgb, var(--color-gold-highlight) 38%, transparent); transform: translateY(calc(100% - 4.25rem)); transition: transform .42s cubic-bezier(.2,.75,.2,1); }
-.real-case-overlay h3 { margin-bottom: .5rem; font-size: .98rem; line-height: 1.55; font-weight: 650; }
-.real-case-overlay p { display: none; max-height: 0; margin: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height .4s ease, opacity .3s ease, visibility .3s ease; }
-.real-case-card:hover .real-case-overlay, .real-case-card:focus-within .real-case-overlay { transform: translateY(0); }
+.real-case-card {
+    --case-inset: clamp(.875rem, 1.3vw, 1.25rem);
+    --case-ease: cubic-bezier(.22, .72, .24, 1);
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 10rem;
+    aspect-ratio: 540 / 380;
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--kardan-black);
+    scroll-snap-align: start;
+}
+.real-case-card:lang(en) { min-height: 13rem; }
+.real-case-image {
+    position: absolute;
+    inset: 0;
+    background: center / cover no-repeat;
+}
+.real-case-image-sprite { background-size: calc(1752 / 540 * 100%) auto; }
+
+/* The cover moves by the full inner height. The title compensates for its own
+   height when closed, keeping both endpoints independent of the description. */
+.real-case-overlay {
+    position: absolute;
+    inset: var(--case-inset) 0;
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+    pointer-events: none;
+    color: var(--bright-snow);
+    transform: translateY(100%);
+    transition: transform .5s var(--case-ease);
+}
+.real-case-overlay::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--case-inset) - 10rem) 0 calc(-1 * var(--case-inset));
+    background: linear-gradient(to bottom,
+        transparent,
+        rgb(8 8 8 / .16) 2rem,
+        rgb(8 8 8 / .6) 4.75rem,
+        rgb(8 8 8 / .84) 7.5rem,
+        rgb(8 8 8 / .94));
+}
+.real-case-overlay h3 {
+    position: relative;
+    flex: none;
+    margin: 0;
+    margin-inline: calc(var(--case-inset) + .375rem) calc(var(--case-inset) - .375rem);
+    transform: translateY(-100%);
+    font-size: 1rem;
+    font-weight: 650;
+    line-height: 1.55;
+    text-wrap: balance;
+    text-shadow: 0 1px 5px rgb(0 0 0 / .55);
+    transition: color .35s ease, transform .5s var(--case-ease);
+}
+.real-case-overlay h3::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -.75rem;
+    inset-block: .22em;
+    width: .25rem;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+}
+.real-case-overlay p {
+    min-height: 0;
+    margin: 0 var(--case-inset);
+    overflow: clip;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-gold-highlight) transparent;
+    font-size: .875rem;
+    line-height: 1.7;
+    color: var(--color-solid-light);
+    opacity: 0;
+    transform: translateY(.4rem);
+    transition: opacity .2s ease, transform .35s var(--case-ease);
+}
+@container (width < 16rem) {
+    .real-case-overlay h3 { font-size: .9375rem; line-height: 1.45; }
+    .real-case-overlay p { font-size: .84375rem; line-height: 1.55; }
+}
+.real-case-toggle {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.real-case-card:has(.real-case-toggle:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    outline: 2px solid var(--bright-snow);
+    outline-offset: -4px;
+}
 .real-case-card.is-expanded .real-case-overlay { transform: translateY(0); }
-.real-case-card:hover .real-case-overlay p, .real-case-card:focus-within .real-case-overlay p, .real-case-card.is-expanded .real-case-overlay p { display: block; max-height: 8rem; margin-top: .5rem; opacity: 1; visibility: visible; }
+.real-case-card.is-expanded h3 {
+    color: var(--color-accent);
+    transform: translateY(0);
+}
+.real-case-card.is-expanded p {
+    overflow-y: auto;
+    pointer-events: auto;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity .36s ease .1s, transform .48s var(--case-ease) .08s;
+}
 .real-cases-pagination { display: flex; justify-content: center; align-items: center; gap: .45rem; margin-top: 1.15rem; }
 .real-cases-pagination button { display: grid; width: 1.75rem; height: 1.25rem; place-items: center; padding: 0; cursor: pointer; }
 .real-cases-pagination button span { display: block; width: .75rem; height: 2px; border-radius: 999px; background: color-mix(in srgb, var(--color-gold-highlight) 32%, var(--border-subtle)); transition: width .3s ease, background-color .3s ease, box-shadow .3s ease; }
@@ -939,18 +1015,18 @@
 @media (min-width: 768px) { .real-cases-track { grid-auto-columns: calc((100% - 2rem) / 3); } }
 @media (min-width: 1024px) { .real-cases-track { grid-auto-columns: calc((100% - 3rem) / 4); } }
 @media (max-width: 639px) {
-    .real-case-card { position: relative; aspect-ratio: 1 / 1; }
-    .real-case-image { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; background-repeat: no-repeat; }
-    .real-case-image:not(.real-case-image-sprite) { background-size: cover; background-position: center; }
-    .real-case-overlay { position: absolute !important; top: auto !important; bottom: 0 !important; inset-inline: 0; height: 4rem; max-height: 4rem; overflow: hidden !important; padding: .75rem 1rem; transform: none !important; background: color-mix(in srgb, var(--color-background) 42%, transparent); transition: height .35s ease; }
-    .real-case-overlay h3 { margin-bottom: .25rem; font-size: .88rem; line-height: 1.5; }
-    .real-case-overlay p { font-size: .76rem; line-height: 1.6; }
-    .real-case-card:hover .real-case-overlay, .real-case-card:focus-within .real-case-overlay { height: 4rem; max-height: 4rem; transform: none !important; }
-    .real-case-card .real-case-overlay p { display: none !important; max-height: 0; margin: 0; opacity: 0; visibility: hidden; }
-    .real-case-card.is-expanded .real-case-overlay { height: auto; max-height: 12rem; }
-    .real-case-card.is-expanded .real-case-overlay p { display: block !important; max-height: 8rem; margin-top: .5rem; opacity: 1; visibility: visible; }
+    .real-case-card { aspect-ratio: 1; --case-inset: 1.125rem; }
 }
-@media (prefers-reduced-motion: reduce) { .real-case-overlay, .real-case-overlay p { transition: none; } }
+@media (orientation: landscape) and (max-height: 31rem) {
+    .real-cases-track { scroll-margin-block-start: 5.5rem; }
+    .real-case-card { max-height: calc(100svh - 7rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .real-case-overlay, .real-case-card .real-case-overlay h3,
+    .real-case-card .real-case-overlay p {
+        transition: none;
+    }
+}
 
 @media (prefers-reduced-motion: no-preference) {
     .motion-section[data-entered="true"] .motion-part {

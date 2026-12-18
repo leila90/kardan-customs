@@ -56,9 +56,7 @@ function ContactLinks({links, compact = false, iconOnly = false}: {links: Contac
 
 export default async function ContactUs() {
     const t = await getTranslations("Contact");
-    const email = siteConfig.organization.email;
-    const latitude = 35.728425;
-    const longitude = 51.32025;
+    const {email, latitude, longitude} = siteConfig.contact;
     const directionsUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`;
     const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${longitude - 0.008}%2C${latitude - 0.008}%2C${longitude + 0.008}%2C${latitude + 0.008}&layer=mapnik&marker=${latitude}%2C${longitude}`;
     const {landline1, landline2, mobile, whatsapp, bale} = siteConfig.contact;

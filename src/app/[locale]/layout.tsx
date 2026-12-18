@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "../globals.css";
-import {Locale, NextIntlClientProvider} from 'next-intl';
+import {notFound} from "next/navigation";
+import {hasLocale, Locale, NextIntlClientProvider} from 'next-intl';
 import Navbar from "@/components/layout/navbar/navbar";
 import {getTranslations} from "next-intl/server";
 import Footer from "@/components/sections/footer/footer";
@@ -34,7 +35,7 @@ export async function generateMetadata(
     },
     openGraph: {
       type: "website",
-      locale,
+      locale: locale === "fa" ? "fa_IR" : "en_US",
       siteName: siteConfig.name,
       title: t("defaultTitle"),
       description: t("description"),
@@ -64,6 +65,7 @@ export default async function LocaleLayout({
 
   const {locale} = await params;
 
+    if (!hasLocale(routing.locales, locale)) notFound();
     const t = await getTranslations("Navbar");
     const tCta = await getTranslations("Cta");
 

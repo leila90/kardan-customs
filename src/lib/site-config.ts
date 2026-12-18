@@ -1,34 +1,35 @@
-import { routing } from "@/i18n/routing";
+import {routing} from "@/i18n/routing";
 
-/**
- * Single source of truth for site-wide SEO facts.
- * Change the domain / brand / social links here once and every
- * metadata, sitemap, robots.txt and JSON-LD block updates automatically.
- */
+const whatsapp = process.env.KARDAN_WHATSAPP_NUMBER?.replace(/\D/g, "");
+const telegram = process.env.KARDAN_TELEGRAM_USERNAME?.replace(/^@/, "");
+const newsletter = process.env.KARDAN_NEWSLETTER_URL;
+
 export const siteConfig = {
     name: "Kardan Customs",
     shortName: "Kardan",
-    /** TODO: replace with the real production domain before launch */
-    url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://kardancustoms.com",
+    url: process.env.NEXT_PUBLIC_SITE_URL || "https://kardan-customs.vercel.app",
     defaultLocale: routing.defaultLocale,
     locales: routing.locales,
+    newsletter: newsletter?.startsWith("https://") ? newsletter : undefined,
     social: {
-        instagram: "https://instagram.com/kardancustoms",
-        linkedin: "https://linkedin.com/company/kardancustoms",
-        telegram: "https://t.me/kardancustoms",
+        instagram: "https://www.instagram.com/kardan.tarkhis/",
+        linkedin: "https://www.linkedin.com/company/kardan-tarkhis/",
+        telegram: telegram && /^[a-zA-Z0-9_]{5,32}$/.test(telegram) ? "https://t.me/" + telegram : undefined,
+        whatsapp: whatsapp && /^[1-9]\d{7,14}$/.test(whatsapp) ? "https://wa.me/" + whatsapp : undefined,
     },
     contact: {
         landline1: process.env.KARDAN_OFFICE_PHONE_1 ?? "+982100000000",
         landline2: process.env.KARDAN_OFFICE_PHONE_2 ?? "+982100000001",
         mobile: process.env.KARDAN_MOBILE_PHONE ?? "+989100000000",
-        whatsapp: process.env.KARDAN_WHATSAPP_NUMBER ?? "989100000000",
+        whatsapp: whatsapp || "989100000000",
         bale: process.env.KARDAN_BALE_URL ?? "https://ble.ir/your_bale_id",
+        email: process.env.KARDAN_PUBLIC_EMAIL || "info@kardancustoms.com",
+        latitude: Number(process.env.KARDAN_LATITUDE || 35.728425),
+        longitude: Number(process.env.KARDAN_LONGITUDE || 51.32025),
     },
     organization: {
-        legalName: "Kardan Customs Brokerage",
         logoPath: "/logo.png",
-        email: "info@kardancustoms.com",
-        address: "Tehran Province, Tehran, Behnam St, P8HC+94C, Iran",
+        email: process.env.KARDAN_PUBLIC_EMAIL || undefined,
     },
 } as const;
 

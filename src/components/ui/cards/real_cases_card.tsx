@@ -9,11 +9,13 @@ type RealCasesCardProps = {
     textVariant?: "default" | "prominent";
 };
 
-export function RealCasesCard({title, description, image, imageAlt, href = "#", textVariant = "default"}: RealCasesCardProps) {
+export function RealCasesCard({title, description, image, imageAlt, href, textVariant = "default"}: RealCasesCardProps) {
     const prominentText = textVariant === "prominent";
 
+    const Card = href ? "a" : "div";
+
     return (
-        <a
+        <Card
             href={href}
             className="case-card group relative isolate flex h-50 w-full overflow-hidden p-2 shadow-sm transition-all duration-500 ease-smooth hover:-translate-y-0.5 hover:shadow-lg"
         >
@@ -21,6 +23,7 @@ export function RealCasesCard({title, description, image, imageAlt, href = "#", 
                 <Image
                     src={image}
                     alt={imageAlt}
+                    unoptimized
                     fill
                     sizes="(max-width: 768px) 55vw, (max-width: 1280px) 30vw, 220px"
                     className="object-cover transition-transform duration-700 ease-smooth group-hover:scale-110"
@@ -44,6 +47,6 @@ export function RealCasesCard({title, description, image, imageAlt, href = "#", 
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-y-full -left-1/2 w-1/4 rotate-15 bg-linear-to-r from-transparent via-white/7 to-transparent opacity-0 transition-all duration-700 ease-smooth group-hover:left-full group-hover:opacity-100"
             />
-        </a>
+        </Card>
     );
 }

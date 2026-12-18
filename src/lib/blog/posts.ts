@@ -128,16 +128,18 @@ const posts: BlogPost[] = [
     },
 ];
 
+const published = posts.filter(post => post.slug !== "customs-tariff-basics1");
+
 export function getAllPosts(): BlogPost[] {
-    return [...posts].sort(
+    return [...published].sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     );
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
-    return posts.find((post) => post.slug === slug);
+    return published.find((post) => post.slug === slug);
 }
 
 export function getAllSlugs(): string[] {
-    return posts.map((post) => post.slug);
+    return published.map((post) => post.slug);
 }

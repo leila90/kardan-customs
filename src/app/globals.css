@@ -5,6 +5,17 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Leave the section heading below the fixed navbar when following a home link. */
+main:has(> #hero) > section[id] {
+  scroll-margin-top: 5.75rem;
+  @media (min-width: 40rem) { scroll-margin-top: 6.25rem; }
+  @media (min-width: 64rem) { scroll-margin-top: 7.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
 body {
   background: var(--color-background);
   color: var(--color-text-primary);

@@ -2,7 +2,7 @@ import { siteConfig } from "@/lib/site-config";
 
 type SocialLink = {
     name: string;
-    href: string;
+    href: string | undefined;
     colorClass: string;
     path: string;
     viewBox: string;
@@ -36,7 +36,7 @@ const socialLinks: SocialLink[] = [
 export default function SocialLinks() {
     return (
         <div className="flex justify-center gap-5">
-            {socialLinks.map((social) => (
+            {socialLinks.filter(link => link.href).map((social) => (
                 <a
                     key={social.name}
                     href={social.href}

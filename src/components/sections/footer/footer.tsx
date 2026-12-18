@@ -21,7 +21,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
         { label: "Instagram", href: siteConfig.social.instagram },
         { label: "LinkedIn", href: siteConfig.social.linkedin },
         { label: "Telegram", href: siteConfig.social.telegram },
-    ];
+    ].filter((link): link is {label: string; href: string} => !!link.href);
 
     return (
         <section id="footer" dir={locale === "fa" ? "rtl" : "ltr"}>
@@ -69,13 +69,13 @@ export default async function Footer({ locale }: { locale: Locale }) {
                             {t("copyright", { year: new Date().getFullYear() })}
                         </p>
                         <div className="flex items-center justify-center gap-6">
-                            <a href="#" className="text-xs text-white/60 transition-colors hover:text-white">
+                            <span className="text-xs text-white/60 transition-colors hover:text-white">
                                 {t("terms")}
-                            </a>
+                            </span>
                             <div className="h-4 w-px bg-white/20" />
-                            <a href="#" className="text-xs text-white/60 transition-colors hover:text-white">
+                            <span className="text-xs text-white/60 transition-colors hover:text-white">
                                 {t("privacy")}
-                            </a>
+                            </span>
                         </div>
                     </div>
                 </div>

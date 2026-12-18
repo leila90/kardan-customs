@@ -1,38 +1,26 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-
 import NavLink from "./nav-link";
 import { navItems } from "./nav-items";
 
-interface Props {
+export interface NavbarLinksProps {
     labels: Record<string, string>;
+    home: string;
+    active: string | null;
+    onNavigate?: () => void;
 }
 
-export default function NavbarLinks({
-                                        labels,
-                                    }: Props) {
-    const pathname = usePathname();
-
-    const locale =
-        pathname.split("/")[1] || "fa";
+export default function NavbarLinks({labels, home, active, onNavigate}: NavbarLinksProps) {
     return (
         <nav>
-            <ul className="flex items-center gap-5">
-                {navItems.map((item) => {
-                    const href =
-                        item.slug === ""
-                            ? `/${locale}`
-                            : `/${locale}/${item.slug}`;
-
-                    return (
-                        <li key={item.key}>
-                            <NavLink href={href}>
-                                {labels[item.key]}
-                            </NavLink>
-                        </li>
-                    );
-                })}
+            <ul className="xl:flex xl:items-center xl:gap-5">
+                {navItems.map(({key, sectionId}) => (
+                    <li key={key}>
+                        <NavLink href={`${home}#${sectionId}`} active={active === sectionId} onNavigate={onNavigate}>
+                            {labels[key]}
+                        </NavLink>
+                    </li>
+                ))}
             </ul>
         </nav>
     );

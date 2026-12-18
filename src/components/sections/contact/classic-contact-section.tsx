@@ -15,7 +15,7 @@ export default async function ClassicContactSection() {
                 <div className="py-4 sm:p-6 xl:p-10">
                     <ContactForm
                         classic
-                        email={siteConfig.organization.email}
+                        email={siteConfig.contact.email}
                         labels={{
                             heading: t("title"),
                             name: t("name"),

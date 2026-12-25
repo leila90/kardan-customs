@@ -500,6 +500,13 @@
     }
 }
 
+.theme-changing,
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+    transition: none !important;
+}
+
 .dark {
     --color-background: var(--kardan-black);
     --color-background-secondary: var(--carbon-black);

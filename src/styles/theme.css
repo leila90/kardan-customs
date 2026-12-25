@@ -859,10 +859,6 @@
     background-color: var(--bright-snow);
 }
 
-.language-trigger:hover {
-    background-color: var(--color-gold-light);
-}
-
 .classic-contact-submit {
     border-radius: var(--radius-pill);
     color: var(--color-solid-light);

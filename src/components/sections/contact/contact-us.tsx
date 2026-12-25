@@ -25,9 +25,14 @@ export default async function ContactUs() {
     const delivery = getContactDelivery();
     const {email, phones, coordinates} = siteConfig.contact;
     const address = t("officeAddress");
-    const directionsUrl = coordinates
-        ? `https://www.openstreetmap.org/?mlat=${coordinates.latitude}&mlon=${coordinates.longitude}#map=17/${coordinates.latitude}/${coordinates.longitude}`
-        : `https://www.openstreetmap.org/search?query=${encodeURIComponent(address)}`;
+    const {latitude, longitude} = coordinates ?? {latitude: 35.728425, longitude: 51.32025};
+    const directionsUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`;
+    const mapQuery = new URLSearchParams({
+        bbox: [longitude - .008, latitude - .008, longitude + .008, latitude + .008].join(","),
+        layer: "mapnik",
+        marker: `${latitude},${longitude}`,
+    });
+    const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?${mapQuery}`;
     const social: SocialLink[] = [
         {
             href: siteConfig.social.instagram,
@@ -49,28 +54,26 @@ export default async function ContactUs() {
         <MotionSection id="work-with-kardan" aria-labelledby="contact-title" className="contact-section py-8 sm:py-10">
             <div className="section-inset relative">
                 <Title id="contact-title" brand={t("shortBrand")} title={t("title")} />
-                <div className={`contact-layout mt-6 grid items-stretch gap-4 ${delivery ? "lg:grid-cols-[1fr_0.68fr_1fr]" : "lg:grid-cols-2"}`}>
-                    {delivery && (
-                        <section className="contact-panel contact-form-panel min-w-0" aria-labelledby="contact-form-heading">
-                            <h3 id="contact-form-heading" className="contact-form-heading mb-3 text-2xl font-bold text-foreground">{t("formHeading")}</h3>
-                            <ContactForm siteKey={delivery.siteKey} locale={locale} labels={{
-                                name: t("name"), replyTo: t("replyTo"), subject: t("subject"), message: t("message"),
-                                submit: t("submit"), directNotice: t("directNotice"), privacyLink: t("privacyLink"),
-                                pending: t("pending"), success: t("success"), invalid: t("invalid"),
-                                captcha: t("captcha"), unavailable: t("unavailable"), error: t("error"), limit: t("limit"),
-                                verificationLoading: t("verificationLoading"), verificationRetry: t("verificationRetry"),
-                            }} />
-                        </section>
-                    )}
+                <div className="contact-layout mt-6 grid items-stretch gap-4 lg:grid-cols-[1fr_0.68fr_1fr]">
+                    <section className="contact-panel contact-form-panel min-w-0" aria-labelledby="contact-form-heading">
+                        <ContactForm siteKey={delivery?.siteKey} email={email} locale={locale} labels={{
+                            heading: t("formHeading"), name: t("name"), replyTo: t("replyTo"),
+                            subject: t("subject"), message: t("message"), submit: t("submit"),
+                            emailDraftNotice: t("emailDraftNotice"), directNotice: t("directNotice"), privacyLink: t("privacyLink"),
+                            pending: t("pending"), success: t("success"), invalid: t("invalid"),
+                            captcha: t("captcha"), unavailable: t("unavailable"), error: t("error"), limit: t("limit"),
+                            verificationLoading: t("verificationLoading"), verificationRetry: t("verificationRetry"),
+                        }} />
+                    </section>
 
-                    <section className="contact-social-column flex min-w-0 items-center justify-center py-5 sm:py-8" aria-label={t("followSocialHeading")}>
+                    <section className="contact-social-column flex min-w-0 items-center justify-center py-5 lg:py-0" aria-label={t("followSocialHeading")}>
                         <div className="flex min-h-[280px] w-full flex-col items-center justify-center gap-4 px-2 text-center">
                             <div className="contact-logo-lockup relative">
                                 <Image src="/images/logo/logo-f-w.png" alt={t("shortBrand")} width={180} height={31} className="h-auto w-[180px]" />
                                 <span className="contact-k-mark" aria-hidden="true" />
                             </div>
                             <div className="contact-visual-rule h-px w-20" aria-hidden="true" />
-                            {email && <a href={`mailto:${email}`} className="contact-visual-email group inline-flex items-center gap-2 text-sm font-semibold text-foreground hover:text-gold">
+                            {email && <a href={`mailto:${email}`} className="contact-visual-email group flex items-center justify-center gap-2 text-sm font-semibold text-foreground transition-colors hover:text-gold">
                                 <Mail className="size-4 shrink-0 text-gold" aria-hidden="true" />
                                 <span className="min-w-0 break-all">{email}</span>
                             </a>}
@@ -113,6 +116,8 @@ export default async function ContactUs() {
                                 <p className="mt-1 text-sm leading-relaxed text-secondary-text">{address}</p>
                             </div>
                         </div>
+                        <iframe className="h-40 w-full rounded-control sm:h-44" src={mapEmbedUrl}
+                                title={t("mapTitle")} loading="lazy" referrerPolicy="no-referrer" allowFullScreen />
                         <a href={directionsUrl} target="_blank" rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-gold-highlight">
                             <Navigation className="size-4" aria-hidden="true" />

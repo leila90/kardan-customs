@@ -5,10 +5,11 @@ import {Link} from "@/i18n/navigation";
 import {contactAction, fields, limits, parseContact} from "@/lib/contact";
 import {privacyPath} from "@/lib/site-pages";
 import Button from "@/components/ui/button";
+import SectionAction from "@/components/ui/section-action";
 
 type Failure = "invalid" | "captcha" | "unavailable" | "error" | "limit";
 type Labels = Record<Failure | keyof typeof limits | "pending" | "success" | "submit" | "directNotice" |
-    "privacyLink" | "verificationLoading" | "verificationRetry", string>;
+    "heading" | "emailDraftNotice" | "privacyLink" | "verificationLoading" | "verificationRetry", string>;
 
 type Turnstile = {
     render: (node: HTMLElement, options: {
@@ -32,7 +33,12 @@ function failureLabel(error: unknown): Failure {
     return "error";
 }
 
-export default function ContactForm({siteKey, locale, labels}: {siteKey: string; locale: string; labels: Labels}) {
+export default function ContactForm({siteKey, email, locale, labels}: {
+    siteKey?: string;
+    email?: string;
+    locale: string;
+    labels: Labels;
+}) {
     const id = useId();
     const container = useRef<HTMLDivElement>(null);
     const widgetId = useRef<string | null>(null);
@@ -45,6 +51,8 @@ export default function ContactForm({siteKey, locale, labels}: {siteKey: string;
     const [status, setStatus] = useState<Failure | "success" | null>(null);
 
     useEffect(() => {
+        if (!siteKey) return;
+        const key = siteKey;
         const browser = window as TurnstileWindow;
         let script: HTMLScriptElement | undefined;
         function render() {
@@ -54,7 +62,7 @@ export default function ContactForm({siteKey, locale, labels}: {siteKey: string;
             }
             try {
                 widgetId.current = browser.turnstile.render(container.current, {
-                    sitekey: siteKey,
+                    sitekey: key,
                     action: contactAction,
                     language: locale,
                     size: container.current.clientWidth < 300 ? "compact" : "normal",
@@ -101,12 +109,19 @@ export default function ContactForm({siteKey, locale, labels}: {siteKey: string;
 
     async function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-        if (!token || submission.current) return;
+        if (submission.current || (siteKey && !token)) return;
         const form = event.currentTarget;
         const values = Object.fromEntries(new FormData(form));
         const message = parseContact(values);
         if (!message) {
             setStatus("invalid");
+            return;
+        }
+
+        if (!siteKey) {
+            if (!email) return;
+            const body = [`${labels.name}: ${message.name}`, `${labels.replyTo}: ${message.replyTo}`, "", message.message].join("\r\n");
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(message.subject)}&body=${encodeURIComponent(body)}`;
             return;
         }
 
@@ -139,40 +154,51 @@ export default function ContactForm({siteKey, locale, labels}: {siteKey: string;
     }
 
     return (
-        <form className="contact-form motion-part flex flex-col gap-4" action="/api/contact" method="post" onSubmit={submit}
+        <form className="contact-form motion-part flex h-full flex-col space-y-4"
+              action={siteKey ? "/api/contact" : email ? `mailto:${email}` : undefined}
+              method="post" encType={siteKey ? undefined : "text/plain"} onSubmit={submit}
               aria-describedby={`${id}-notice`} aria-busy={pending}>
-            <p id={`${id}-notice`} className="text-sm text-muted">{labels.directNotice}</p>
-            <div className="grid gap-3 sm:grid-cols-2">
-                {fields.map((field) => (
-                    <div key={field} className={field === "subject" || field === "message" ? "sm:col-span-2" : undefined}>
+            <h3 id="contact-form-heading" className="contact-form-heading mb-2 text-2xl font-bold text-foreground">{labels.heading}</h3>
+            <div className="grid gap-x-4 gap-y-3 sm:grid-cols-2">
+                {fields.filter((field) => field !== "message").map((field) => (
+                    <div key={field} className={field === "subject" ? "sm:col-span-2" : undefined}>
                         <label className="mb-2 block text-sm text-foreground" htmlFor={`${id}-${field}`}>{labels[field]}</label>
-                        {field === "message" ? (
-                            <textarea className="ui-field resize-y" id={`${id}-${field}`} name={field} rows={3} dir="auto"
-                                      minLength={2} maxLength={limits[field]} required />
-                        ) : (
-                            <input className="ui-field" id={`${id}-${field}`} name={field} dir="auto"
-                                   autoComplete={field === "name" ? "name" : undefined}
-                                   minLength={2} maxLength={limits[field]} required />
-                        )}
+                        <input className="ui-field" id={`${id}-${field}`} name={field} dir="auto"
+                               autoComplete={field === "name" ? "name" : undefined}
+                               minLength={2} maxLength={limits[field]} required />
                     </div>
                 ))}
             </div>
-            <input type="text" name="website" autoComplete="off" tabIndex={-1} hidden />
-            <div ref={container} className="min-w-0" />
-            {!ready && !challengeFailed && <p className="text-sm text-muted" role="status">{labels.verificationLoading}</p>}
-            {challengeFailed && (
-                <button type="button" className="self-start text-accent underline" onClick={() => {
-                    setToken("");
-                    setReady(false);
-                    setChallengeFailed(false);
-                    setChallengeAttempt((attempt) => attempt + 1);
-                }}>{labels.verificationRetry}</button>
+            <div>
+                <label className="mb-2 block text-sm text-foreground" htmlFor={`${id}-message`}>{labels.message}</label>
+                <textarea className="ui-field resize-y" id={`${id}-message`} name="message" rows={3} dir="auto"
+                          minLength={2} maxLength={limits.message} required />
+            </div>
+            {siteKey && (
+                <>
+                    <input type="text" name="website" autoComplete="off" tabIndex={-1} hidden />
+                    <div ref={container} className="min-w-0" />
+                    {!ready && !challengeFailed && <p className="text-sm text-muted" role="status">{labels.verificationLoading}</p>}
+                    {challengeFailed && (
+                        <button type="button" className="self-start text-accent underline" onClick={() => {
+                            setToken("");
+                            setReady(false);
+                            setChallengeFailed(false);
+                            setChallengeAttempt((attempt) => attempt + 1);
+                        }}>{labels.verificationRetry}</button>
+                    )}
+                </>
             )}
-            <Link href={`/${privacyPath}`} className="self-start text-sm text-accent underline">{labels.privacyLink}</Link>
+            <p id={`${id}-notice`} className="text-sm text-muted">
+                {siteKey ? labels.directNotice : email ? labels.emailDraftNotice : labels.unavailable}
+            </p>
             {status && <p className="text-sm text-foreground" role="status">{labels[status]}</p>}
-            <Button type="submit" variant="ghost" disabled={!token || pending} className="button-wide self-start disabled:opacity-50">
-                {pending ? labels.pending : labels.submit}
-            </Button>
+            <div className="action-row gap-3">
+                {siteKey && <Link href={`/${privacyPath}`} className="me-auto self-center text-sm text-accent underline">{labels.privacyLink}</Link>}
+                <Button type="submit" variant="ghost" disabled={siteKey ? !token || pending : !email} className="group button-wide disabled:opacity-50">
+                    <SectionAction>{pending ? labels.pending : labels.submit}</SectionAction>
+                </Button>
+            </div>
         </form>
     );
 }

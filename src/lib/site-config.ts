@@ -30,6 +30,11 @@ function coordinate(raw: string | undefined, max: number) {
     return Number.isFinite(value) && Math.abs(value) <= max ? value : undefined;
 }
 
+const officePhoneSlots = [
+    phone(process.env.KARDAN_OFFICE_PHONE_1),
+    phone(process.env.KARDAN_OFFICE_PHONE_2),
+    phone(process.env.KARDAN_MOBILE_PHONE),
+] as const;
 const whatsApp = phone(process.env.KARDAN_WHATSAPP_NUMBER);
 const telegram = process.env.KARDAN_TELEGRAM_USERNAME?.trim().replace(/^@/, "");
 const bale = httpsLink(process.env.KARDAN_BALE_URL, "ble.ir");
@@ -52,11 +57,8 @@ export const siteConfig = {
         bale: bale && !new URL(bale).pathname.startsWith("/your_bale_id") ? bale : undefined,
     },
     contact: {
-        phones: Array.from(new Set([
-            phone(process.env.KARDAN_OFFICE_PHONE_1),
-            phone(process.env.KARDAN_OFFICE_PHONE_2),
-            phone(process.env.KARDAN_MOBILE_PHONE),
-        ].filter((value): value is string => !!value))),
+        officePhoneSlots,
+        phones: Array.from(new Set(officePhoneSlots.filter((value): value is string => !!value))),
         email: /^[\w.%+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email) ? email : undefined,
         coordinates: latitude !== undefined && longitude !== undefined ? {latitude, longitude} : undefined,
     },

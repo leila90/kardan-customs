@@ -8,7 +8,12 @@ import {getContactDelivery} from "@/lib/contact-delivery";
 import {siteConfig} from "@/lib/site-config";
 import Title from "@/components/ui/title";
 
-type SocialLink = {href: string; title: string; icon: ReactNode};
+type SocialLink = {href?: string; title: string; icon: ReactNode};
+
+const samplePhoneNumbers = ["+98 21 0000 0000", "+98 21 0000 0001", "+98 910 000 0000"];
+const socialIconClass = "contact-social-icon group grid size-11 place-items-center rounded-full text-gold transition-all";
+const phoneClass = "inline-flex py-1 text-sm text-secondary-text";
+
 
 function formatPhoneNumber(phone: string) {
     const digits = phone.replace(/^\+/, "");
@@ -23,16 +28,19 @@ export default async function ContactUs() {
     const t = await getTranslations("Contact");
     const locale = await getLocale();
     const delivery = getContactDelivery();
-    const {email, phones, coordinates} = siteConfig.contact;
+    const {email, officePhoneSlots, coordinates} = siteConfig.contact;
     const address = t("officeAddress");
     const {latitude, longitude} = coordinates ?? {latitude: 35.728425, longitude: 51.32025};
-    const directionsUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`;
+    const directionsUrl = coordinates
+        ? `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`
+        : `https://www.openstreetmap.org/search?query=${encodeURIComponent(address)}`;
     const mapQuery = new URLSearchParams({
         bbox: [longitude - .008, latitude - .008, longitude + .008, latitude + .008].join(","),
         layer: "mapnik",
-        marker: `${latitude},${longitude}`,
+        ...(coordinates ? {marker: `${latitude},${longitude}`} : {}),
     });
     const mapEmbedUrl = `https://www.openstreetmap.org/export/embed.html?${mapQuery}`;
+    const {whatsapp, bale} = siteConfig.social;
     const social: SocialLink[] = [
         {
             href: siteConfig.social.instagram,
@@ -44,11 +52,10 @@ export default async function ContactUs() {
             title: t("linkedin"),
             icon: <svg viewBox="0 0 448 512" className="size-5 fill-current" aria-hidden="true"><path d="M100.3 448H7.4V148.9h92.9zM53.8 108.1C24.1 108.1 0 83.5 0 53.8a53.8 53.8 0 0 1 107.6 0c0 29.7-24.1 54.3-53.8 54.3zM447.9 448h-92.7V302.4c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7V448h-92.8V148.9h89.1v40.8h1.3c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3V448z" /></svg>,
         },
+        {href: whatsapp, title: t("whatsapp"), icon: <MessageCircle className="size-5" aria-hidden="true" />},
+        {href: bale, title: t("bale"), icon: <Send className="size-5" aria-hidden="true" />},
     ];
-    const {whatsapp, bale, telegram} = siteConfig.social;
-    if (whatsapp) social.push({href: whatsapp, title: t("whatsapp"), icon: <MessageCircle className="size-5" aria-hidden="true" />});
-    if (bale) social.push({href: bale, title: t("bale"), icon: <Send className="size-5" aria-hidden="true" />});
-    if (telegram) social.push({href: telegram, title: t("telegram"), icon: <Send className="size-5" aria-hidden="true" />});
+    const hasSamples = !whatsapp || !bale || officePhoneSlots.some((phone) => !phone);
 
     return (
         <MotionSection id="work-with-kardan" aria-labelledby="contact-title" className="contact-section py-8 sm:py-10">
@@ -80,11 +87,16 @@ export default async function ContactUs() {
                             <h3 className="text-sm font-semibold text-foreground">{t("followSocialHeading")}</h3>
                             <ul className="flex flex-wrap items-center gap-3">
                                 {social.map(({href, title, icon}) => (
-                                    <li key={href}>
-                                        <a href={href} target="_blank" rel="noopener noreferrer" aria-label={title} title={title}
-                                           className="contact-social-icon group grid size-11 place-items-center rounded-full text-gold transition-all">
-                                            {icon}
-                                        </a>
+                                    <li key={title}>
+                                        {href ? (
+                                            <a href={href} target="_blank" rel="noopener noreferrer" aria-label={title} title={title} className={socialIconClass}>
+                                                <span className="grid place-items-center">{icon}</span>
+                                            </a>
+                                        ) : (
+                                            <span role="link" aria-disabled="true" aria-label={title} title={title} className={socialIconClass}>
+                                                <span className="grid place-items-center">{icon}</span>
+                                            </span>
+                                        )}
                                     </li>
                                 ))}
                             </ul>
@@ -92,23 +104,24 @@ export default async function ContactUs() {
                     </section>
 
                     <section className="contact-panel contact-details-panel min-w-0 space-y-4" aria-label={t("channelHeading")}>
-                        {phones.length > 0 && (
-                            <>
-                                <div className="flex items-start gap-3">
-                                    <Phone className="size-5 text-gold" aria-hidden="true" />
-                                    <h3 className="font-bold text-foreground">{t("phone")}</h3>
-                                </div>
-                                <ul className="-mt-2 space-y-1 ps-6">
-                                    {phones.map((phone) => (
-                                        <li key={phone}>
-                                            <a href={`tel:${phone}`} className="inline-flex py-1 text-sm text-secondary-text hover:text-gold">
-                                                <bdi dir="ltr">{formatPhoneNumber(phone)}</bdi>
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </>
-                        )}
+                        <div className="flex items-start gap-3">
+                            <Phone className="size-5 text-gold" aria-hidden="true" />
+                            <h3 className="font-bold text-foreground">{t("phone")}</h3>
+                        </div>
+                        <ul className="-mt-2 space-y-1 ps-6">
+                            {officePhoneSlots.map((phone, index) => (
+                                <li key={samplePhoneNumbers[index]}>
+                                    {phone ? (
+                                        <a href={`tel:${phone}`} className={`${phoneClass} transition-colors hover:text-gold`}>
+                                            <bdi dir="ltr">{formatPhoneNumber(phone)}</bdi>
+                                        </a>
+                                    ) : (
+                                        <span className={phoneClass}><bdi dir="ltr">{samplePhoneNumbers[index]}</bdi></span>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                        {hasSamples && <p className="-mt-3 text-xs text-muted">{t("sampleContactNotice")}</p>}
                         <div className="flex items-start gap-3">
                             <MapPin className="mt-1 size-5 shrink-0 text-gold" aria-hidden="true" />
                             <div>

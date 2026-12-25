@@ -80,16 +80,19 @@ export default function LanguageSwitcher() {
             <button type="button" ref={trigger} aria-expanded={open} aria-controls={panelId}
                     aria-label={locale === "fa" ? "زبان سایت" : "Site language"}
                     onClick={() => setOpen((value) => !value)}
-                    className="language-trigger inline-flex w-30 items-center gap-2 rounded-control px-3 py-3 text-sm focus-visible:ring-2 focus-visible:ring-current">
+                    className="language-trigger inline-flex w-30 items-center gap-2 rounded-control px-3 py-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 {active?.flag}
                 <span>{active?.label}</span>
-                <svg aria-hidden="true" className={clsx("ms-auto size-4 shrink-0 transition-transform", open && "rotate-180")}
+                <svg aria-hidden="true" className={clsx("size-4 transition-transform ms-2", open && "rotate-180")}
                      viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m6 9 6 6 6-6" />
                 </svg>
             </button>
-            <div id={panelId} hidden={!open}
-                 className="absolute end-0 top-full z-10 mt-2 w-30 rounded-card bg-dropdown p-1 text-dropdown-label shadow-lg">
+            <div id={panelId} inert={!open} aria-hidden={!open}
+                 className={clsx(
+                     "absolute end-0 z-10 mt-2 w-30 rounded-card bg-dropdown p-1 text-dropdown-label shadow-lg",
+                     open ? "opacity-100 scale-100" : "pointer-events-none opacity-0 scale-95",
+                 )}>
                 {LANGUAGES.map((language) => (
                     <a key={language.code} href={`/${language.code}${pathname === "/" ? "" : pathname}`}
                        hrefLang={language.code} lang={language.code}

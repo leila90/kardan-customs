@@ -125,138 +125,108 @@
     ]
   },
   "ExperienceSection": {
-    "brand": "Kardan Customs",
     "title": "Areas of Expertise",
-    "subTitle": "Understanding the industry is part of understanding the project.",
-    "description": "Choose the industry relevant to your project.",
+    "subTitle": "Knowing <industry>the industry</industry> is part of knowing the way forward.",
+    "description": "Experience across goods and industries",
+    "tabs": "Choose an industry",
+    "previous": "Previous industry",
+    "next": "Next industry",
     "items": [
       {
         "id": "pharma",
-        "number": "01",
         "title": "Pharmaceuticals & Raw Materials",
-        "eyebrow": "Pharmaceuticals & raw materials",
-        "heading": "Supply, documentation and permits coordination",
-        "description": "We review product specifications, sourcing documents and related requirements across finance, freight and customs procedures.",
-        "image": "/images/experience/01.jpg",
-        "imageAlt": "Pharmaceutical vials and laboratory equipment",
+        "heading": "Coordinating supply, documents and permits",
+        "description": "When clearing pharmaceutical shipments, freight documents and Iran Food and Drug Administration permits must match the product specifications and storage conditions.",
+        "imageAlt": "Amber pharmaceutical vials and capsules beside production equipment",
         "tags": [
-          "Product specifications",
-          "Supply documents",
-          "Permits"
-        ],
-        "action": "Review your project in this industry"
+          "Pharmaceutical raw materials",
+          "Health permit",
+          "Customs clearance"
+        ]
       },
       {
-        "id": "mobile",
-        "number": "02",
-        "title": "Mobile Phones & Communications Equipment",
-        "eyebrow": "Mobile phones and communications equipment",
-        "heading": "From order registration to reliable arrival",
-        "description": "We coordinate import requirements, identifiers, technical documents and clearance steps for communication equipment.",
-        "image": "/images/experience/02.jpg",
-        "imageAlt": "Smartphone and digital equipment",
+        "id": "chemicals",
+        "title": "Chemicals & Specialty Products",
+        "heading": "From chemical properties to freight requirements",
+        "description": "We review composition, intended use, safety data sheets, packaging and freight conditions so documentation and permits match the shipment.",
+        "imageAlt": "Glassware and chemical samples in a laboratory",
+        "tags": [
+          "Safety data sheets",
+          "Chemical classification",
+          "Freight conditions"
+        ]
+      },
+      {
+        "id": "technical",
+        "title": "Consumables & Technical Components",
+        "heading": "Getting specifications and classification right",
+        "description": "For consumables, electronic components, and digital and communications equipment, we match product identifiers and specifications with technical documents and registration and clearance requirements.",
+        "imageAlt": "Microchip and electronic components on a circuit board",
         "tags": [
           "Product identifiers",
-          "Technical documents",
-          "Related permits"
-        ],
-        "action": "Review your project in this industry"
-      },
-      {
-        "id": "automotive",
-        "number": "03",
-        "title": "Passenger & Commercial Vehicles",
-        "eyebrow": "Passenger and commercial vehicles",
-        "heading": "Managing the details of vehicle imports",
-        "description": "We follow documentation, technical requirements and operational steps for passenger and commercial vehicle imports.",
-        "image": "/images/experience/03.jpg",
-        "imageAlt": "Modern vehicle",
-        "tags": [
-          "Vehicle documents",
-          "Technical requirements",
-          "Import process"
-        ],
-        "action": "Review your project in this industry"
-      },
-      {
-        "id": "digital",
-        "number": "04",
-        "title": "Digital Goods & Technology Equipment",
-        "eyebrow": "Digital goods and technology equipment",
-        "heading": "Precision in technology equipment details",
-        "description": "We carefully follow product classification, technical specifications and the documents and permits required for digital equipment.",
-        "image": "/images/experience/04.jpg",
-        "imageAlt": "Electronic circuit board and technology components",
-        "tags": [
-          "Product classification",
           "Technical specifications",
-          "Import documents"
-        ],
-        "action": "Review your project in this industry"
+          "Product classification"
+        ]
       },
       {
         "id": "machinery",
-        "number": "05",
         "title": "Industrial Machinery & Equipment",
-        "eyebrow": "Industrial machinery and equipment",
         "heading": "Technical coordination for specialist equipment",
         "description": "We review machinery specifications, technical documents, valuation and entry requirements from sourcing through clearance.",
-        "image": "/images/experience/05.jpg",
         "imageAlt": "Industrial machinery",
         "tags": [
           "Technical catalogue",
           "Valuation",
           "Permits"
-        ],
-        "action": "Review your project in this industry"
+        ]
+      },
+      {
+        "id": "automotive",
+        "title": "Vehicles, Parts & Related Equipment",
+        "heading": "Managing the details of vehicle imports",
+        "description": "We review the paperwork, technical requirements and import process for passenger and commercial vehicles, parts and related equipment based on the scope of each project.",
+        "imageAlt": "Modern vehicle",
+        "tags": [
+          "Vehicle documents",
+          "Technical requirements",
+          "Import process"
+        ]
       },
       {
         "id": "materials",
-        "number": "06",
         "title": "Industrial Raw Materials",
-        "eyebrow": "Industrial raw materials",
         "heading": "Clarity in raw-material sourcing",
         "description": "We review material identity, safety and technical documents, and relevant legal requirements before goods enter the country.",
-        "image": "/images/experience/06.jpg",
-        "imageAlt": "Laboratory raw material samples",
+        "imageAlt": "Stacked steel tubes and industrial raw materials in a warehouse",
         "tags": [
           "Material identification",
           "Safety documents",
           "Legal requirements"
-        ],
-        "action": "Review your project in this industry"
+        ]
       },
       {
         "id": "petrochemical",
-        "number": "07",
         "title": "Petrochemical Products",
-        "eyebrow": "Petrochemical products",
         "heading": "Specialist review across the petrochemical chain",
         "description": "We review product specifications, grade, quality documents and freight and import requirements based on the shipment.",
-        "image": "/images/experience/07.jpg",
-        "imageAlt": "Industrial petrochemical facility",
+        "imageAlt": "Petrochemical product drums in an industrial warehouse",
         "tags": [
           "Product grade",
           "Quality documents",
           "Specialist freight"
-        ],
-        "action": "Review your project in this industry"
+        ]
       },
       {
         "id": "medical",
-        "number": "08",
         "title": "Medical Equipment",
-        "eyebrow": "Medical equipment",
         "heading": "A precise route for medical equipment",
         "description": "We follow technical documentation, registration requirements and specialist permits based on each product’s type and use.",
-        "image": "/images/experience/08.jpeg",
-        "imageAlt": "Medical equipment",
+        "imageAlt": "Stethoscope and patient monitoring equipment",
         "tags": [
           "Technical documents",
           "Registration & permits",
           "Standards"
-        ],
-        "action": "Review your project in this industry"
+        ]
       }
     ]
   },

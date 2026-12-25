@@ -1,187 +1,182 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale } from "next-intl";
-import { useId, useState } from "react";
-import { ChevronsRight } from "lucide-react";
+import {useId, useRef, useState, type KeyboardEvent, type ReactNode} from "react";
+import {
+    BadgeCheck, Barrel, CarFront, ChevronLeft, ChevronRight, Cog, Cpu, Cylinder,
+    FlaskConical, PackageCheck, Pill, PillBottle, Stethoscope,
+} from "lucide-react";
+import styles from "./experience.module.css";
+
+const categories = {
+    pharma: Pill,
+    chemicals: FlaskConical,
+    technical: Cpu,
+    machinery: Cog,
+    automotive: CarFront,
+    materials: Cylinder,
+    petrochemical: Barrel,
+    medical: Stethoscope,
+} as const;
 
 export type ExperienceItem = {
-    id: string;
-    number: string;
+    id: keyof typeof categories;
     title: string;
-    eyebrow: string;
     heading: string;
     description: string;
-    image: string;
     imageAlt: string;
     tags: string[];
 };
 
 type Props = {
     items: ExperienceItem[];
+    locale: string;
+    labels: {tabs: string; previous: string; next: string};
+    heading: ReactNode;
 };
 
-export default function ExperienceInteractive({ items }: Props) {
-    const locale = useLocale();
-    const direction = locale === "fa" ? "rtl" : "ltr";
+export default function ExperienceInteractive({items, locale, labels, heading}: Props) {
+    const isRtl = locale === "fa";
     const [activeIndex, setActiveIndex] = useState(0);
-    const panelId = useId();
-    const desktopPanelId = `${panelId}-desktop`;
-    const activeItem = items[activeIndex] ?? items[0];
+    const id = useId();
+    const dock = useRef<HTMLDivElement>(null);
+    const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+    const count = items.length;
+    const format = new Intl.NumberFormat(locale, {minimumIntegerDigits: 2});
+    const Previous = isRtl ? ChevronRight : ChevronLeft;
+    const Next = isRtl ? ChevronLeft : ChevronRight;
 
-    if (!activeItem) return null;
+    if (!count) return heading;
 
-    const panelClass = "experience-domain-panel ui-card relative min-w-0 overflow-hidden shadow-lg";
-    const details = (
-        <>
-            <div className="experience-domain-media relative m-3 h-52 overflow-hidden rounded-control bg-black/20 sm:m-4 sm:h-64 lg:m-5 lg:experience-media">
-                <Image
-                    key={activeItem.id}
-                    src={activeItem.image}
-                    alt={activeItem.imageAlt}
-                    fill
-                    sizes="(max-width: 1023px) 100vw, 48vw"
-                    className="experience-image object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10" />
-                <span className="absolute end-3 top-3 rounded-pill border border-white/20 bg-black/35 px-3 py-1 text-caption tracking-widest text-white/90 shadow-lg backdrop-blur-md sm:end-4 sm:top-4">
-                    {activeItem.number} / {new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 }).format(items.length)}
-                </span>
-            </div>
+    function select(index: number, focus = false) {
+        const nextIndex = (index + count) % count;
+        setActiveIndex(nextIndex);
 
-            <div key={`${activeItem.id}-content`} className="experience-copy flex flex-col px-5 pb-5 pt-2 sm:px-6 sm:pb-6 lg:px-5 lg:pb-5 xl:px-6 xl:pb-6">
-                <p className="mb-1 flex items-center gap-2 text-xs font-semibold tracking-wide text-accent sm:text-sm">
-                    <span className="h-px w-6 bg-accent/70" aria-hidden="true" />
-                    {activeItem.eyebrow}
-                </p>
-                <h3 className="text-lg font-bold leading-relaxed text-foreground sm:text-2xl">
-                    {activeItem.heading}
-                </h3>
-                <p className="mt-2 text-sm leading-7 text-muted sm:mt-3 sm:text-base sm:leading-8">
-                    {activeItem.description}
-                </p>
+        const tab = tabs.current[nextIndex];
+        const rail = dock.current;
+        if (!tab || !rail) return;
+        if (focus) tab.focus({preventScroll: true});
 
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-foreground/10 pt-4 sm:mt-5 sm:pt-5">
-                    {activeItem.tags.map((tag) => (
-                        <span
-                            key={tag}
-                            className="rounded-pill border border-foreground/15 bg-foreground/[.025] px-3 py-1.5 text-xs text-foreground/80 transition-colors duration-300 hover:border-accent/45 hover:bg-accent/[.06]"
-                        >
-                            {tag}
-                        </span>
-                    ))}
-                </div>
-            </div>
-        </>
-    );
+        const target = tab.getBoundingClientRect();
+        const viewport = rail.getBoundingClientRect();
+        const padding = Number.parseFloat(getComputedStyle(rail).paddingInlineStart) || 0;
+        if (target.left < viewport.left + padding - 1 || target.right > viewport.right - padding + 1) {
+            const offset = (target.left + target.right - viewport.left - viewport.right) / 2;
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            rail.scrollBy({left: offset, behavior: reduceMotion ? "instant" : "smooth"});
+        }
+    }
+
+    function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+        const forward = isRtl ? -1 : 1;
+        switch (event.key) {
+            case "ArrowRight": select(index + forward, true); break;
+            case "ArrowLeft": select(index - forward, true); break;
+            case "Home": select(0, true); break;
+            case "End": select(count - 1, true); break;
+            default: return;
+        }
+        event.preventDefault();
+    }
 
     return (
-        <div className="grid min-w-0 grid-cols-1 gap-5 p-3 sm:p-5 lg:grid-cols-2 lg:gap-6 lg:p-4 xl:p-5" dir={direction}>
-            <nav className="min-w-0" aria-label={locale === "fa" ? "انتخاب حوزه‌های تجربه" : "Choose an industry"}>
+        <>
+            <div className={styles.header}>
+                {heading}
+                <div className={styles.controls}>
+                    <div className={styles.counter} role="status" aria-atomic="true">
+                        <span className="sr-only">{items[activeIndex].title}</span>
+                        <span className={styles.current} aria-hidden="true">{format.format(activeIndex + 1)}</span>
+                        <span className={styles.progress} aria-hidden="true">
+                            <span style={{insetInlineStart: `${activeIndex / count * 100}%`, inlineSize: `${100 / count}%`}} />
+                        </span>
+                        <span className={styles.total} aria-hidden="true">{format.format(count)}</span>
+                    </div>
+                    <div className={styles.arrows}>
+                        <button type="button" className={styles.arrow} aria-label={labels.previous}
+                                onClick={() => select(activeIndex - 1)} disabled={count < 2}>
+                            <Previous size={21} strokeWidth={1.7} aria-hidden="true" />
+                        </button>
+                        <button type="button" className={`${styles.arrow} ${styles.next}`} aria-label={labels.next}
+                                onClick={() => select(activeIndex + 1)} disabled={count < 2}>
+                            <Next size={21} strokeWidth={1.7} aria-hidden="true" />
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-                <div className="flex flex-col gap-2">
+            <div className={styles.stage}>
+                <div className={styles.dock} role="tablist" aria-label={labels.tabs} ref={dock}>
                     {items.map((item, index) => {
-                        const selected = item.id === activeItem.id;
-                        const mobilePanelId = `${panelId}-${item.id}`;
-
+                        const selected = index === activeIndex;
                         return (
-                            <div key={item.id} className="min-w-0">
-                                <button
-                                    type="button"
-                                    onClick={(event) => {
-                                        const button = event.currentTarget;
-                                        setActiveIndex(index);
-                                        requestAnimationFrame(() => {
-                                            const headerBottom = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-                                            const inlinePanel = button.nextElementSibling;
-                                        if (inlinePanel?.getClientRects().length && button.getBoundingClientRect().top < headerBottom) {
-                                                button.scrollIntoView({ block: "start" });
-                                            }
-                                        });
-                                    }}
-                                    aria-pressed={selected}
-                                    aria-controls={`${mobilePanelId} ${desktopPanelId}`}
-                                    className="experience-domain-option ui-selection group relative grid scroll-mt-24 min-h-14 w-full experience-selector items-center gap-2 overflow-hidden px-3 py-3 text-start transition-all duration-300 sm:min-h-16 sm:px-4"
-                                >
-                                    <span className={`experience-domain-number relative z-10 grid h-8 w-8 place-items-center rounded-full border text-xs font-semibold tracking-wider transition-all duration-300 ${selected ? "is-active text-accent" : "text-muted"}`}>
-                                        {item.number}
-                                    </span>
-                                    <span className={`relative z-10 min-w-0 text-sm font-semibold leading-7 transition-colors sm:text-base ${selected ? "text-foreground" : "text-foreground/80"}`}>
-                                        {item.title}
-                                    </span>
-                                    <ChevronsRight
-                                        size={19}
-                                        strokeWidth={1.7}
-                                        className={`relative z-10 justify-self-end rtl:rotate-180 transition-all duration-300 ${selected ? "rotate-90 text-accent rtl:rotate-90 lg:rotate-0 lg:translate-x-1 lg:rtl:rotate-180 lg:rtl:-translate-x-1" : "text-muted group-hover:translate-x-1 rtl:group-hover:-translate-x-1 group-hover:text-accent"}`}
-                                    />
-                                </button>
-                                <div id={mobilePanelId} className="lg:hidden" aria-live="polite">
-                                    {selected && <article className={`mt-2 ${panelClass}`}>{details}</article>}
-                                </div>
-                            </div>
+                            <button
+                                key={item.id}
+                                type="button"
+                                role="tab"
+                                id={`${id}-tab-${item.id}`}
+                                aria-controls={`${id}-panel-${item.id}`}
+                                aria-selected={selected}
+                                tabIndex={selected ? 0 : -1}
+                                ref={(node) => { tabs.current[index] = node; }}
+                                className={styles.tab}
+                                onClick={() => select(index)}
+                                onKeyDown={(event) => handleTabKey(event, index)}
+                            >
+                                <Image src={`/images/experience/showcase/${item.id}-icon.webp`} alt="" aria-hidden="true"
+                                       width={160} height={128}
+                                       unoptimized className={styles.tabIcon} />
+                                <span>{item.title}</span>
+                            </button>
                         );
                     })}
                 </div>
-            </nav>
 
-            <article id={desktopPanelId} className={`hidden lg:block ${panelClass}`} aria-live="polite">
-                {details}
-            </article>
+                <div className={styles.panels}>
+                    {items.map((item, index) => {
+                        const active = index === activeIndex;
+                        const Icon = categories[item.id];
+                        const tagIcons = [item.id === "pharma" ? PillBottle : Icon, BadgeCheck, PackageCheck];
 
-            <style jsx>{`
-                @keyframes experience-image-in {
-                    from { opacity: .25; filter: blur(3px) saturate(.45); }
-                    to { opacity: 1; filter: blur(0) saturate(.78); }
-                }
-                @keyframes experience-copy-in {
-                    from { opacity: 0; transform: translateY(9px); }
-                    to { opacity: 1; transform: translateY(0); }
-                }
-                :global(.experience-image) {
-                    animation: experience-image-in .75s cubic-bezier(.2,.75,.25,1) both;
-                    filter: saturate(.78) contrast(1.04) brightness(.84);
-                    transition: transform .7s cubic-bezier(.2,.75,.25,1);
-                }
-                :global(.experience-copy) {
-                    animation: experience-copy-in .45s ease both;
-                }
-                :global(.experience-domain-panel) {
-                    border-color: color-mix(in srgb, var(--color-accent) 24%, var(--border-subtle));
-                    background: transparent;
-                    box-shadow: 0 18px 48px rgba(0, 0, 0, .14), inset 0 1px rgba(255, 255, 255, .025);
-                }
-                :global(.experience-domain-panel:hover .experience-image) {
-                    transform: scale(1.035);
-                }
-                :global(.experience-domain-media) {
-                    border: 1px solid rgba(255, 255, 255, .12);
-                    box-shadow: 0 12px 34px rgba(0, 0, 0, .22);
-                }
-                :global(.experience-domain-option) {
-                    background: linear-gradient(110deg, rgba(255, 255, 255, .018), transparent 72%);
-                }
-                :global(.experience-domain-option:hover),
-                :global(.experience-domain-option[aria-pressed="true"]) {
-                    border-color: color-mix(in srgb, var(--color-accent) 42%, var(--border-subtle));
-                    background: linear-gradient(100deg, color-mix(in srgb, var(--color-accent) 8%, var(--surface-card)), var(--surface-card) 76%);
-                    box-shadow: inset 0 1px rgba(255, 255, 255, .035), 0 8px 22px rgba(0, 0, 0, .12);
-                }
-                :global(.experience-domain-number) {
-                    border-color: color-mix(in srgb, var(--color-accent) 32%, var(--border-subtle));
-                    background: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--color-accent) 14%, transparent), color-mix(in srgb, var(--surface-card) 94%, transparent));
-                    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .035), 0 0 10px color-mix(in srgb, var(--color-accent) 10%, transparent);
-                }
-                :global(.experience-domain-number.is-active) {
-                    border-color: color-mix(in srgb, var(--color-accent) 72%, var(--color-gold-highlight));
-                    background: radial-gradient(circle at 32% 24%, color-mix(in srgb, var(--color-gold-highlight) 24%, transparent), color-mix(in srgb, var(--color-accent) 7%, var(--surface-card)));
-                    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-gold-highlight) 22%, transparent), 0 0 15px color-mix(in srgb, var(--color-accent) 22%, transparent);
-                }
-                @media (prefers-reduced-motion: reduce) {
-                    :global(.experience-image),
-                    :global(.experience-copy) { animation: none; }
-                    :global(.experience-image) { transition: none; }
-                }
-            `}</style>
-        </div>
+                        return (
+                            <article
+                                key={item.id}
+                                id={`${id}-panel-${item.id}`}
+                                role="tabpanel"
+                                aria-labelledby={`${id}-tab-${item.id}`}
+                                hidden={!active}
+                                tabIndex={0}
+                                className={styles.panel}
+                            >
+                                {active && (
+                                    <>
+                                        <div className={styles.media} data-industry={item.id}>
+                                            <Image src={`/images/experience/showcase/${item.id}.webp`} alt={item.imageAlt} fill
+                                                   sizes="(min-width: 1900px) 1024px, (min-width: 900px) 54vw, 92vw"
+                                                   className={styles.artwork} />
+                                        </div>
+                                        <div className={styles.copy}>
+                                            <div className={styles.eyebrow}>
+                                                <span className={styles.categoryIcon}><Icon size={28} strokeWidth={1.65} aria-hidden="true" /></span>
+                                                <span>{item.title}</span>
+                                                <span className={styles.eyebrowLine} aria-hidden="true" />
+                                            </div>
+                                            <h3>{item.heading}</h3>
+                                            <p>{item.description}</p>
+                                            <ul className={styles.tags}>
+                                                {item.tags.map((tag, tagIndex) => {
+                                                    const TagIcon = tagIcons[tagIndex] ?? Icon;
+                                                    return <li key={tag}><TagIcon size={19} strokeWidth={1.65} aria-hidden="true" />{tag}</li>;
+                                                })}
+                                            </ul>
+                                        </div>
+                                    </>
+                                )}
+                            </article>
+                        );
+                    })}
+                </div>
+            </div>
+        </>
     );
 }

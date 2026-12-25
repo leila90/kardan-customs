@@ -129,8 +129,6 @@
     "subTitle": "Knowing <industry>the industry</industry> is part of knowing the way forward.",
     "description": "Experience across goods and industries",
     "tabs": "Choose an industry",
-    "previous": "Previous industry",
-    "next": "Next industry",
     "items": [
       {
         "id": "pharma",

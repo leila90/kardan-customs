@@ -298,14 +298,6 @@
     max-height: calc(100dvh - var(--nav-menu-offset));
 }
 
-@utility experience-selector {
-    grid-template-columns: calc(var(--spacing) * 8) minmax(0, 1fr) calc(var(--spacing) * 7);
-}
-
-@utility experience-media {
-    height: clamp(13rem, 25vw, 20rem);
-}
-
 @utility hero-boundary {
     bottom: calc(-1 * (var(--hero-footer-space) + var(--hero-footer-overlap)));
 }

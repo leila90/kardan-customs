@@ -495,7 +495,7 @@
     "linkedin": "LinkedIn",
     "bale": "Bale Messenger",
     "address": "Office location",
-    "officeAddress": "Tehran Province, Tehran, Behnam St, P8HC+94C, Iran",
+    "officeAddress": "Tehran, Ayatollah Kashani Boulevard, Behnam Street, No. 6, Unit 5, Iran",
     "directions": "Get directions",
     "mapTitle": "Map to Kardan's Tehran office",
     "telegram": "Telegram",
@@ -520,7 +520,8 @@
     "privacyLink": "How we handle your information",
     "verificationLoading": "Loading the security check…",
     "verificationRetry": "Reload the security check",
-    "emailDraftNotice": "The button opens a draft in your email app."
+    "emailDraftNotice": "The button opens a draft in your email app.",
+    "sampleContactNotice": "Phone numbers and the Bale account below are examples; replace them with official details before publishing."
   },
   "Features": {
     "brand": "Kardan Customs",

@@ -6,16 +6,19 @@ import FooterHeader from "@/components/sections/footer/footer-header";
 import FooterLinkColumn from "@/components/sections/footer/footer-link-column";
 import NewsletterForm from "@/components/sections/footer/newsletter-form";
 import { navItems } from "@/components/layout/navbar/nav-items";
-import { siteConfig } from "@/lib/site-config";
+import {siteConfig} from "@/lib/site-config";
+import {blogPath, privacyPath} from "@/lib/site-pages";
 
 export default async function Footer({ locale }: { locale: Locale }) {
     const t = await getTranslations({ locale, namespace: "Footer" });
-    const tNav = await getTranslations({ locale, namespace: "Navbar" });
+    const tNav = await getTranslations({locale, namespace: "Navbar"});
+    const tBlog = await getTranslations({locale, namespace: "Blog"});
 
     const importantLinks = navItems.map((item) => ({
         label: tNav(item.key),
         href: item.slug === "" ? `/${locale}` : `/${locale}/${item.slug}`,
     }));
+    importantLinks.push({label: tBlog("navLink"), href: `/${locale}/${blogPath}`});
 
     const socialLinks = [
         { label: "Instagram", href: siteConfig.social.instagram },
@@ -41,7 +44,6 @@ export default async function Footer({ locale }: { locale: Locale }) {
                             </div>
                             <NewsletterForm
                                 heading={t("newsletterHeading")}
-                                placeholder={t("newsletterPlaceholder")}
                                 submitLabel={t("subscribe")}
                             />
                         </div>
@@ -68,15 +70,9 @@ export default async function Footer({ locale }: { locale: Locale }) {
                         <p className="text-xs text-white/60">
                             {t("copyright", { year: new Date().getFullYear() })}
                         </p>
-                        <div className="flex items-center justify-center gap-6">
-                            <span className="text-xs text-white/60 transition-colors hover:text-white">
-                                {t("terms")}
-                            </span>
-                            <div className="h-4 w-px bg-white/20" />
-                            <span className="text-xs text-white/60 transition-colors hover:text-white">
-                                {t("privacy")}
-                            </span>
-                        </div>
+                        <a href={`/${locale}/${privacyPath}`} className="text-xs text-white/60 transition-colors hover:text-white">
+                            {t("privacy")}
+                        </a>
                     </div>
                 </div>
             </footer>

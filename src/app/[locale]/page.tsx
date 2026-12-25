@@ -1,3 +1,8 @@
+import {hasLocale} from "next-intl";
+import {notFound} from "next/navigation";
+import {getTranslations, setRequestLocale} from "next-intl/server";
+import {routing} from "@/i18n/routing";
+import {pageMetadata} from "@/lib/page-metadata";
 import ContactUs from "@/components/sections/contact/contact-us";
 import PreActionConversation from "@/components/sections/pre-action-conversation/pre-action-conversation";
 import Solutions from "@/components/sections/solutions/solutions";
@@ -9,7 +14,20 @@ import WhyKardanSection from "@/components/sections/why/why-kardan-section";
 import KnowledgePreview from "@/components/sections/knowledge-preview/knowledge-preview";
 import TradeHorizon from "@/components/sections/trade-horizon/trade-horizon";
 
-export default function Home() {
+type Props = {params: Promise<{locale: string}>};
+
+export async function generateMetadata({params}: Props) {
+    const {locale} = await params;
+    if (!hasLocale(routing.locales, locale)) notFound();
+    const t = await getTranslations({locale, namespace: "Metadata"});
+    const metadata = pageMetadata({locale, title: t("defaultTitle"), description: t("description")});
+    return {...metadata, title: {absolute: t("defaultTitle")}};
+}
+
+export default async function Home({params}: Props) {
+    const {locale} = await params;
+    if (!hasLocale(routing.locales, locale)) notFound();
+    setRequestLocale(locale);
     return (
         <main>
             <Hero />

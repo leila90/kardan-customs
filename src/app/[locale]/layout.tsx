@@ -1,105 +1,65 @@
-import type { Metadata } from "next";
-import "../globals.css";
+import type {Metadata} from "next";
+import {headers} from "next/headers";
 import {notFound} from "next/navigation";
-import {hasLocale, Locale, NextIntlClientProvider} from 'next-intl';
+import {hasLocale, NextIntlClientProvider} from "next-intl";
+import {getMessages, getTranslations, setRequestLocale} from "next-intl/server";
 import Navbar from "@/components/layout/navbar/navbar";
-import {getTranslations} from "next-intl/server";
 import Footer from "@/components/sections/footer/footer";
-import {absoluteUrl, buildLanguageAlternates, siteConfig, type SiteLocale} from "@/lib/site-config";
 import OrganizationJsonLd from "@/components/seo/organization-json-ld";
 import {routing} from "@/i18n/routing";
+import {nonceCspEnabled} from "@/lib/security-headers";
+import {inter, yekan} from "@/lib/font";
+import {ThemeProvider} from "@/providers/theme-provider";
+import "../globals.css";
 
-type LayoutParams = { locale: Locale };
+type LayoutProps = {params: Promise<{locale: string}>};
 
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({locale}));
+    return routing.locales.map((locale) => ({locale}));
 }
 
-export async function generateMetadata(
-    {params}: {params: Promise<LayoutParams>}
-): Promise<Metadata> {
-  const {locale} = await params;
-  const siteLocale = locale as SiteLocale;
-  const t = await getTranslations({locale, namespace: "Metadata"});
-
-  return {
-    metadataBase: new URL(siteConfig.url),
-    title: {
-      template: t("titleTemplate"),
-      default: t("defaultTitle"),
-    },
-    description: t("description"),
-    alternates: {
-      canonical: absoluteUrl("", siteLocale),
-      languages: buildLanguageAlternates(""),
-    },
-    openGraph: {
-      type: "website",
-      locale: locale === "fa" ? "fa_IR" : "en_US",
-      siteName: siteConfig.name,
-      title: t("defaultTitle"),
-      description: t("description"),
-      url: absoluteUrl("", siteLocale),
-      images: [{url: absoluteUrl("/logo.png"), alt: t("ogAlt")}],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: t("defaultTitle"),
-      description: t("description"),
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {index: true, follow: true},
-    },
-  };
-}
-
-export default async function LocaleLayout({
-                                           children,
-                                           params
-                                         }: {
-  children: React.ReactNode;
-  params: Promise<{locale: Locale}>
-}) {
-
-  const {locale} = await params;
-
+export async function generateMetadata({params}: LayoutProps): Promise<Metadata> {
+    const {locale} = await params;
     if (!hasLocale(routing.locales, locale)) notFound();
-    const t = await getTranslations("Navbar");
-    const tCta = await getTranslations("Cta");
+    const t = await getTranslations({locale, namespace: "Metadata"});
+    return {title: {template: t("titleTemplate"), default: t("defaultTitle")}};
+}
 
+export default async function LocaleLayout({children, params}: LayoutProps & {children: React.ReactNode}) {
+    const {locale} = await params;
+    if (!hasLocale(routing.locales, locale)) notFound();
+    setRequestLocale(locale);
+
+    const nonce = nonceCspEnabled ? (await headers()).get("x-nonce") ?? undefined : undefined;
+    const [navigation, cta, messages] = await Promise.all([
+        getTranslations("Navbar"), getTranslations("Cta"), getMessages(),
+    ]);
     const labels = {
-        home: t("home"),
-        solutions: t("solutions"),
-        about: t("about"),
-        horizon: t("horizon"),
-        routeReview: t("routeReview"),
-        knowledge: t("knowledge"),
-        contact: t("contact")
+        home: navigation("home"),
+        solutions: navigation("solutions"),
+        about: navigation("about"),
+        horizon: navigation("horizon"),
+        routeReview: navigation("routeReview"),
+        knowledge: navigation("knowledge"),
+        contact: navigation("contact"),
     };
-    const cta = {
-        cta: tCta("cta")
-    };
+    const dir = locale === "fa" ? "rtl" : "ltr";
 
-  return (
-      <NextIntlClientProvider>
-      <OrganizationJsonLd />
-      <div
-          className="site-theme"
-          lang={locale}
-          dir={locale === "fa" ? "rtl" : "ltr"}
-      >
-          <Navbar
-              labels={labels}
-              cta={cta}
-          />
-          <div className="bg-surface">
-              {children}
-          </div>
-          <Footer locale={locale} />
-      </div>
-      </NextIntlClientProvider>
-
-  );
+    return (
+        <html lang={locale} dir={dir} suppressHydrationWarning data-scroll-behavior="smooth"
+              className={`${inter.variable} ${yekan.variable}`}>
+            <body>
+                <ThemeProvider nonce={nonce}>
+                    <NextIntlClientProvider locale={locale} messages={{KnowledgePreview: messages.KnowledgePreview}}>
+                        <OrganizationJsonLd />
+                        <div className="site-theme">
+                            <Navbar labels={labels} cta={{cta: cta("cta")}} />
+                            <div className="bg-surface">{children}</div>
+                            <Footer locale={locale} />
+                        </div>
+                    </NextIntlClientProvider>
+                </ThemeProvider>
+            </body>
+        </html>
+    );
 }

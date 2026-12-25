@@ -1,52 +1,41 @@
-import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import type { Locale } from "next-intl";
+import {hasLocale} from "next-intl";
+import {getTranslations, setRequestLocale} from "next-intl/server";
+import {notFound} from "next/navigation";
 import Container from "@/components/ui/container";
 import BlogHeader from "@/components/sections/blog/blog-header";
 import BlogList from "@/components/sections/blog/blog-list";
-import { getAllPosts } from "@/lib/blog/posts";
-import { absoluteUrl, buildLanguageAlternates, type SiteLocale } from "@/lib/site-config";
+import {routing} from "@/i18n/routing";
+import {getAllPosts} from "@/lib/blog/posts";
+import {pageMetadata} from "@/lib/page-metadata";
+import {blogPath} from "@/lib/site-pages";
 
-type PageParams = { locale: Locale };
+type Props = {params: Promise<{locale: string}>};
 
-export async function generateMetadata(
-    { params }: { params: Promise<PageParams> }
-): Promise<Metadata> {
-    const { locale } = await params;
-    const siteLocale = locale as SiteLocale;
-    const t = await getTranslations({ locale, namespace: "Blog" });
-
-    return {
-        title: t("metaTitle"),
-        description: t("metaDescription"),
-        alternates: {
-            canonical: absoluteUrl("blog", siteLocale),
-            languages: buildLanguageAlternates("blog"),
-        },
-        openGraph: {
-            type: "website",
-            title: t("metaTitle"),
-            description: t("metaDescription"),
-            url: absoluteUrl("blog", siteLocale),
-        },
-    };
+export async function generateMetadata({params}: Props) {
+    const {locale} = await params;
+    if (!hasLocale(routing.locales, locale)) notFound();
+    const t = await getTranslations({locale, namespace: "Blog"});
+    return pageMetadata({locale, path: blogPath, title: t("metaTitle"), description: t("metaDescription")});
 }
 
-export default async function BlogPage({ params }: { params: Promise<PageParams> }) {
-    const { locale } = await params;
-    const t = await getTranslations({ locale, namespace: "Blog" });
-    const posts = getAllPosts();
+export default async function BlogPage({params}: Props) {
+    const {locale} = await params;
+    if (!hasLocale(routing.locales, locale)) notFound();
+    setRequestLocale(locale);
+    const t = await getTranslations("Blog");
 
     return (
-        <Container className="py-16 sm:py-20 lg:py-24">
-            <BlogHeader heading={t("heading")} subheading={t("subheading")} />
-            <BlogList
-                posts={posts}
-                locale={locale as SiteLocale}
-                readMoreLabel={t("readMore")}
-                minuteReadLabel={(minutes) => t("minuteRead", { minutes })}
-                emptyLabel={t("empty")}
-            />
-        </Container>
+        <main>
+            <Container className="py-16 sm:py-20 lg:py-24">
+                <BlogHeader heading={t("heading")} subheading={t("subheading")} />
+                <BlogList
+                    posts={getAllPosts()}
+                    locale={locale}
+                    readMoreLabel={t("readMore")}
+                    minuteReadLabel={(minutes) => t("minuteRead", {minutes})}
+                    emptyLabel={t("empty")}
+                />
+            </Container>
+        </main>
     );
 }

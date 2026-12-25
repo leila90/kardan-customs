@@ -9,7 +9,7 @@ Kardan Customs is a bilingual Persian/English website built with Next.js 16, Rea
 Install dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 Start the development server:
@@ -34,11 +34,19 @@ Create a production build:
 npm run build
 ```
 
-Start the production server after a successful build:
+Start the production server for the smoke checks after a successful build:
 
 ```bash
-npm run start
+npm run start -- --hostname 127.0.0.1 --port 3100
 ```
+
+From another terminal, run:
+
+```bash
+npm run test:smoke
+```
+
+The GitHub workflow checks dependencies, lint, build output, and both languages.
 
 ## Stack
 
@@ -48,7 +56,6 @@ npm run start
 - Tailwind CSS 4
 - next-intl for `fa` / `en` localization
 - next-themes for theme support
-- Framer Motion and GSAP for animation
 - Lucide React for icons
 
 ## Project structure
@@ -76,7 +83,13 @@ Localized pages live under `src/app/[locale]` and translations are stored in `me
 
 ## Environment variables
 
-Local environment files are intentionally ignored by Git. If the project requires environment variables, create a local `.env.local` file and keep secrets out of the repository.
+Copy `.env.example` to `.env.local` as needed. Set the environment before building with the values for that deployment.
+
+- Use `NEXT_PUBLIC_SITE_URL` for the canonical HTTPS origin. A local HTTP origin is supported for development. The public Vercel hostname is the default and redirects to a configured official hostname in Vercel production.
+- Contact channels appear when configured. Use international phone numbers, an official Bale link if applicable, and confirmed office coordinates for a map link. A newsletter link appears when `KARDAN_NEWSLETTER_URL` is set.
+- Set `KARDAN_CONTACT_ENABLED=1` after configuring a Turnstile widget for the deployment hostname, a verified sender and destination in Resend, and an Upstash Redis REST endpoint and token. The form uses the Turnstile action `contact`. Production submissions must originate from the canonical site. Approved Vercel preview hosts are accepted in preview deployments. The Redis limiter uses temporary counters and an additional per-IP limit on Vercel. When delivery is disabled or its configuration is incomplete, the form opens an email draft to the public contact address.
+- Set `KARDAN_NONCE_CSP=1` at build and runtime to enforce nonces on inline scripts in production. This mode renders localized pages on demand. The default retains static generation and applies the other CSP directives. Keep this value consistent between the build and its deployment.
+- Keep secrets out of Git and use dedicated environment settings for production and preview.
 
 ## Repository guidance
 

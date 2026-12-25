@@ -20,6 +20,7 @@ export const inter = localFont({
     ],
     variable: "--font-inter",
     display: "swap",
+    preload: false,
 });
 
 export const yekan = localFont({
@@ -42,4 +43,5 @@ export const yekan = localFont({
     ],
     variable: "--font-yekan",
     display: "swap",
+    preload: false,
 });

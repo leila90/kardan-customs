@@ -8,11 +8,12 @@ export default function ArticleJsonLd({post, locale}: {post: BlogPost; locale: S
         "@context": "https://schema.org",
         "@type": "Article",
         headline: post.title[locale],
+        inLanguage: locale,
         description: post.description[locale],
         image: absoluteUrl(post.coverImage),
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
-        author: {"@type": "Organization", name: siteConfig.name},
+        author: {"@type": "Organization", name: siteConfig.name, url: siteConfig.url},
         publisher: {
             "@type": "Organization",
             name: siteConfig.name,

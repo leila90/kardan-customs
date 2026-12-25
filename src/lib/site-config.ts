@@ -1,51 +1,81 @@
 import {routing} from "@/i18n/routing";
 
-const whatsapp = process.env.KARDAN_WHATSAPP_NUMBER?.replace(/\D/g, "");
-const telegram = process.env.KARDAN_TELEGRAM_USERNAME?.replace(/^@/, "");
-const newsletter = process.env.KARDAN_NEWSLETTER_URL;
+const defaultSiteUrl = "https://kardan-customs.vercel.app";
+const siteUrl = new URL(process.env.NEXT_PUBLIC_SITE_URL?.trim() || defaultSiteUrl);
+const local = ["localhost", "127.0.0.1", "[::1]"].includes(siteUrl.hostname);
+if ((siteUrl.protocol !== "https:" && !(local && siteUrl.protocol === "http:")) ||
+    siteUrl.pathname !== "/" || siteUrl.search || siteUrl.hash || siteUrl.username || siteUrl.password) {
+    throw new Error("NEXT_PUBLIC_SITE_URL must be an HTTPS origin or a local HTTP origin.");
+}
+
+function httpsLink(value?: string, hostname?: string) {
+    const input = value?.trim();
+    if (!input || !URL.canParse(input)) return undefined;
+    const url = new URL(input);
+    if (url.protocol !== "https:" || url.username || url.password) return undefined;
+    if (hostname && url.hostname !== hostname) return undefined;
+    return url.href;
+}
+
+function phone(value?: string) {
+    const number = value?.trim().replace(/[\s()-]/g, "").replace(/^00/, "+");
+    if (!number || !/^\+?[1-9]\d{7,14}$/.test(number)) return undefined;
+    const digits = number.replace(/^\+/, "");
+    return ["982100000000", "982100000001", "989100000000"].includes(digits) ? undefined : `+${digits}`;
+}
+
+function coordinate(raw: string | undefined, max: number) {
+    if (!raw?.trim()) return undefined;
+    const value = Number(raw);
+    return Number.isFinite(value) && Math.abs(value) <= max ? value : undefined;
+}
+
+const officePhoneSlots = [
+    phone(process.env.KARDAN_OFFICE_PHONE_1),
+    phone(process.env.KARDAN_OFFICE_PHONE_2),
+    phone(process.env.KARDAN_MOBILE_PHONE),
+] as const;
+const whatsApp = phone(process.env.KARDAN_WHATSAPP_NUMBER);
+const telegram = process.env.KARDAN_TELEGRAM_USERNAME?.trim().replace(/^@/, "");
+const bale = httpsLink(process.env.KARDAN_BALE_URL, "ble.ir");
+const email = process.env.KARDAN_PUBLIC_EMAIL?.trim() || "info@kardancustoms.com";
+const latitude = coordinate(process.env.KARDAN_LATITUDE, 90);
+const longitude = coordinate(process.env.KARDAN_LONGITUDE, 180);
 
 export const siteConfig = {
     name: "Kardan Customs",
     shortName: "Kardan",
-    url: process.env.NEXT_PUBLIC_SITE_URL || "https://kardan-customs.vercel.app",
+    url: siteUrl.origin,
     defaultLocale: routing.defaultLocale,
     locales: routing.locales,
-    newsletter: newsletter?.startsWith("https://") ? newsletter : undefined,
+    newsletter: httpsLink(process.env.KARDAN_NEWSLETTER_URL),
     social: {
         instagram: "https://www.instagram.com/kardan.tarkhis/",
         linkedin: "https://www.linkedin.com/company/kardan-tarkhis/",
         telegram: telegram && /^[a-zA-Z0-9_]{5,32}$/.test(telegram) ? "https://t.me/" + telegram : undefined,
-        whatsapp: whatsapp && /^[1-9]\d{7,14}$/.test(whatsapp) ? "https://wa.me/" + whatsapp : undefined,
+        whatsapp: whatsApp ? "https://wa.me/" + whatsApp.slice(1) : undefined,
+        bale: bale && !new URL(bale).pathname.startsWith("/your_bale_id") ? bale : undefined,
     },
     contact: {
-        landline1: process.env.KARDAN_OFFICE_PHONE_1 ?? "+982100000000",
-        landline2: process.env.KARDAN_OFFICE_PHONE_2 ?? "+982100000001",
-        mobile: process.env.KARDAN_MOBILE_PHONE ?? "+989100000000",
-        whatsapp: whatsapp || "989100000000",
-        bale: process.env.KARDAN_BALE_URL ?? "https://ble.ir/your_bale_id",
-        email: process.env.KARDAN_PUBLIC_EMAIL || "info@kardancustoms.com",
-        latitude: Number(process.env.KARDAN_LATITUDE || 35.728425),
-        longitude: Number(process.env.KARDAN_LONGITUDE || 51.32025),
+        officePhoneSlots,
+        phones: Array.from(new Set(officePhoneSlots.filter((value): value is string => !!value))),
+        email: /^[\w.%+-]+@[\w.-]+\.[a-z]{2,}$/i.test(email) ? email : undefined,
+        coordinates: latitude !== undefined && longitude !== undefined ? {latitude, longitude} : undefined,
     },
-    organization: {
-        logoPath: "/logo.png",
-        email: process.env.KARDAN_PUBLIC_EMAIL || undefined,
-    },
+    organization: {logoPath: "/logo.png"},
 } as const;
 
 export type SiteLocale = (typeof siteConfig.locales)[number];
 
-/** Builds an absolute URL for a given locale + path, used in metadata/sitemap/hreflang. */
-export function absoluteUrl(path: string = "", locale?: SiteLocale) {
-    const cleanPath = path.startsWith("/") ? path.slice(1) : path;
-    const base = siteConfig.url.replace(/\/$/, "");
+export function absoluteUrl(path = "", locale?: SiteLocale) {
+    const cleanPath = path.replace(/^\/+/, "");
     const localePrefix = locale ? `/${locale}` : "";
-    return cleanPath ? `${base}${localePrefix}/${cleanPath}` : `${base}${localePrefix}`;
+    return cleanPath ? `${siteConfig.url}${localePrefix}/${cleanPath}` : `${siteConfig.url}${localePrefix}`;
 }
 
-/** Builds the { [locale]: url } map Next.js expects for alternates.languages (hreflang). */
-export function buildLanguageAlternates(path: string = "") {
-    return Object.fromEntries(
-        siteConfig.locales.map((locale) => [locale, absoluteUrl(path, locale)])
-    );
+export function buildLanguageAlternates(path = "") {
+    return Object.fromEntries([
+        ...siteConfig.locales.map((locale) => [locale, absoluteUrl(path, locale)]),
+        ["x-default", absoluteUrl(path, siteConfig.defaultLocale)],
+    ]);
 }

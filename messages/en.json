@@ -23,14 +23,18 @@
     "cta": "Chart My Route"
   },
   "Blog": {
-    "metaTitle": "Knowledge Base",
+    "metaTitle": "Trade and customs articles",
     "metaDescription": "Articles and expert guides from Kardan Customs on customs clearance, order registration and customs regulations.",
     "heading": "Knowledge Base",
     "subheading": "Latest articles and expert guides on customs and international trade",
     "readMore": "Read more",
     "backToList": "Back to Knowledge Base",
     "empty": "No articles to show yet.",
-    "minuteRead": "{minutes} min read"
+    "minuteRead": "{minutes} min read",
+    "navLink": "Articles",
+    "published": "Published",
+    "updated": "Updated",
+    "resources": "Official resources"
   },
   "Hero": {
     "badge": "Kardan Customs",
@@ -363,7 +367,10 @@
         "title": "Every project is a lesson",
         "description": "Lessons from each project, while preserving confidentiality, inform the review of future projects."
       }
-    ]
+    ],
+    "approachTitle": "From review to execution",
+    "approach": "The team first reviews the trade objective, available documentation, timing and cost constraints. If the project advances, Kardan coordinates the supply, transport and customs parties and follows up on open decisions along the agreed route.",
+    "contactLink": "Discuss working with Kardan"
   },
   "KnowledgePreview": {
     "search": "Search the Knowledge Bank",
@@ -472,15 +479,11 @@
     "error": "Your message could not be sent. Please try again.",
     "limit": "Too many attempts. Please try again in a few minutes.",
     "shortBrand": "Kardan",
-    "sectionTitle": "Work with Kardan",
     "channelHeading": "Ways to reach Kardan",
     "channelDescription": "Choose how you would like to get in touch about your project.",
-    "sampleContactNotice": "Phone numbers and the Bale account below are examples; replace them with official details before publishing.",
     "landline1": "Office phone 1",
     "landline2": "Office phone 2",
     "mobile": "Mobile phone",
-    "sampleNumber": "Sample number; replace before publishing",
-    "sampleAccount": "Sample account; replace before publishing",
     "phone": "Phone",
     "phoneDescription": "Speak with the Kardan office",
     "whatsapp": "WhatsApp",
@@ -492,14 +495,13 @@
     "linkedin": "LinkedIn",
     "bale": "Bale Messenger",
     "address": "Office location",
-    "officeAddress": "Tehran Province, Tehran, Behnam St, P8HC+94C, Iran",
+    "officeAddress": "Tehran, Ayatollah Kashani Boulevard, Behnam Street, No. 6, Unit 5, Iran",
     "directions": "Get directions",
     "mapTitle": "Map to Kardan's Tehran office",
     "telegram": "Telegram",
     "formHeading": "Message Kardan",
     "replyTo": "Email or phone number",
     "subject": "Subject",
-    "emailDraftNotice": "The button opens a draft in your email app.",
     "brand": "Kardan Customs",
     "title": "Contact Us",
     "subTitle": "Our team is ready to answer your questions about customs clearance and customs affairs.",
@@ -513,7 +515,13 @@
     "terms": "Terms & Conditions",
     "privacy": "Privacy Policy",
     "submit": "Send Message",
-    "aboutText": "Kardan Customs, your reliable partner for international trade and customs clearance."
+    "aboutText": "Kardan Customs, your reliable partner for international trade and customs clearance.",
+    "directNotice": "Use this form to send your inquiry to Kardan.",
+    "privacyLink": "How we handle your information",
+    "verificationLoading": "Loading the security check…",
+    "verificationRetry": "Reload the security check",
+    "emailDraftNotice": "The button opens a draft in your email app.",
+    "sampleContactNotice": "Phone numbers and the Bale account below are examples; replace them with official details before publishing."
   },
   "Features": {
     "brand": "Kardan Customs",
@@ -547,10 +555,38 @@
     "routeDescription": "Review your import or export plans with Kardan and take the next step with a clearer picture.",
     "routeButton": "Start a conversation",
     "newsletterHeading": "Subscribe to our newsletter",
-    "newsletterPlaceholder": "Enter your email...",
     "subscribe": "Subscribe",
     "copyright": "© {year} Kardan Customs",
-    "terms": "Terms & Conditions",
     "privacy": "Privacy Policy"
+  },
+  "CollectionPages": {
+    "about": {
+      "title": "About Kardan Customs",
+      "description": "Meet the team behind Kardan’s trade advisory and customs work and learn how we review decisions and coordinate execution through a licensed customs brokerage."
+    },
+    "case-studies": {
+      "title": "Customs and import case studies",
+      "description": "Explore examples of Kardan’s work on vehicle imports, equipment permits, order registration and cargo release."
+    },
+    "knowledge": {
+      "title": "Trade and customs knowledge base",
+      "description": "Search practical guides on customs clearance, order registration, tariff classification and trade documentation."
+    },
+    "horizon": {
+      "title": "Trade Horizon",
+      "description": "Explore Kardan’s perspective on import and export decisions, regulatory questions, trade risks and experience from projects."
+    }
+  },
+  "Privacy": {
+    "title": "Privacy policy",
+    "description": "How Kardan Customs handles the contact details and messages you provide and how third-party services are used on this website.",
+    "contactTitle": "Contacting Kardan",
+    "contact": "We use the details you provide to respond to your inquiry and discuss your project. If you contact us through the website form, it collects your name, email or phone number, subject and message. Please leave sensitive documents and payment information out of your first message.",
+    "servicesTitle": "Service providers",
+    "services": "When direct messaging is available, Cloudflare Turnstile helps verify form submissions, Upstash Redis temporarily tracks request limits, and Resend delivers the message to Kardan. If you email us directly, your email provider handles the message. Opening the map, newsletter or social links connects you to the relevant third-party service.",
+    "settingsTitle": "Language and display settings",
+    "settings": "The website may save a language cookie and store your display theme in the browser so that these preferences are available on your next visit.",
+    "questions": "Use the contact details on the home page to ask about your information or request a correction.",
+    "contactLink": "Kardan contact details"
   }
 }

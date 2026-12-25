@@ -85,9 +85,11 @@ export default function HeroNetworkBackground({
         let elapsed = 0;
         let last = 0;
         let animationFrame = 0;
+        let inView = false;
+        const canAnimate = () => inView && !document.hidden && !reduceMotion.matches;
 
         const frame = (now: number) => {
-            if (last && !document.hidden && !reduceMotion.matches) {
+            if (last) {
                 elapsed += Math.min(now - last, 80);
             }
             last = now;
@@ -97,16 +99,16 @@ export default function HeroNetworkBackground({
 
             wave.setAttribute("x1", String(head - 750));
             wave.setAttribute("x2", String(head));
-            networkLight.setAttribute("opacity", reduceMotion.matches ? "0" : String(0.96 * (1 - smooth((phase - 0.63) / 0.12))));
+            networkLight.setAttribute("opacity", String(0.96 * (1 - smooth((phase - 0.63) / 0.12))));
             logoLight.setAttribute(
                 "opacity",
-                reduceMotion.matches ? "0" : String(1.02 * smooth((head - 948) / 200) * (1 - smooth((phase - 0.74) / 0.15))),
+                String(1.02 * smooth((head - 948) / 200) * (1 - smooth((phase - 0.74) / 0.15))),
             );
 
             const outgoing = smooth((phase - 0.48) / 0.08) * (1 - smooth((phase - 0.8) / 0.06));
             const incoming = smooth((phase - 0.8) / 0.04) * (1 - smooth((phase - 0.98) / 0.02));
-            outbound.setAttribute("opacity", reduceMotion.matches ? "0" : String(outgoing * 0.96));
-            inbound.setAttribute("opacity", reduceMotion.matches ? "0" : String(incoming * 0.78));
+            outbound.setAttribute("opacity", String(outgoing * 0.96));
+            inbound.setAttribute("opacity", String(incoming * 0.78));
 
             const movingForward = phase < 0.8;
             const end = movingForward
@@ -117,7 +119,7 @@ export default function HeroNetworkBackground({
 
             const arrived = smooth((phase - 0.71) / 0.035);
             const checkFade = 1 - smooth((phase - 0.94) / 0.05);
-            confirmation.setAttribute("opacity", reduceMotion.matches ? "0" : String(arrived * checkFade));
+            confirmation.setAttribute("opacity", String(arrived * checkFade));
             check.setAttribute("stroke-dashoffset", String(1 - arrived));
             const ringProgress = smooth((phase - 0.71) / 0.09);
             ring.setAttribute("r", String(28 + 14 * ringProgress));
@@ -126,21 +128,42 @@ export default function HeroNetworkBackground({
             animationFrame = window.requestAnimationFrame(frame);
         };
 
-        animationFrame = window.requestAnimationFrame(frame);
-        const resetClock = () => {
-            last = 0;
+        const syncAnimation = () => {
+            if (canAnimate()) {
+                if (!animationFrame) {
+                    last = 0;
+                    animationFrame = window.requestAnimationFrame(frame);
+                }
+                return;
+            }
+
+            window.cancelAnimationFrame(animationFrame);
+            animationFrame = 0;
+            if (reduceMotion.matches) {
+                for (const layer of [networkLight, logoLight, outbound, inbound, confirmation]) {
+                    layer.setAttribute("opacity", "0");
+                }
+            }
         };
-        document.addEventListener("visibilitychange", resetClock);
+        const observer = new IntersectionObserver(([entry]) => {
+            inView = entry.isIntersecting;
+            syncAnimation();
+        });
+        observer.observe(svg);
+        reduceMotion.addEventListener("change", syncAnimation);
+        document.addEventListener("visibilitychange", syncAnimation);
 
         return () => {
             window.cancelAnimationFrame(animationFrame);
-            document.removeEventListener("visibilitychange", resetClock);
+            observer.disconnect();
+            reduceMotion.removeEventListener("change", syncAnimation);
+            document.removeEventListener("visibilitychange", syncAnimation);
         };
     }, []);
 
     return (
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            {/* Exclude the PNG's transparent vertical margins from the layout.
+            {/* Exclude the artwork's transparent vertical margins from the layout.
                 Paths, masks and artwork stay in the original coordinate system. */}
             <svg
                 ref={svgRef}
@@ -169,7 +192,7 @@ export default function HeroNetworkBackground({
                         </feComponentTransfer>
                     </filter>
                     <mask id="network-brand-mask" maskUnits="userSpaceOnUse" x="948" y="409" width="425" height="86" style={{ maskType: "luminance" }}>
-                        <image href="/images/hero/kardan-hero-transparent.png" x="0" y="0" width="1672" height="941" filter="url(#network-white-isolate)" />
+                        <image href="/images/hero/kardan-hero-transparent.webp" x="0" y="0" width="1672" height="941" filter="url(#network-white-isolate)" />
                     </mask>
                     <linearGradient id="network-wave-gradient" gradientUnits="userSpaceOnUse" x1="-750" x2="0">
                         <stop stopColor="white" stopOpacity="0" />
@@ -194,7 +217,7 @@ export default function HeroNetworkBackground({
                     <mask id="network-exchange-mask"><rect width="1672" height="941" fill="url(#network-exchange-gradient)" /></mask>
                 </defs>
 
-                <image href="/images/hero/kardan-hero-transparent.png" x="0" y="0" width="1672" height="941" />
+                <image href="/images/hero/kardan-hero-transparent.webp" x="0" y="0" width="1672" height="941" />
 
                 <g id="network-light" mask="url(#network-wave-mask)">
                     <g mask="url(#network-intensity-mask)">

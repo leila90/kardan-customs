@@ -508,6 +508,13 @@
     }
 }
 
+.theme-changing,
+.theme-changing *,
+.theme-changing *::before,
+.theme-changing *::after {
+    transition: none !important;
+}
+
 .dark {
     --color-background: var(--kardan-black);
     --color-background-secondary: var(--carbon-black);
@@ -857,10 +864,6 @@
 .language-trigger {
     color: var(--color-gold-shade);
     background-color: var(--bright-snow);
-}
-
-.language-trigger:hover {
-    background-color: var(--color-gold-light);
 }
 
 .classic-contact-submit {

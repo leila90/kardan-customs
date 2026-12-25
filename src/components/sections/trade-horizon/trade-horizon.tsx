@@ -11,7 +11,6 @@ const realCaseImageByPost: Record<string, string> = {
     "customs-clearance-process": "/images/realcase/3.jpg",
     "order-registration-guide": "/images/realcase/2.jpg",
     "customs-tariff-basics": "/images/realcase/1.jpg",
-    "customs-tariff-basics1": "/images/realcase/5.jpg",
 };
 
 export default async function TradeHorizon({full = false}: {full?: boolean}) {
@@ -20,7 +19,7 @@ export default async function TradeHorizon({full = false}: {full?: boolean}) {
     const posts = getAllPosts();
     const featuredPost = posts.find((post) => post.slug === "customs-tariff-basics") ?? posts[0];
     const sidePosts = posts
-        .filter((post) => post.slug !== featuredPost?.slug && post.slug !== "customs-tariff-basics1")
+        .filter((post) => post.slug !== featuredPost?.slug)
         .slice(0, 2);
     const sideCategories = [t("riskCategory"), t("experienceCategory")];
 
@@ -75,7 +74,6 @@ export default async function TradeHorizon({full = false}: {full?: boolean}) {
                         src={realCaseImageByPost[featuredPost.slug] ?? featuredPost.coverImage}
                         alt=""
                         fill
-                        priority={false}
                         sizes="(min-width: 1024px) 58vw, 100vw"
                         className="object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
                     />

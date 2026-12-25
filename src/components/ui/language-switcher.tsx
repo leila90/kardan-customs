@@ -8,7 +8,6 @@ import {usePathname, useRouter} from "@/i18n/navigation";
 type Language = {
     code: "fa" | "en";
     label: string;
-    dir: "rtl" | "ltr";
     flag: React.ReactNode;
 };
 
@@ -16,7 +15,6 @@ const LANGUAGES: Language[] = [
     {
         code: "fa",
         label: "فارسی",
-        dir: "rtl",
         flag: (
             <svg aria-hidden="true" className="size-4 rounded-pill" viewBox="0 0 512 512">
                 <path fill="var(--color-flag-iran-green)" d="M0 0h512v170.7H0z" />
@@ -28,7 +26,6 @@ const LANGUAGES: Language[] = [
     {
         code: "en",
         label: "English",
-        dir: "ltr",
         flag: (
             <svg className="shrink-0 size-3.5 rounded-pill" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
                  viewBox="0 0 512 512">
@@ -56,6 +53,7 @@ export default function LanguageSwitcher() {
     const wrapper = useRef<HTMLDivElement>(null);
     const trigger = useRef<HTMLButtonElement>(null);
     const menuItems = useRef<Array<HTMLButtonElement | null>>([]);
+    const keyboardOpen = useRef(false);
     const panelId = useId();
     const locale = useLocale();
     const pathname = usePathname();
@@ -64,8 +62,10 @@ export default function LanguageSwitcher() {
 
     useEffect(() => {
         if (!open) return;
-        const selected = LANGUAGES.findIndex(({code}) => code === locale);
-        menuItems.current[Math.max(0, selected)]?.focus();
+        if (keyboardOpen.current) {
+            const selected = LANGUAGES.findIndex(({code}) => code === locale);
+            menuItems.current[Math.max(0, selected)]?.focus();
+        }
         function closeOutside(event: PointerEvent) {
             if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
         }
@@ -74,7 +74,7 @@ export default function LanguageSwitcher() {
     }, [open, locale]);
 
     return (
-        <div ref={wrapper} dir={active?.dir} className="relative inline-flex lang" onBlur={(event) => {
+        <div ref={wrapper} className="relative inline-flex lang" onBlur={(event) => {
             if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
         }} onKeyDown={(event) => {
             if (!open) return;
@@ -100,7 +100,10 @@ export default function LanguageSwitcher() {
         }}>
             <button type="button" ref={trigger} aria-haspopup="menu" aria-expanded={open} aria-controls={panelId}
                     aria-label={locale === "fa" ? "زبان سایت" : "Site language"}
-                    onClick={() => setOpen((value) => !value)}
+                    onClick={(event) => {
+                        keyboardOpen.current = event.detail === 0;
+                        setOpen((value) => !value);
+                    }}
                     className="language-trigger inline-flex w-30 items-center gap-2 rounded-control px-3 py-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 {active?.flag}
                 <span>{active?.label}</span>

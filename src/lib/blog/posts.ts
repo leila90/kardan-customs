@@ -7,29 +7,27 @@ export type BlogPost = {
     coverImage: string;
     publishedAt: string; // ISO date
     updatedAt: string; // ISO date
-    minuteRead: number;
+    sources: {url: string; label: LocalizedText}[];
     title: LocalizedText;
     description: LocalizedText;
     /** Simple paragraph-per-item body. Swap for rich text/markdown when a CMS is connected. */
     content: Record<SiteLocale, string[]>;
 };
 
-/**
- * Temporary local data source for the Knowledge Base.
- *
- * This is intentionally isolated behind `getAllPosts` / `getPostBySlug` so the
- * rest of the app (listing page, detail page, sitemap, metadata) never talks
- * to raw data directly. When a real CMS/API is ready, only this file needs to
- * change — e.g. replace the arrays below with `await fetch(...)` calls and
- * keep the same function signatures.
- */
+const customs = {url: "https://irica.gov.ir/", label: {fa: "گمرک جمهوری اسلامی ایران", en: "Iran Customs Administration"}};
+const tradePortal = {url: "https://www.ntsw.ir/", label: {fa: "سامانه جامع تجارت ایران", en: "Iran Comprehensive Trade System"}};
+const harmonizedSystem = {
+    url: "https://www.wcoomd.org/en/topics/nomenclature/overview/what-is-the-harmonized-system.aspx",
+    label: {fa: "معرفی نظام هماهنگ‌شدهٔ طبقه‌بندی کالا در سازمان جهانی گمرک", en: "World Customs Organization overview of the Harmonized System"},
+};
+
 const posts: BlogPost[] = [
     {
         slug: "customs-clearance-process",
         coverImage: "/images/knowlegde/car.webp",
         publishedAt: "2026-05-01",
-        updatedAt: "2026-05-01",
-        minuteRead: 6,
+        updatedAt: "2026-12-25",
+        sources: [customs, tradePortal],
         title: {
             fa: "مراحل ترخیص کالا از گمرک؛ راهنمای گام‌به‌گام",
             en: "The Customs Clearance Process: A Step-by-Step Guide",
@@ -41,13 +39,13 @@ const posts: BlogPost[] = [
         content: {
             fa: [
                 "ترخیص کالا از گمرک فرآیندی چندمرحله‌ای است که با ثبت اظهارنامه آغاز می‌شود.",
-                "در ادامه، اسناد بازرگانی بررسی و ارزش‌گذاری کالا بر اساس مقررات گمرکی انجام می‌شود.",
-                "در نهایت پس از پرداخت حقوق ورودی، مجوز خروج کالا از گمرک صادر می‌شود.",
+                "پیش از اظهار، شرح و تعداد اقلام را در فاکتور، فهرست عدل‌بندی و سند حمل با هم تطبیق دهید. مجوزهای لازم به نوع کالا و مقررات روز بستگی دارند. اختلاف در شرح یا مقدار را پیش از ثبت اظهارنامه پیگیری کنید.",
+                "در ارزیابی، گمرک ممکن است مدارک تکمیلی یا بررسی فیزیکی بخواهد. پس از تأیید اظهار و پرداخت وجوه و انجام کنترل‌های لازم، وضعیت پروانه و مجوز خروج را بررسی کنید و سپس بارگیری را با متصدی حمل هماهنگ کنید.",
             ],
             en: [
                 "Customs clearance is a multi-step process that begins with filing a customs declaration.",
-                "Commercial documents are then reviewed and the goods are valued according to customs regulations.",
-                "Finally, after import duties are paid, the release permit is issued and goods leave customs.",
+                "Before filing, compare the item descriptions and quantities across the invoice, packing list and transport document. Required permits depend on the goods and current regulations. Resolve discrepancies in description or quantity before submitting the declaration.",
+                "Customs may request supplementary documents or inspect the shipment during assessment. After approval, payment and completion of the required controls, confirm that release and exit permits are in place before scheduling collection.",
             ],
         },
     },
@@ -55,8 +53,8 @@ const posts: BlogPost[] = [
         slug: "order-registration-guide",
         coverImage: "/images/knowlegde/pharma.png",
         publishedAt: "2026-05-10",
-        updatedAt: "2026-05-10",
-        minuteRead: 5,
+        updatedAt: "2026-12-25",
+        sources: [tradePortal],
         title: {
             fa: "ثبت سفارش کالا چیست و چرا اهمیت دارد؟",
             en: "What Is Order Registration and Why Does It Matter?",
@@ -68,11 +66,11 @@ const posts: BlogPost[] = [
         content: {
             fa: [
                 "ثبت سفارش پیش‌شرط قانونی واردات بسیاری از کالاها به کشور است.",
-                "این فرآیند از طریق سامانه جامع تجارت و با ارائه پروفرما انجام می‌شود.",
+                "برای تشکیل پرونده در سامانه جامع تجارت، اطلاعات فروشنده و خریدار، شرح و مقدار کالا، ارزش، ارز و شرایط تحویل را با پیش‌فاکتور تطبیق دهید. پیش از قطعی‌کردن خرید یا حمل، وضعیت پرونده، مجوزهای ارجاع‌شده و اعتبار ثبت را بررسی کنید. اگر پیش‌فاکتور تغییر کرد، لزوم اصلاح پرونده و مدارک مربوط را در سامانه بررسی کنید.",
             ],
             en: [
                 "Order registration is a legal prerequisite for importing many categories of goods.",
-                "It is completed through the national trade portal, based on a submitted proforma invoice.",
+                "When creating the record in the trade portal, compare the parties, item descriptions and quantities, value, currency and delivery terms with the pro forma invoice. Before confirming purchase or shipment, check the record status, any permits referred for approval and the period of validity. If the invoice changes, check whether the record and supporting documents need to be updated.",
             ],
         },
     },
@@ -80,8 +78,8 @@ const posts: BlogPost[] = [
         slug: "customs-tariff-basics",
         coverImage: "/images/knowlegde/carPart.webp",
         publishedAt: "2026-05-18",
-        updatedAt: "2026-05-18",
-        minuteRead: 4,
+        updatedAt: "2026-12-25",
+        sources: [customs, harmonizedSystem],
         title: {
             fa: "آشنایی با تعرفه گمرکی و نحوه محاسبه آن",
             en: "Understanding Customs Tariffs and How They're Calculated",
@@ -92,54 +90,32 @@ const posts: BlogPost[] = [
         },
         content: {
             fa: [
-                "هر کالا بر اساس کد تعرفه هشت‌رقمی (HS Code) شناسایی و طبقه‌بندی می‌شود.",
-                "نرخ حقوق ورودی بر اساس این کد و مبدأ کالا محاسبه می‌شود.",
+                "شش رقم نخست کد HS طبقه‌بندی بین‌المللی کالا را مشخص می‌کند. در جدول تعرفهٔ ملی، ردیف‌های جزئی‌تر به این کد افزوده می‌شوند. برای تعیین ردیف، جنس، کارکرد، اجزا و شکل عرضهٔ کالا را با متن ردیف و یادداشت‌های فصل تطبیق دهید.",
+                "برای برآورد حقوق ورودی، ردیف تعرفه و تاریخ ورود را با مقررات جاری تطبیق دهید و ارزش گمرکی و مدارک مبدأ را بررسی کنید. هزینه‌های حمل، انبارداری و سایر مبالغ ممکن است در برآورد هزینهٔ کل واردات جداگانه محاسبه شوند.",
             ],
             en: [
-                "Every product is identified and classified using an eight-digit HS Code.",
-                "The import duty rate is then calculated based on that code and the country of origin.",
-            ],
-        },
-    },
-    {
-        slug: "customs-tariff-basics1",
-        coverImage: "/images/knowlegde/car.webp",
-        publishedAt: "2026-05-18",
-        updatedAt: "2026-05-18",
-        minuteRead: 4,
-        title: {
-            fa: "آشنایی با تعرفه گمرکی و نحوه محاسبه آن1",
-            en: "Understanding Customs Tariffs and How They're Calculated",
-        },
-        description: {
-            fa: "تعرفه گمرکی چگونه تعیین می‌شود و چه عواملی بر آن اثر می‌گذارند؟",
-            en: "How customs tariffs are determined and which factors influence them.",
-        },
-        content: {
-            fa: [
-                "هر کالا بر اساس کد تعرفه هشت‌رقمی (HS Code) شناسایی و طبقه‌بندی می‌شود.",
-                "نرخ حقوق ورودی بر اساس این کد و مبدأ کالا محاسبه می‌شود.",
-            ],
-            en: [
-                "Every product is identified and classified using an eight-digit HS Code.",
-                "The import duty rate is then calculated based on that code and the country of origin.",
+                "The first six digits of an HS code identify the international classification. National tariff schedules add more detailed lines. To select a line, compare the composition, function, components and presentation of the product with the heading and relevant chapter notes.",
+                "To estimate import duty, check the tariff line and date of import against current rules and verify the customs value and origin documents. Freight, storage and other charges may need to be considered separately in the total landed-cost estimate.",
             ],
         },
     },
 ];
 
-const published = posts.filter(post => post.slug !== "customs-tariff-basics1");
-
 export function getAllPosts(): BlogPost[] {
-    return [...published].sort(
+    return [...posts].sort(
         (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     );
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
-    return published.find((post) => post.slug === slug);
+    return posts.find((post) => post.slug === slug);
 }
 
 export function getAllSlugs(): string[] {
-    return published.map((post) => post.slug);
+    return posts.map((post) => post.slug);
+}
+
+export function readingMinutes(post: BlogPost, locale: SiteLocale): number {
+    const words = post.content[locale].join(" ").trim().split(/\s+/).length;
+    return Math.max(1, Math.ceil(words / 180));
 }

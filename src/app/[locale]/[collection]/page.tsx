@@ -1,38 +1,48 @@
+import {hasLocale} from "next-intl";
 import {notFound} from "next/navigation";
-import {getTranslations} from "next-intl/server";
-import {absoluteUrl, buildLanguageAlternates, type SiteLocale} from "@/lib/site-config";
+import {getTranslations, setRequestLocale} from "next-intl/server";
+import {routing} from "@/i18n/routing";
+import {pageMetadata} from "@/lib/page-metadata";
+import {collectionPages, collectionSlugs, type CollectionSlug} from "@/lib/site-pages";
 import WhyKardanSection from "@/components/sections/why/why-kardan-section";
 import RealCases from "@/components/sections/real-cases/real-cases";
 import TradeHorizon from "@/components/sections/trade-horizon/trade-horizon";
 import KnowledgePreview from "@/components/sections/knowledge-preview/knowledge-preview";
 
-const collections = {
-    about: {component: WhyKardanSection, key: "about"},
-    "case-studies": {component: RealCases, key: "cases"},
-    horizon: {component: TradeHorizon, key: "horizon"},
-    knowledge: {component: KnowledgePreview, key: "knowledge"},
-};
-type Params = {params: Promise<{locale: SiteLocale; collection: string}>};
+const sections = {about: WhyKardanSection, "case-studies": RealCases, horizon: TradeHorizon, knowledge: KnowledgePreview};
+type Params = {params: Promise<{locale: string; collection: string}>};
 
-function resolve(slug: string) {
-    if (!Object.hasOwn(collections, slug)) notFound();
-    return collections[slug as keyof typeof collections];
+export function generateStaticParams() {
+    return collectionSlugs.map((collection) => ({collection}));
+}
+
+async function resolve(params: Params["params"]) {
+    const {locale, collection} = await params;
+    if (!hasLocale(routing.locales, locale) || !Object.hasOwn(collectionPages, collection)) notFound();
+    return {locale, slug: collection as CollectionSlug};
 }
 
 export async function generateMetadata({params}: Params) {
-    const {locale, collection} = await params;
-    const t = await getTranslations("Navbar");
-    const title = t(resolve(collection).key);
-    const canonical = absoluteUrl(collection, locale);
-    return {
-        title, alternates: {canonical, languages: buildLanguageAlternates(collection)},
-        openGraph: {title, url: canonical},
-        robots: {index: collection !== "horizon"},
-    };
+    const {locale, slug} = await resolve(params);
+    const t = await getTranslations({locale, namespace: "CollectionPages"});
+    return pageMetadata({
+        locale, path: slug, title: t(`${slug}.title`), description: t(`${slug}.description`),
+        ...collectionPages[slug],
+    });
 }
 
 export default async function CollectionPage({params}: Params) {
-    const {collection} = await params;
-    const Section = resolve(collection).component;
-    return <main className="pt-24"><Section full /></main>;
+    const {locale, slug} = await resolve(params);
+    setRequestLocale(locale);
+    const t = await getTranslations("CollectionPages");
+    const Section = sections[slug];
+    return (
+        <main className="pt-24">
+            <header className="section-inset pt-8 pb-4">
+                <h1 className="heading-1 text-foreground">{t(`${slug}.title`)}</h1>
+                <p className="mt-4 max-w-3xl leading-relaxed text-muted">{t(`${slug}.description`)}</p>
+            </header>
+            <Section full />
+        </main>
+    );
 }

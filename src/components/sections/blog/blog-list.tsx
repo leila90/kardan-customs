@@ -1,4 +1,4 @@
-import type { BlogPost } from "@/lib/blog/posts";
+import {readingMinutes, type BlogPost} from "@/lib/blog/posts";
 import type { SiteLocale } from "@/lib/site-config";
 import BlogCard from "@/components/sections/blog/blog-card";
 
@@ -29,7 +29,7 @@ export default function BlogList({ posts, locale, readMoreLabel, minuteReadLabel
                     post={post}
                     locale={locale}
                     readMoreLabel={readMoreLabel}
-                    minuteReadLabel={minuteReadLabel(post.minuteRead)}
+                    minuteReadLabel={minuteReadLabel(readingMinutes(post, locale))}
                 />
             ))}
         </div>

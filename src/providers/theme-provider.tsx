@@ -3,13 +3,15 @@
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
 export function ThemeProvider({
-                                  children,
+                                  children, nonce,
                               }: {
     children: React.ReactNode;
+    nonce?: string;
 }) {
     return (
         <NextThemesProvider
             attribute="class"
+            nonce={nonce}
             defaultTheme="system"
             enableSystem
             disableTransitionOnChange

@@ -1,6 +1,5 @@
 import {getTranslations} from "next-intl/server";
 import Title from "@/components/ui/title";
-import GlassCard from "@/components/ui/cards/glass-card";
 import ExperienceInteractive, {type ExperienceItem} from "./experience-interactive";
 
 export default async function ExperienceSection() {

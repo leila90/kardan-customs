@@ -4,6 +4,7 @@ import { useLocale } from 'next-intl';
 type SectionTitleProps = {
     brand: string,
     title?: string,
+    id?: string,
     subTitle?: string,
     description?: string,
     marginTop?: string
@@ -12,7 +13,7 @@ type SectionTitleProps = {
 export default function Title(props: SectionTitleProps
 ) {
     const locale = useLocale();
-    const {brand, title, subTitle, description, marginTop} = props
+    const {brand, title, subTitle, description, marginTop, id} = props
     return (
 
             <div
@@ -22,7 +23,7 @@ export default function Title(props: SectionTitleProps
                 {/* Top small label */}
                 {title ? (<div className="flex items-center gap-2 overflow-visible">
 
-                    <h3
+                    <h2 id={id}
                         className="
                             text-xl
                             font-bold
@@ -30,7 +31,7 @@ export default function Title(props: SectionTitleProps
                         "
                     >
                         {title}
-                    </h3>
+                    </h2>
                     <div className="relative flex min-w-16 flex-1 flex-col items-end lg:max-w-85">
                         <div
                             className={`w-full h-px ${locale === "fa" ? "bg-linear-to-l" : "bg-linear-to-r"} from-foreground via-foreground/50 to-foreground/0`}>
@@ -54,14 +55,14 @@ export default function Title(props: SectionTitleProps
                             </circle>
                         </svg>
                     </div>
-                    <h3 className="mt-4 text-lg font-semibold text-foreground">
+                    <p className="mt-4 text-lg font-semibold text-foreground">
                     {subTitle}
-                </h3>
+                </p>
                 </div>) : null}
                 {description ? (<div className="font-light text-base flex items-center gap-2 overflow-visible mt-5">
-                    <h3 className="heading-4 text-foreground">
+                    <p className="heading-4 text-foreground">
                     {description}
-                </h3>
+                </p>
                 </div>) : null }
             </div>
     )

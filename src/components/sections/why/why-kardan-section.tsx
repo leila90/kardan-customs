@@ -62,6 +62,13 @@ export default async function WhyKardanSection({full = false}: {full?: boolean})
             </p>
           </div>
         </div>
+        {full && (
+          <section className="mt-8 max-w-3xl">
+            <h2 className="heading-3 text-foreground">{t("approachTitle")}</h2>
+            <p className="mt-3 leading-relaxed text-muted">{t("approach")}</p>
+            <Link href="/#work-with-kardan" className="mt-4 inline-block text-accent underline">{t("contactLink")}</Link>
+          </section>
+        )}
         {!full && <div className="action-row mt-3">
           <Link href="/about" className={sectionActionClass}>
             <SectionAction>{t("link")}</SectionAction>

@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 
 type RealCasesCardProps = {
     title: string;
@@ -23,7 +23,6 @@ export function RealCasesCard({title, description, image, imageAlt, href, textVa
                 <Image
                     src={image}
                     alt={imageAlt}
-                    unoptimized
                     fill
                     sizes="(max-width: 768px) 55vw, (max-width: 1280px) 30vw, 220px"
                     className="object-cover transition-transform duration-700 ease-smooth group-hover:scale-110"

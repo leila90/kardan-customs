@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import {useEffect, useId, useRef, useState} from "react";
+import {useLocale} from "next-intl";
 import clsx from "clsx";
-import { usePathname, useRouter } from "next/navigation";
+import {usePathname} from "@/i18n/navigation";
 
 type Language = {
     code: "fa" | "en";
@@ -17,7 +18,7 @@ const LANGUAGES: Language[] = [
         label: "فارسی",
         dir: "rtl",
         flag: (
-            <svg className="size-4 rounded-pill" viewBox="0 0 512 512">
+            <svg aria-hidden="true" className="size-4 rounded-pill" viewBox="0 0 512 512">
                 <path fill="var(--color-flag-iran-green)" d="M0 0h512v170.7H0z" />
                 <path fill="var(--color-solid-light)" d="M0 170.7h512v170.6H0z" />
                 <path fill="var(--color-flag-iran-red)" d="M0 341.3h512V512H0z" />
@@ -29,7 +30,7 @@ const LANGUAGES: Language[] = [
         label: "English",
         dir: "ltr",
         flag: (
-            <svg className="shrink-0 size-3.5 rounded-pill" xmlns="http://www.w3.org/2000/svg" id="flag-icon-css-us"
+            <svg className="shrink-0 size-3.5 rounded-pill" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
                  viewBox="0 0 512 512">
                 <g fillRule="evenodd">
                     <g strokeWidth="1pt">
@@ -52,99 +53,55 @@ const LANGUAGES: Language[] = [
 
 export default function LanguageSwitcher() {
     const [open, setOpen] = useState(false);
-    const wrapperRef = useRef<HTMLDivElement>(null);
-
-    const router = useRouter();
+    const wrapper = useRef<HTMLDivElement>(null);
+    const trigger = useRef<HTMLButtonElement>(null);
+    const panelId = useId();
+    const locale = useLocale();
     const pathname = usePathname();
+    const active = LANGUAGES.find((language) => language.code === locale);
 
-    // ✅ derive active language from URL (NO state)
-    const active = useMemo<Language | null>(() => {
-        if (!pathname) return null;
-        const locale = pathname.split("/")[1];
-        return LANGUAGES.find((l) => l.code === locale) ?? null;
-    }, [pathname]);
-
-    // بستن منو با کلیک بیرون
     useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            if (!wrapperRef.current?.contains(e.target as Node)) {
-                setOpen(false);
-            }
-        };
-        document.addEventListener("mousedown", handler);
-        return () => document.removeEventListener("mousedown", handler);
-    }, []);
-
-    const selectLang = (lang: Language) => {
-        if (!pathname) return;
-
-        setOpen(false);
-
-        const segments = pathname.split("/");
-        segments[1] = lang.code;
-
-        router.push(segments.join("/"));
-    };
+        if (!open) return;
+        function closeOutside(event: PointerEvent) {
+            if (!wrapper.current?.contains(event.target as Node)) setOpen(false);
+        }
+        document.addEventListener("pointerdown", closeOutside);
+        return () => document.removeEventListener("pointerdown", closeOutside);
+    }, [open]);
 
     return (
-        <div ref={wrapperRef} className="relative inline-flex lang">
-            {/* Trigger */}
-            <button
-                type="button"
-                aria-haspopup="menu"
-                aria-expanded={open}
-                onClick={() => setOpen((p) => !p)}
-                className={clsx(
-                    "language-trigger inline-flex w-30 items-center gap-2 rounded-control px-3 py-3 text-sm",
-                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-                )}
-            >
-                {active && (
-                    <>
-                        {active.flag}
-                        <span>{active.label}</span>
-                    </>
-                )}
-
-                <svg
-                    className={clsx(
-                        "size-4 transition-transform ms-2",
-                        open && "rotate-180"
-                    )}
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                >
+        <div ref={wrapper} className="relative inline-flex lang" onKeyDown={(event) => {
+            if (open && event.key === "Escape") {
+                event.stopPropagation();
+                setOpen(false);
+                trigger.current?.focus();
+            }
+        }}>
+            <button type="button" ref={trigger} aria-expanded={open} aria-controls={panelId}
+                    aria-label={locale === "fa" ? "زبان سایت" : "Site language"}
+                    onClick={() => setOpen((value) => !value)}
+                    className="language-trigger inline-flex w-30 items-center gap-2 rounded-control px-3 py-3 text-sm focus-visible:ring-2 focus-visible:ring-accent">
+                {active?.flag}
+                <span>{active?.label}</span>
+                <svg aria-hidden="true" className={clsx("ms-2 size-4 transition-transform", open && "rotate-180")}
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m6 9 6 6 6-6" />
                 </svg>
             </button>
-
-            {/* Menu */}
-            <div
-                role="menu"
-                className={clsx(
-                    "absolute end-0 z-10 mt-2 w-30 rounded-card bg-dropdown p-1 text-dropdown-label shadow-lg",
-                    open
-                        ? "opacity-100 scale-100"
-                        : "pointer-events-none opacity-0 scale-95"
-                )}
-            >
-                {LANGUAGES.map((lang) => (
-                    <button
-                        key={lang.code}
-                        role="menuitem"
-                        onClick={() => selectLang(lang)}
-                        className={clsx(
-                            "flex w-full items-center gap-2 rounded-control px-3 py-2 text-sm",
-                            "hover:bg-dropdown-active",
-                            active?.code === lang.code &&
-                            "bg-dropdown-active font-medium"
-                        )}
-                    >
-                        {lang.flag}
-                        {lang.label}
-                    </button>
+            <div id={panelId} hidden={!open}
+                 className="absolute end-0 top-full z-10 mt-2 w-30 rounded-card bg-dropdown p-1 text-dropdown-label shadow-lg">
+                {LANGUAGES.map((language) => (
+                    <a key={language.code} href={`/${language.code}${pathname === "/" ? "" : pathname}`}
+                       hrefLang={language.code} lang={language.code} dir={language.dir}
+                       aria-current={language.code === locale ? "page" : undefined}
+                       onClick={() => setOpen(false)}
+                       className={clsx(
+                           "flex w-full items-center gap-2 rounded-control px-3 py-2 text-sm hover:bg-dropdown-active",
+                           language.code === locale && "bg-dropdown-active font-medium",
+                       )}>
+                        {language.flag}
+                        {language.label}
+                    </a>
                 ))}
             </div>
         </div>

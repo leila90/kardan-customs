@@ -1,3 +1,4 @@
+export const contactAction = "contact";
 export const limits = {name: 100, replyTo: 160, subject: 160, message: 3000};
 export const fields = Object.keys(limits) as Array<keyof typeof limits>;
 export type ContactMessage = Record<keyof typeof limits, string>;

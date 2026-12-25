@@ -70,7 +70,7 @@ export default function LanguageSwitcher() {
     }, [open]);
 
     return (
-        <div ref={wrapper} className="relative inline-flex lang" onKeyDown={(event) => {
+        <div ref={wrapper} dir={active?.dir} className="relative inline-flex lang" onKeyDown={(event) => {
             if (open && event.key === "Escape") {
                 event.stopPropagation();
                 setOpen(false);
@@ -80,10 +80,10 @@ export default function LanguageSwitcher() {
             <button type="button" ref={trigger} aria-expanded={open} aria-controls={panelId}
                     aria-label={locale === "fa" ? "زبان سایت" : "Site language"}
                     onClick={() => setOpen((value) => !value)}
-                    className="language-trigger inline-flex w-30 items-center gap-2 rounded-control px-3 py-3 text-sm focus-visible:ring-2 focus-visible:ring-accent">
+                    className="language-trigger inline-flex w-30 items-center gap-2 rounded-control px-3 py-3 text-sm focus-visible:ring-2 focus-visible:ring-current">
                 {active?.flag}
                 <span>{active?.label}</span>
-                <svg aria-hidden="true" className={clsx("ms-2 size-4 transition-transform", open && "rotate-180")}
+                <svg aria-hidden="true" className={clsx("ms-auto size-4 shrink-0 transition-transform", open && "rotate-180")}
                      viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m6 9 6 6 6-6" />
                 </svg>
@@ -92,7 +92,7 @@ export default function LanguageSwitcher() {
                  className="absolute end-0 top-full z-10 mt-2 w-30 rounded-card bg-dropdown p-1 text-dropdown-label shadow-lg">
                 {LANGUAGES.map((language) => (
                     <a key={language.code} href={`/${language.code}${pathname === "/" ? "" : pathname}`}
-                       hrefLang={language.code} lang={language.code} dir={language.dir}
+                       hrefLang={language.code} lang={language.code}
                        aria-current={language.code === locale ? "page" : undefined}
                        onClick={() => setOpen(false)}
                        className={clsx(
@@ -100,7 +100,7 @@ export default function LanguageSwitcher() {
                            language.code === locale && "bg-dropdown-active font-medium",
                        )}>
                         {language.flag}
-                        {language.label}
+                        <bdi dir={language.dir}>{language.label}</bdi>
                     </a>
                 ))}
             </div>

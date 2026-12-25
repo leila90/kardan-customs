@@ -489,7 +489,8 @@
     "directNotice": "Use this form to send your inquiry to Kardan.",
     "privacyLink": "How we handle your information",
     "verificationLoading": "Loading the security check…",
-    "verificationRetry": "Reload the security check"
+    "verificationRetry": "Reload the security check",
+    "emailDraftNotice": "The button opens a draft in your email app."
   },
   "Features": {
     "brand": "Kardan Customs",

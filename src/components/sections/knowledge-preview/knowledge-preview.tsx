@@ -6,7 +6,6 @@ import {Link} from "@/i18n/navigation";
 import SectionAction, {sectionActionClass} from "@/components/ui/section-action";
 import Title from "@/components/ui/title";
 import {getAllPosts, readingMinutes} from "@/lib/blog/posts";
-import {blogPath} from "@/lib/site-pages";
 import type {SiteLocale} from "@/lib/site-config";
 
 const realCaseImageByPost: Record<string, string> = {
@@ -19,7 +18,6 @@ export default async function KnowledgePreview({full = false}: {full?: boolean})
     const locale = (await getLocale()) as SiteLocale;
     const t = await getTranslations("KnowledgePreview");
     const posts = getAllPosts();
-    const blog = await getTranslations("Blog");
     if (full) {
         const guides = posts.map(post => ({
             slug: post.slug, title: post.title[locale], desc: post.description[locale],
@@ -28,7 +26,6 @@ export default async function KnowledgePreview({full = false}: {full?: boolean})
         return <section className="section-inset section-stack">
             <Title brand={t("eyebrow")} title={t("eyebrow")} />
             <KnowledgeSearch posts={guides} full />
-            <Link href={`/${blogPath}`} className="font-semibold text-accent underline">{blog("navLink")}</Link>
         </section>;
     }
     const importantPosts = posts.slice(0, 3);
@@ -130,11 +127,10 @@ export default async function KnowledgePreview({full = false}: {full?: boolean})
                     </div>
                 </section>
             </div>
-            <div className="action-row mt-6 flex-wrap gap-4">
+            <div className="action-row mt-6">
                 <Link href="/knowledge" className={sectionActionClass}>
                     <SectionAction>{t("viewAll")}</SectionAction>
                 </Link>
-                <Link href={`/${blogPath}`} className="font-semibold text-accent underline">{blog("navLink")}</Link>
             </div>
         </section>
     );

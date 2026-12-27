@@ -10,12 +10,12 @@ export default async function Hero() {
 
     return (
         <section id="hero" className={`${styles.hero} relative isolate bg-black`}>
+            <div className={styles.artwork}>
+                <HeroNetworkBackground />
+            </div>
             <div className={styles.intro}>
                 <h1 className="font-semibold text-foreground">{t("title")}</h1>
                 <p className="text-muted">{t("description")}</p>
-            </div>
-            <div className={styles.artwork}>
-                <HeroNetworkBackground duration={20000} />
             </div>
             <div className="relative">
                 <HeroFooter />

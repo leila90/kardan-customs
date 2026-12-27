@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import {useEffect, useRef} from "react";
 
 const NETWORK_PATHS = [
     "M210 210 C258 199 295 217 329 230 C370 250 389 236 410 231 C461 204 497 184 555 190 C646 177 662 254 735 284 C787 306 811 308 841 352 C882 413 894 455 946 466",
@@ -14,122 +14,139 @@ const NETWORK_PATHS = [
 ];
 
 const EXCHANGE_PATHS = [
-    "M1040 491 C1142 523 1259 533 1369 497 C1414 483 1457 485 1480 494 C1503 503 1525 508 1552 505",
-    "M1552 505 C1440 474 1411 343 1235 348 C1150 348 1090 365 1030 412",
+    "M1034 486 C1100 508 1172 522 1238 519 C1312 518 1374 490 1426 486 C1476 483 1503 508 1552 505",
+    "M1552 505 C1543 501 1549 488 1534 482 C1500 462 1467 434 1430 406 C1377 365 1315 348 1240 348 C1168 347 1084 371 1030 412",
 ];
 
-function LightPath({ d, exchange = false }: { d: string; exchange?: boolean }) {
+const CYCLE_MS = 5600;
+const OUTBOUND_START = 950;
+const OUTBOUND_DURATION = 1950;
+const INBOUND_START = OUTBOUND_START + OUTBOUND_DURATION;
+const INBOUND_DURATION = 2150;
+const RETURN_ARRIVAL = INBOUND_START + INBOUND_DURATION;
+
+function smoothstep(value: number) {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+}
+
+function LightPath({d, exchange = false}: {d: string; exchange?: boolean}) {
     return (
-        <>
+        <g fill="none" strokeLinecap="round">
             <path
                 d={d}
-                fill="none"
                 stroke="var(--color-gold-highlight)"
-                strokeWidth="12"
-                strokeLinecap="round"
-                opacity="0.9"
+                strokeWidth={exchange ? 17 : 10}
                 filter="url(#network-soft-glow)"
             />
             <path
                 d={d}
-                fill="none"
                 stroke="var(--color-gold-light)"
-                strokeWidth={exchange ? "2" : "2.2"}
-                strokeLinecap="round"
-                filter="url(#network-tight-glow)"
+                strokeWidth={exchange ? 4 : 2}
             />
-        </>
+            {exchange && <path d={d} stroke="var(--bright-snow)" strokeWidth="1.5" />}
+        </g>
     );
 }
 
-interface HeroNetworkBackgroundProps {
-    /** سرعت چرخه کامل نور، بر حسب میلی‌ثانیه */
-    duration?: number;
+function ExchangePulse({id, d}: {id: string; d: string}) {
+    return (
+        <g id={id} opacity="0">
+            <defs>
+                <path id={`${id}-route`} d={d} />
+                <linearGradient id={`${id}-gradient`} gradientUnits="userSpaceOnUse" x1="0" x2="1">
+                    <stop stopColor="white" stopOpacity="0" />
+                    <stop offset=".38" stopColor="white" stopOpacity=".16" />
+                    <stop offset=".76" stopColor="white" stopOpacity=".8" />
+                    <stop offset=".87" stopColor="white" />
+                    <stop offset="1" stopColor="white" stopOpacity="0" />
+                </linearGradient>
+                <mask id={`${id}-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+                    <rect width="1672" height="941" fill={`url(#${id}-gradient)`} />
+                </mask>
+            </defs>
+            <g mask={`url(#${id}-mask)`}><LightPath d={d} exchange /></g>
+            <g id={`${id}-head`}>
+                <circle r="23" fill="url(#network-halo)" />
+                <circle r="5" fill="var(--bright-snow)" />
+            </g>
+        </g>
+    );
 }
 
-export default function HeroNetworkBackground({
-    duration = 16000,
-}: HeroNetworkBackgroundProps) {
+function animateExchange(svg: SVGSVGElement, id: string, direction: 1 | -1) {
+    const layer = svg.querySelector<SVGGElement>(`#${id}`);
+    const route = svg.querySelector<SVGPathElement>(`#${id}-route`);
+    const gradient = svg.querySelector<SVGLinearGradientElement>(`#${id}-gradient`);
+    const head = svg.querySelector<SVGGElement>(`#${id}-head`);
+    if (!layer || !route || !gradient || !head) return;
+
+    const length = route.getTotalLength();
+
+    return (progress: number) => {
+        const opacity = smoothstep(progress / .12) * (1 - smoothstep((progress - 1) / .2));
+        layer.setAttribute("opacity", String(opacity));
+        if (!opacity) return;
+
+        const point = route.getPointAtLength(Math.min(1, progress) * length);
+        const tip = point.x + direction * (32 + 240 * Math.max(0, progress - 1));
+        gradient.setAttribute("x1", String(tip - direction * 240));
+        gradient.setAttribute("x2", String(tip));
+        head.setAttribute("transform", `translate(${point.x} ${point.y})`);
+        head.setAttribute("opacity", String(1 - smoothstep((progress - .97) / .11)));
+    };
+}
+
+export default function HeroNetworkBackground() {
     const svgRef = useRef<SVGSVGElement>(null);
-    const durationRef = useRef(duration);
-
-
-    useEffect(() => {
-        durationRef.current = duration;
-    }, [duration]);
 
     useEffect(() => {
         const svg = svgRef.current;
         if (!svg) return;
 
-        const wave = svg.querySelector<SVGLinearGradientElement>("#network-wave-gradient");
-        const exchangeWave = svg.querySelector<SVGLinearGradientElement>("#network-exchange-gradient");
-        const networkLight = svg.querySelector<SVGGElement>("#network-light");
-        const logoLight = svg.querySelector<SVGGElement>("#network-logo-light");
-        const outbound = svg.querySelector<SVGGElement>("#network-outbound");
-        const inbound = svg.querySelector<SVGGElement>("#network-inbound");
-        const confirmation = svg.querySelector<SVGGElement>("#network-customer-confirmation");
-        const check = svg.querySelector<SVGPathElement>("#network-customer-check");
-        const ring = svg.querySelector<SVGCircleElement>("#network-confirmation-ring");
-
-        if (!wave || !exchangeWave || !networkLight || !logoLight || !outbound || !inbound || !confirmation || !check || !ring) {
-            return;
-        }
+        const feed = svg.querySelector<SVGGElement>("#network-feed");
+        const wave = svg.querySelector<SVGLinearGradientElement>("#network-feed-gradient");
+        const customer = svg.querySelector<SVGGElement>("#network-customer");
+        const ring = svg.querySelector<SVGCircleElement>("#network-customer-ring");
+        const junction = svg.querySelector<SVGCircleElement>("#network-junction");
+        const outbound = animateExchange(svg, "network-outbound", 1);
+        const inbound = animateExchange(svg, "network-inbound", -1);
+        if (!feed || !wave || !customer || !ring || !junction || !outbound || !inbound) return;
 
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-        const smooth = (value: number) => {
-            const t = Math.max(0, Math.min(1, value));
-            return t * t * (3 - 2 * t);
-        };
-
         let elapsed = 0;
         let last = 0;
         let animationFrame = 0;
         let inView = false;
-        const canAnimate = () => inView && !document.hidden && !reduceMotion.matches;
 
         const frame = (now: number) => {
-            if (last) {
-                elapsed += Math.min(now - last, 80);
-            }
+            if (last) elapsed += Math.min(now - last, 80);
             last = now;
 
-            const phase = (elapsed % durationRef.current) / durationRef.current;
-            const head = -80 + Math.min(1, phase / 0.59) * 1680;
+            const time = elapsed % CYCLE_MS;
+            const returning = time >= RETURN_ARRIVAL;
+            const advance = returning ? (time - RETURN_ARRIVAL) / (CYCLE_MS - RETURN_ARRIVAL) : time / 1680;
+            const crest = returning ? 953 - 760 * advance : 180 + 855 * advance;
+            wave.setAttribute("x1", String(crest + (returning ? 330 : -330)));
+            wave.setAttribute("x2", String(crest + (returning ? -45 : 45)));
+            feed.setAttribute("opacity", String(.83 * smoothstep(advance / .14) * (1 - smoothstep((advance - .7) / .3))));
 
-            wave.setAttribute("x1", String(head - 750));
-            wave.setAttribute("x2", String(head));
-            networkLight.setAttribute("opacity", String(0.96 * (1 - smooth((phase - 0.63) / 0.12))));
-            logoLight.setAttribute(
-                "opacity",
-                String(1.02 * smooth((head - 948) / 200) * (1 - smooth((phase - 0.74) / 0.15))),
-            );
+            outbound((time - OUTBOUND_START) / OUTBOUND_DURATION);
+            inbound((time - INBOUND_START) / INBOUND_DURATION);
 
-            const outgoing = smooth((phase - 0.48) / 0.08) * (1 - smooth((phase - 0.8) / 0.06));
-            const incoming = smooth((phase - 0.8) / 0.04) * (1 - smooth((phase - 0.98) / 0.02));
-            outbound.setAttribute("opacity", String(outgoing * 0.96));
-            inbound.setAttribute("opacity", String(incoming * 0.78));
+            const arrival = (time - INBOUND_START) / 650;
+            customer.setAttribute("opacity", String(smoothstep((arrival + .08) / .17) * (1 - smoothstep(arrival))));
+            ring.setAttribute("r", String(19 + 26 * smoothstep(arrival)));
 
-            const movingForward = phase < 0.8;
-            const end = movingForward
-                ? 980 + Math.max(0, (phase - 0.48) / 0.32) * 900
-                : 1720 - Math.max(0, (phase - 0.8) / 0.2) * 900;
-            exchangeWave.setAttribute("x1", String(movingForward ? end - 450 : end + 450));
-            exchangeWave.setAttribute("x2", String(end));
-
-            const arrived = smooth((phase - 0.71) / 0.035);
-            const checkFade = 1 - smooth((phase - 0.94) / 0.05);
-            confirmation.setAttribute("opacity", String(arrived * checkFade));
-            check.setAttribute("stroke-dashoffset", String(1 - arrived));
-            const ringProgress = smooth((phase - 0.71) / 0.09);
-            ring.setAttribute("r", String(28 + 14 * ringProgress));
-            ring.setAttribute("opacity", String(arrived * (1 - ringProgress) * 0.8));
+            const departureGlow = 1 - smoothstep(Math.abs(time - OUTBOUND_START) / 530);
+            const returnGlow = 1 - smoothstep(Math.abs(time - RETURN_ARRIVAL) / 460);
+            junction.setAttribute("opacity", String(.72 * Math.max(departureGlow, returnGlow)));
 
             animationFrame = window.requestAnimationFrame(frame);
         };
 
         const syncAnimation = () => {
-            if (canAnimate()) {
+            if (inView && !document.hidden && !reduceMotion.matches) {
                 if (!animationFrame) {
                     last = 0;
                     animationFrame = window.requestAnimationFrame(frame);
@@ -140,11 +157,12 @@ export default function HeroNetworkBackground({
             window.cancelAnimationFrame(animationFrame);
             animationFrame = 0;
             if (reduceMotion.matches) {
-                for (const layer of [networkLight, logoLight, outbound, inbound, confirmation]) {
-                    layer.setAttribute("opacity", "0");
-                }
+                for (const layer of [feed, customer, junction]) layer.setAttribute("opacity", "0");
+                outbound(0);
+                inbound(0);
             }
         };
+
         const observer = new IntersectionObserver(([entry]) => {
             inView = entry.isIntersecting;
             syncAnimation();
@@ -162,102 +180,46 @@ export default function HeroNetworkBackground({
     }, []);
 
     return (
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            {/* Exclude the artwork's transparent vertical margins from the layout.
-                Paths, masks and artwork stay in the original coordinate system. */}
-            <svg
-                ref={svgRef}
-                viewBox="0 76 1672 756"
-                preserveAspectRatio="xMidYMid meet"
-                className="absolute inset-0 h-full w-full"
-                xmlns="http://www.w3.org/2000/svg"
-            >
-                <defs>
-                    <filter id="network-soft-glow" x="-100%" y="-100%" width="300%" height="300%">
-                        <feGaussianBlur stdDeviation="7" />
-                    </filter>
-                    <filter id="network-tight-glow" x="-100%" y="-100%" width="300%" height="300%">
-                        <feGaussianBlur stdDeviation="2.3" result="blur" />
-                        <feMerge>
-                            <feMergeNode in="blur" />
-                            <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                    </filter>
-                    <filter id="network-white-isolate" colorInterpolationFilters="sRGB">
-                        <feColorMatrix type="saturate" values="0" />
-                        <feComponentTransfer>
-                            <feFuncR type="linear" slope="3" intercept="-2" />
-                            <feFuncG type="linear" slope="3" intercept="-2" />
-                            <feFuncB type="linear" slope="3" intercept="-2" />
-                        </feComponentTransfer>
-                    </filter>
-                    <mask id="network-brand-mask" maskUnits="userSpaceOnUse" x="948" y="409" width="425" height="86" style={{ maskType: "luminance" }}>
-                        <image href="/images/hero/kardan-hero-transparent.webp" x="0" y="0" width="1672" height="941" filter="url(#network-white-isolate)" />
-                    </mask>
-                    <linearGradient id="network-wave-gradient" gradientUnits="userSpaceOnUse" x1="-750" x2="0">
-                        <stop stopColor="white" stopOpacity="0" />
-                        <stop offset="0.25" stopColor="white" stopOpacity="0.02" />
-                        <stop offset="0.6" stopColor="white" stopOpacity="0.3" />
-                        <stop offset="0.86" stopColor="white" stopOpacity="0.85" />
-                        <stop offset="1" stopColor="white" stopOpacity="0" />
-                    </linearGradient>
-                    <linearGradient id="network-rise-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="950">
-                        <stop stopColor="white" stopOpacity="0.12" />
-                        <stop offset="0.5" stopColor="white" stopOpacity="0.4" />
-                        <stop offset="1" stopColor="white" />
-                    </linearGradient>
-                    <linearGradient id="network-exchange-gradient" gradientUnits="userSpaceOnUse" x1="850" x2="1100">
-                        <stop stopColor="white" stopOpacity="0" />
-                        <stop offset="0.35" stopColor="white" stopOpacity="0.1" />
-                        <stop offset="0.8" stopColor="white" stopOpacity="0.9" />
-                        <stop offset="1" stopColor="white" stopOpacity="0" />
-                    </linearGradient>
-                    <mask id="network-wave-mask"><rect width="1672" height="941" fill="url(#network-wave-gradient)" /></mask>
-                    <mask id="network-intensity-mask"><rect width="1672" height="941" fill="url(#network-rise-gradient)" /></mask>
-                    <mask id="network-exchange-mask"><rect width="1672" height="941" fill="url(#network-exchange-gradient)" /></mask>
-                </defs>
+        <svg
+            ref={svgRef}
+            width="1672"
+            height="756"
+            viewBox="0 76 1672 756"
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+        >
+            <defs>
+                <filter id="network-soft-glow" x="-35%" y="-70%" width="170%" height="240%">
+                    <feGaussianBlur stdDeviation="7" />
+                </filter>
+                <radialGradient id="network-halo">
+                    <stop stopColor="var(--bright-snow)" stopOpacity=".96" />
+                    <stop offset=".28" stopColor="var(--color-gold-light)" stopOpacity=".76" />
+                    <stop offset=".58" stopColor="var(--color-gold-highlight)" stopOpacity=".36" />
+                    <stop offset="1" stopColor="var(--color-gold-highlight)" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="network-feed-gradient" gradientUnits="userSpaceOnUse" x1="0" x2="1">
+                    <stop stopColor="white" stopOpacity="0" />
+                    <stop offset=".62" stopColor="white" stopOpacity=".42" />
+                    <stop offset=".88" stopColor="white" />
+                    <stop offset="1" stopColor="white" stopOpacity="0" />
+                </linearGradient>
+                <mask id="network-feed-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+                    <rect width="1672" height="941" fill="url(#network-feed-gradient)" />
+                </mask>
+            </defs>
 
-                <image href="/images/hero/kardan-hero-transparent.webp" x="0" y="0" width="1672" height="941" />
-
-                <g id="network-light" mask="url(#network-wave-mask)">
-                    <g mask="url(#network-intensity-mask)">
-                        {NETWORK_PATHS.map((d) => <LightPath key={d} d={d} />)}
-                    </g>
-                </g>
-
-                <g id="network-logo-light" opacity="0">
-                    <g filter="url(#network-soft-glow)">
-                        <rect x="948" y="409" width="425" height="86" fill="var(--color-gold-highlight)" mask="url(#network-brand-mask)" />
-                    </g>
-                    <g filter="url(#network-tight-glow)">
-                        <rect x="948" y="409" width="425" height="86" fill="var(--bright-snow)" mask="url(#network-brand-mask)" />
-                    </g>
-                </g>
-
-                <g id="network-exchange-light" mask="url(#network-exchange-mask)">
-                    <g id="network-outbound" opacity="0"><LightPath d={EXCHANGE_PATHS[0]} exchange /></g>
-                    <g id="network-inbound" opacity="0"><LightPath d={EXCHANGE_PATHS[1]} exchange /></g>
-                </g>
-
-                <g id="network-customer-confirmation" transform="translate(1552 505)" opacity="0">
-                    <circle r="25" fill="var(--color-solid-ink)" />
-                    <circle r="27" fill="none" stroke="var(--color-gold-highlight)" strokeWidth="1.3" opacity="0.8" filter="url(#network-tight-glow)" />
-                    <circle id="network-confirmation-ring" r="28" fill="none" stroke="var(--color-gold-light)" strokeWidth="1.5" opacity="0" />
-                    <path
-                        id="network-customer-check"
-                        d="M-17-1 L-5 11 L18-15"
-                        pathLength="1"
-                        strokeDasharray="1"
-                        strokeDashoffset="1"
-                        fill="none"
-                        stroke="var(--color-gold-light)"
-                        strokeWidth="4.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        filter="url(#network-tight-glow)"
-                    />
-                </g>
-            </svg>
-        </div>
+            <image href="/images/hero/kardan-hero-transparent.webp" width="1672" height="941" />
+            <g id="network-feed" mask="url(#network-feed-mask)" opacity="0">
+                {NETWORK_PATHS.map((d) => <LightPath key={d} d={d} />)}
+            </g>
+            <ExchangePulse id="network-outbound" d={EXCHANGE_PATHS[0]} />
+            <ExchangePulse id="network-inbound" d={EXCHANGE_PATHS[1]} />
+            <circle id="network-junction" cx="946" cy="466" r="52" fill="url(#network-halo)" opacity="0" />
+            <g id="network-customer" transform="translate(1552 505)" opacity="0">
+                <circle r="36" fill="url(#network-halo)" />
+                <circle id="network-customer-ring" r="19" fill="none" stroke="var(--color-gold-light)" strokeWidth="2" />
+            </g>
+        </svg>
     );
 }

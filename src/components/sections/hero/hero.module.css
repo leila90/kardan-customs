@@ -1,26 +1,33 @@
 .hero {
     /* Allow room for the fixed navbar at each of its breakpoints. */
     --header-bottom: 4.875rem;
-    --hero-footer-space: clamp(1.75rem, 3.5vw, 4rem);
+    --hero-footer-space: clamp(.75rem, 2.4svh, 2rem);
     --hero-footer-overlap: clamp(1.25rem, 3vw, 3rem);
     --content-width: min(100% - 2 * clamp(.875rem, 4vw, 3.5rem), 76rem);
+    --artwork-min-height: min(28vw, 8rem);
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(.875rem, 2.2vw, 2rem);
-    padding-block: calc(var(--header-bottom) + clamp(.5rem, 1.5vw, 1.5rem)) var(--hero-footer-space);
+    /* Let the copy and cards reserve their natural height before sizing the artwork. */
+    grid-template-rows: minmax(var(--artwork-min-height), 1fr) auto auto;
+    block-size: 100svh;
+    min-block-size: min-content;
+    row-gap: clamp(.5rem, 1.6svh, 1.5rem);
+    padding-block: calc(var(--header-bottom) + clamp(.375rem, 1.2svh, 1.25rem)) var(--hero-footer-space);
 }
 
 .artwork {
-    min-width: 0;
+    position: relative;
     width: min(100%, 136rem);
     margin-inline: auto;
 }
 
 .artwork svg {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
     /* The global mobile icon rule also targets inline artwork. */
     transform: none;
 }
@@ -70,6 +77,39 @@
     line-height: 1.55;
 }
 
+@media (orientation: portrait) {
+    .hero {
+        /* Bound the height on tall portrait screens using the SVG viewBox ratio. */
+        block-size: min(100svh, calc(min(100vw, 136rem) * 756 / 1672 + 25rem));
+    }
+}
+
+@media (height < 44rem) {
+    .hero {
+        --artwork-min-height: min(26vw, 19svh, 7rem);
+    }
+
+    .intro h1 {
+        font-size: clamp(1.25rem, 1rem + 1.35vw, 2.5rem);
+        line-height: 1.25;
+    }
+
+    .intro p {
+        margin-top: .375rem;
+        font-size: clamp(.8125rem, .73rem + .35vw, 1.0625rem);
+        line-height: 1.5;
+    }
+
+    .card {
+        padding-block: .4375rem;
+    }
+
+    .card p {
+        margin-top: .25rem;
+        line-height: 1.4;
+    }
+}
+
 @media (width < 23rem) {
     .cards {
         grid-template-columns: minmax(0, 1fr);
@@ -105,7 +145,6 @@
     }
 
     .artwork {
-        /* Use almost the full width, with room for copy on shorter displays. */
-        width: min(100% - 1rem, max(82vw, 2.4 * (100svh - 14rem)), 136rem);
+        width: min(100% - 1rem, 136rem);
     }
 }

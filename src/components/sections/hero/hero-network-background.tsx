@@ -18,12 +18,12 @@ const EXCHANGE_PATHS = [
     "M1552 505 C1543 501 1549 488 1534 482 C1500 462 1467 434 1430 406 C1377 365 1315 348 1240 348 C1168 347 1084 371 1030 412",
 ];
 
-const CYCLE_MS = 5600;
-const OUTBOUND_START = 950;
+const OUTBOUND_START = 1450;
 const OUTBOUND_DURATION = 1950;
 const INBOUND_START = OUTBOUND_START + OUTBOUND_DURATION;
 const INBOUND_DURATION = 2150;
 const RETURN_ARRIVAL = INBOUND_START + INBOUND_DURATION;
+const CYCLE_MS = RETURN_ARRIVAL + 700;
 
 function smoothstep(value: number) {
     const t = Math.max(0, Math.min(1, value));
@@ -109,9 +109,10 @@ export default function HeroNetworkBackground() {
         const customer = svg.querySelector<SVGGElement>("#network-customer");
         const ring = svg.querySelector<SVGCircleElement>("#network-customer-ring");
         const junction = svg.querySelector<SVGCircleElement>("#network-junction");
+        const returnLight = svg.querySelector<SVGCircleElement>("#network-return-light");
         const outbound = animateExchange(svg, "network-outbound", 1);
         const inbound = animateExchange(svg, "network-inbound", -1);
-        if (!feed || !wave || !customer || !ring || !junction || !outbound || !inbound) return;
+        if (!feed || !wave || !customer || !ring || !junction || !returnLight || !outbound || !inbound) return;
 
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
         let elapsed = 0;
@@ -124,12 +125,14 @@ export default function HeroNetworkBackground() {
             last = now;
 
             const time = elapsed % CYCLE_MS;
-            const returning = time >= RETURN_ARRIVAL;
-            const advance = returning ? (time - RETURN_ARRIVAL) / (CYCLE_MS - RETURN_ARRIVAL) : time / 1680;
-            const crest = returning ? 953 - 760 * advance : 180 + 855 * advance;
-            wave.setAttribute("x1", String(crest + (returning ? 330 : -330)));
-            wave.setAttribute("x2", String(crest + (returning ? -45 : 45)));
-            feed.setAttribute("opacity", String(.83 * smoothstep(advance / .14) * (1 - smoothstep((advance - .7) / .3))));
+            const feedProgress = time / OUTBOUND_START;
+            const feedOpacity = .83 * smoothstep(feedProgress / .14) * (1 - smoothstep((feedProgress - .9) / .1));
+            feed.setAttribute("opacity", String(feedOpacity));
+            if (feedOpacity > 0) {
+                const crest = 180 + 820 * feedProgress;
+                wave.setAttribute("x1", String(crest - 330));
+                wave.setAttribute("x2", String(crest + 45));
+            }
 
             outbound((time - OUTBOUND_START) / OUTBOUND_DURATION);
             inbound((time - INBOUND_START) / INBOUND_DURATION);
@@ -138,9 +141,10 @@ export default function HeroNetworkBackground() {
             customer.setAttribute("opacity", String(smoothstep((arrival + .08) / .17) * (1 - smoothstep(arrival))));
             ring.setAttribute("r", String(19 + 26 * smoothstep(arrival)));
 
-            const departureGlow = 1 - smoothstep(Math.abs(time - OUTBOUND_START) / 530);
-            const returnGlow = 1 - smoothstep(Math.abs(time - RETURN_ARRIVAL) / 460);
-            junction.setAttribute("opacity", String(.72 * Math.max(departureGlow, returnGlow)));
+            const departureGlow = smoothstep((time - OUTBOUND_START + 140) / 140) * (1 - smoothstep((time - OUTBOUND_START) / 380));
+            const returnGlow = smoothstep((time - RETURN_ARRIVAL + 100) / 100) * (1 - smoothstep((time - RETURN_ARRIVAL) / 440));
+            junction.setAttribute("opacity", String(.72 * departureGlow));
+            returnLight.setAttribute("opacity", String(.72 * returnGlow));
 
             animationFrame = window.requestAnimationFrame(frame);
         };
@@ -157,7 +161,7 @@ export default function HeroNetworkBackground() {
             window.cancelAnimationFrame(animationFrame);
             animationFrame = 0;
             if (reduceMotion.matches) {
-                for (const layer of [feed, customer, junction]) layer.setAttribute("opacity", "0");
+                for (const layer of [feed, customer, junction, returnLight]) layer.setAttribute("opacity", "0");
                 outbound(0);
                 inbound(0);
             }
@@ -216,6 +220,7 @@ export default function HeroNetworkBackground() {
             <ExchangePulse id="network-outbound" d={EXCHANGE_PATHS[0]} />
             <ExchangePulse id="network-inbound" d={EXCHANGE_PATHS[1]} />
             <circle id="network-junction" cx="946" cy="466" r="52" fill="url(#network-halo)" opacity="0" />
+            <circle id="network-return-light" cx="1030" cy="412" r="38" fill="url(#network-halo)" opacity="0" />
             <g id="network-customer" transform="translate(1552 505)" opacity="0">
                 <circle r="36" fill="url(#network-halo)" />
                 <circle id="network-customer-ring" r="19" fill="none" stroke="var(--color-gold-light)" strokeWidth="2" />

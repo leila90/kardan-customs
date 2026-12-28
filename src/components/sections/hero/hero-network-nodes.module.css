@@ -1,0 +1,176 @@
+.nodes {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+}
+
+.node {
+    position: absolute;
+    translate: -50% -50%;
+    pointer-events: auto;
+}
+
+.nodeButton {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(.875rem, 3.65cqw, 2.5rem);
+    aspect-ratio: 1;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.nodeVisual {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    transition: scale .22s ease;
+    animation: network-float 4.8s ease-in-out var(--float-delay) infinite;
+}
+
+.nodeIcon {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border: 1px solid color-mix(in srgb, var(--color-gold-highlight) 58%, transparent);
+    border-radius: inherit;
+    background: radial-gradient(circle at 35% 20%, #3b2a17, #17110b 70%);
+    box-shadow: inset 0 0 .45rem #ffc67220, 0 0 .6rem #ed9e483d;
+    color: var(--color-gold-light);
+    transition: background-color .22s ease, box-shadow .22s ease, color .22s ease;
+}
+
+.nodeIcon svg {
+    width: 57%;
+    height: 57%;
+    transform: none;
+}
+
+.nodeLabel {
+    position: absolute;
+    top: calc(100% + .23rem);
+    left: 50%;
+    translate: -50% 0;
+    padding: .18rem .46rem;
+    border: 1px solid #e8ad6729;
+    border-radius: 999px;
+    background: #100d09ed;
+    color: var(--bright-snow);
+    font-size: clamp(.6875rem, 1.35cqw, .9375rem);
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    transition: opacity .16s ease, color .22s ease, border-color .22s ease;
+}
+
+.routeLabel {
+    position: absolute;
+    translate: -50% -50%;
+    color: var(--color-gold-light);
+    font-size: clamp(.5rem, 1.55cqw, .9375rem);
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.node[data-active="true"],
+.node:focus-within {
+    z-index: 2;
+}
+
+.nodeButton:focus-visible {
+    outline: 1px solid var(--color-gold-light);
+    outline-offset: 3px;
+}
+
+.nodeButton:is(:focus-visible, [aria-pressed="true"]) .nodeVisual {
+    scale: 1.13;
+    animation-play-state: paused;
+}
+
+.nodeButton:is(:focus-visible, [aria-pressed="true"]) .nodeIcon {
+    background: radial-gradient(circle at 35% 20%, #77542d, #27190d 76%);
+    box-shadow: inset 0 0 .55rem #ffc67260, 0 0 1rem #ffad6069;
+    color: var(--bright-snow);
+}
+
+@media (hover: hover) {
+    .node:hover {
+        z-index: 3;
+    }
+
+    .nodeButton:hover .nodeVisual {
+        scale: 1.13;
+        animation-play-state: paused;
+    }
+
+    .nodeButton:hover .nodeIcon {
+        background: radial-gradient(circle at 35% 20%, #77542d, #27190d 76%);
+        box-shadow: inset 0 0 .55rem #ffc67260, 0 0 1rem #ffad6069;
+        color: var(--bright-snow);
+    }
+}
+
+@container hero-network (width >= 22rem) {
+    @media (pointer: coarse) {
+        .nodeButton::before {
+            content: "";
+            position: absolute;
+            inset: -.3125rem;
+            border-radius: inherit;
+        }
+    }
+}
+
+@container hero-network (width < 42rem) {
+    .nodeLabel {
+        opacity: 0;
+        pointer-events: none;
+        font-size: .75rem;
+    }
+
+    .node[data-edge="left"] .nodeLabel {
+        left: 0;
+        translate: -10% 0;
+    }
+
+    .node[data-edge="right"] .nodeLabel {
+        left: 100%;
+        translate: -100% 0;
+    }
+
+    .nodeButton:is(:focus-visible, [aria-pressed="true"]) .nodeLabel {
+        opacity: 1;
+    }
+
+    @media (hover: hover) {
+        .nodeButton:hover .nodeLabel {
+            opacity: 1;
+        }
+    }
+}
+
+@keyframes network-float {
+    0%, 100% { translate: 0 .07rem; }
+    50% { translate: 0 -.13rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nodeVisual,
+    .nodeIcon,
+    .nodeLabel {
+        animation: none;
+        transition: none;
+    }
+
+    .nodeButton:is(:hover, :focus-visible, [aria-pressed="true"]) .nodeVisual {
+        scale: 1;
+    }
+}

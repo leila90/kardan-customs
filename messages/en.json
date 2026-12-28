@@ -42,6 +42,20 @@
     "description": "Before work begins, Kardan reviews how decisions affect one another and what they mean for the project's timeline, costs and risks.",
     "primaryButton": "Start Your Case Review",
     "secondaryButton": "How Kardan Works",
+    "network": {
+      "supplier": "Supplier",
+      "bank": "Bank",
+      "order": "Order registration",
+      "risks": "Risks",
+      "costs": "Costs",
+      "customs": "Customs",
+      "insurance": "Insurance",
+      "permits": "Permits",
+      "logistics": "Transport and logistics",
+      "customer": "Customer",
+      "customerNeed": "Customer need",
+      "execution": "Coordinated execution"
+    },
     "items": [
       {
         "title": "Before purchase",

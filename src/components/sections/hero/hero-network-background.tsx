@@ -1,6 +1,7 @@
 "use client";
 
 import {useEffect, useRef} from "react";
+import {NETWORK_NODES, NETWORK_ROUTE_LABELS, NETWORK_VIEWBOX} from "./hero-network-layout";
 
 const NETWORK_PATHS = [
     "M210 210 C258 199 295 217 329 230 C370 250 389 236 410 231 C461 204 497 184 555 190 C646 177 662 254 735 284 C787 306 811 308 841 352 C882 413 894 455 946 466",
@@ -99,6 +100,7 @@ function animateExchange(svg: SVGSVGElement, id: string, direction: 1 | -1) {
 
 export default function HeroNetworkBackground() {
     const svgRef = useRef<SVGSVGElement>(null);
+    const {width, height, top} = NETWORK_VIEWBOX;
 
     useEffect(() => {
         const svg = svgRef.current;
@@ -186,13 +188,24 @@ export default function HeroNetworkBackground() {
     return (
         <svg
             ref={svgRef}
-            width="1672"
-            height="756"
-            viewBox="0 76 1672 756"
+            width={width}
+            height={height}
+            viewBox={`0 ${top} ${width} ${height}`}
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
         >
             <defs>
+                <filter id="network-label-edges" filterUnits="userSpaceOnUse" x="0" y="0" width={width} height="941">
+                    <feGaussianBlur stdDeviation="3" />
+                </filter>
+                <mask id="network-label-mask" maskUnits="userSpaceOnUse" x="0" y="0" width={width} height="941">
+                    <rect width={width} height="941" fill="white" />
+                    <g filter="url(#network-label-edges)">
+                        {[...NETWORK_NODES, ...NETWORK_ROUTE_LABELS].map(({id, bounds: [x, y, width, height]}) => (
+                            <rect key={id} x={x} y={y} width={width} height={height} rx="10" fill="black" />
+                        ))}
+                    </g>
+                </mask>
                 <filter id="network-soft-glow" x="-35%" y="-70%" width="170%" height="240%">
                     <feGaussianBlur stdDeviation="7" />
                 </filter>
@@ -213,7 +226,7 @@ export default function HeroNetworkBackground() {
                 </mask>
             </defs>
 
-            <image href="/images/hero/kardan-hero-transparent.webp" width="1672" height="941" />
+            <image href="/images/hero/kardan-hero-transparent.webp" width={width} height="941" mask="url(#network-label-mask)" />
             <g id="network-feed" mask="url(#network-feed-mask)" opacity="0">
                 {NETWORK_PATHS.map((d) => <LightPath key={d} d={d} />)}
             </g>

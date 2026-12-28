@@ -18,11 +18,22 @@
 
 .artwork {
     position: relative;
+    container-type: size;
     width: min(100%, 136rem);
     margin-inline: auto;
 }
 
-.artwork svg {
+.networkFrame {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, calc(100cqh * 1672 / 756));
+    aspect-ratio: 1672 / 756;
+    translate: -50% -50%;
+    container: hero-network / inline-size;
+}
+
+.networkFrame > svg {
     position: absolute;
     inset: 0;
     display: block;
